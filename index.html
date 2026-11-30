@@ -6,10 +6,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Jojo, product designer. Portfolio.">
 <title>Jojo · Product Designer</title>
-<style>/* live site: hide edit-only controls */#replay,.nav .upl,#photo{display:none!important}</style>
+<style>/* live site: hide edit-only controls */#replay,.nav .upl,#photo,.note{display:none!important}</style>
 </head>
 <body>
 
+<script>document.documentElement.lang='en'</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700..900&family=Playfair+Display:ital,wght@1,400&family=Space+Grotesk:wght@400;500;700&display=swap">
@@ -136,7 +137,7 @@ main>.ch.ch-contactpage{display:none}
 .ink[hidden]{display:none!important}
 @media (max-width:760px){.nav .hm-look{display:none}}
 .nav .hm-look{margin:0;padding:3px;gap:2px;vertical-align:middle}.nav .hm-look button{padding:6px 11px}
-:root.route-about .hm-look,:root.route-contact .hm-look{opacity:.35;pointer-events:none}
+:root.route-about .hm-look,:root.route-contact .hm-look{display:none!important}
 .ct-look{display:none!important}
 :root.route-contact .ct-look{display:inline-flex!important}
 #contact .ct-look{position:relative!important;top:auto;right:auto;left:auto;transform:none;margin:18px 0 16px!important;display:none}
@@ -241,7 +242,7 @@ main>.ch.ch-contactpage{display:none}
 .cs-art svg{position:absolute;left:8%;bottom:0;width:84%;height:auto;fill:currentColor}
 .cs-art .cs-wave{left:auto;right:-14px;top:6px;bottom:auto;width:70px;fill:none;stroke:#5a5a60;stroke-width:1.6;opacity:.55}
 .cs-n{display:block;margin-top:7px;font-family:var(--f-display);font-weight:600;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#2a2a2a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:16px}
-.cs-c{display:block;font-family:ui-monospace,Menlo,monospace;font-size:8px;color:#8a8a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-c{display:block;font-family:ui-monospace,Menlo,monospace;font-size:9px;color:#55565c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cs-v{position:absolute;left:13px;top:13px;font-family:var(--f-display);font-weight:700;font-size:11px;color:#1E1E22}
 .cs-w{position:absolute;right:9px;bottom:6px;color:#9a9a9a;font-size:14px}
 .cs-ng{--rot:-3deg}.cs-us{--rot:2deg}.cs-uk{--rot:-1.5deg}.cs-fr{--rot:3deg}.cs-de{--rot:-2.5deg}.cs-et{--rot:1.5deg}.cs-qa{--rot:-2deg}
@@ -647,6 +648,30 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
   .ft-soc{justify-content:center;flex-wrap:wrap}
   .foot{flex-direction:column;align-items:center;text-align:center;gap:10px}
 }
+
+/* v67 accessibility pass */
+:root{--acc-text:#FF5A42;--focus:#FF6A4D}
+:root[data-theme="light"]{--acc-text:#B82612;--focus:#1F4FE0}
+.pj-cols h3{color:var(--acc-text)}
+:where(a,button,label,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--focus)!important;outline-offset:3px;border-radius:6px}
+.vn-l{font-weight:600;color:var(--text)}
+:root[data-theme="light"] .vn-ring::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.82) 0 58%,rgba(255,255,255,.35) 72%,rgba(255,255,255,0) 80%);box-shadow:0 10px 40px -18px rgba(9,10,16,.35)}
+:root[data-theme="light"] .vn-ring::after{content:"";position:absolute;inset:4%;border-radius:50%;border:1.5px solid rgba(31,79,224,.45)}
+:root[data-theme="light"] .vn-ring.rec::after{border-color:#B82612}
+:root[data-theme="light"] .vn-l{color:#090A10}
+:root[data-theme="light"] .ch-contactpage .ct-sub{color:#2C2F3A;text-shadow:0 0 10px rgba(255,255,255,.95),0 0 22px rgba(255,255,255,.9)}
+:root:not([data-theme="light"]) .ch-contactpage .ct-sub{color:#C9CBD4}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (hover:none){#curCv{display:none!important}}
+@media (prefers-reduced-motion:reduce){#curCv{display:none!important}*,*::before,*::after{scroll-behavior:auto!important}}
+:root[data-theme="light"].route-project .nav{background:rgba(233,237,244,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@media (max-width:760px){
+  .tk-mid a,.ft-soc a,#top,.ab-back,.ch3 .eyebrow .nl,.ab-links a{display:inline-block;padding:12px 4px}
+  .trail button{min-height:40px}
+  .nav .nl{display:inline-block;padding:13px 6px}
+  .nav .mode{min-width:44px;min-height:44px}
+  #gcPrev,#gcNext{min-width:44px;min-height:44px}
+}
 </style>
 <script>try{var _t=localStorage.getItem('jojo-theme');if(_t==='light'||_t==='dark')document.documentElement.dataset.theme=_t}catch(e){}</script>
 
@@ -707,11 +732,11 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
   </section>
   <section class="ch ch-soul" data-s="5" id="stardust" aria-label="Interlude">
     <div class="soul-copy"><div class="eyebrow">Interlude</div><h2>My little<br><em>blue dot.</em></h2><p>In a galaxy this size, everyone is a small blue dot. Mine holds 11 years of curiosity, late-night sketches and products people come back to. This is a glimpse of my orbit. (Placeholder copy)</p><div class="trail look sh-look" role="group" aria-label="Interlude shape"><span>Shape</span><button type="button" data-sh="galaxy">Galaxy</button><button type="button" data-sh="infinity">Infinity</button></div></div>
-    <aside class="soul-side" aria-label="What I bring">
+    <div class="soul-side" role="group" aria-label="What I bring">
       <p class="ss-lede">I turn tangled problems into calm, useful products, from the first interview to the last pixel that ships. (Placeholder copy)</p>
       <dl class="ss-stats"><div><dt>11</dt><dd>years in product design</dd></div><div><dt>40+</dt><dd>releases shipped</dd></div><div><dt>3</dt><dd>fields: fintech, health, team tools</dd></div></dl>
       <ul class="ss-tags"><li>Research</li><li>Product strategy</li><li>Interaction</li><li>Design systems</li><li>Prototyping</li></ul>
-    </aside>
+    </div>
     <div class="soul-hint">Move through the stream</div>
   </section>
   <section class="ch ch3" data-s="2" id="selected" aria-label="Selected work">
@@ -1693,7 +1718,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
     (function mv(){const d=scrollY-last;last=scrollY;v+=(d-v)*.1;if(on&&FOOT==='marquee'&&cw){x-=reduce?0:(.6+Math.abs(v)*.5)*(v<-.5?-1:1);if(x<-cw)x+=cw;if(x>0)x-=cw;tk.style.transform=`translate3d(${x}px,0,0)`}requestAnimationFrame(mv)})()}
   // the top bar turns light while it sits over the always-dark footer
   new IntersectionObserver(es=>root.classList.toggle('on-foot',es[0].isIntersecting),{rootMargin:'0px 0px -92% 0px'}).observe(document.getElementById('footer'));
-  {const sv=document.getElementById('services');if(sv)new IntersectionObserver(es=>root.classList.toggle('on-sv',es[0].isIntersecting&&!/route-(about|work|contact)/.test(root.className)),{rootMargin:'0px 0px -92% 0px'}).observe(sv)}
+  {const sv=document.getElementById('services');if(sv)new IntersectionObserver(es=>root.classList.toggle('on-sv',es[0].isIntersecting&&!/route-(about|work|contact|project)/.test(root.className)),{rootMargin:'0px 0px -92% 0px'}).observe(sv)}
 })();
 
 // Halftone wordmark footer (rebuilt after the HalftoneWordmarkFooter Framer component): the name is sampled into a dot grid, each dot springs home, the cursor pushes dots away and they warm to thread red, a click sends a ring outward
@@ -2014,7 +2039,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
 (function(){
   const btn=document.getElementById('vnBtn'),cv=document.getElementById('vnCv');if(!btn||!cv)return;const ctx=cv.getContext('2d'),root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lab=document.getElementById('vnLabel'),after=document.getElementById('vnAfter'),audio=document.getElementById('vnAudio'),note=document.getElementById('vnNote');
-  const A=[69,227,255],B=[180,76,255],R=[227,54,31],N=520;let S=0,dpr=1,P=[],raf=0,mx=-1e4,my=-1e4,hover=0,rec=null,chunks=[],an=null,lvl=0,t0=0,state='idle',url='';
+  const A=[69,227,255],B=[180,76,255],R=[227,54,31],AL=[0,92,196],BL=[104,34,206],N=520;let S=0,dpr=1,P=[],raf=0,mx=-1e4,my=-1e4,hover=0,rec=null,chunks=[],an=null,lvl=0,t0=0,state='idle',url='';
   function size(){dpr=Math.min(devicePixelRatio||1,2);S=cv.clientWidth;cv.width=cv.height=S*dpr;if(!P.length)for(let i=0;i<N;i++){const a=Math.random()*6.2832;P.push({a,j:(Math.random()+Math.random()+Math.random()-1.5)*.06,x:S/2,y:S/2,vx:0,vy:0,m:i/N,s:.6+Math.random()*1.2,ph:Math.random()*6.28})}}
   const sprite=[];for(let k=0;k<3;k++){const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d'),g=x.createRadialGradient(12,12,0,12,12,12);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,24,24);sprite.push(c)}
   cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});cv.addEventListener('pointerleave',()=>{mx=my=-1e4});
@@ -2028,8 +2053,8 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
     for(const p of P){const a=p.a+spin,wob=Math.sin(T*2+p.ph)*S*.008+(state==='rec'?Math.sin(a*6+T*8)*lvl*S*.05:0),r=base*(1+p.j)+wob,tx=c+Math.cos(a)*r,ty=c+Math.sin(a)*r;
       let ax=(tx-p.x)*26-p.vx*5.5,ay=(ty-p.y)*26-p.vy*5.5;const dx=p.x-mx,dy=p.y-my,dd=Math.hypot(dx,dy);if(dd<S*.18){const f=(1-dd/(S*.18))*S*4;ax+=dx/(dd+.01)*f;ay+=dy/(dd+.01)*f}
       p.vx+=ax/60;p.vy+=ay/60;p.x+=p.vx/60;p.y+=p.vy/60;if(reduce){p.x=tx;p.y=ty}
-      const m=(Math.cos(a)+1)/2,col=state==='rec'?R:A.map((v,k)=>Math.round(v+(B[k]-v)*m));const sz=p.s*(2.2+lvl*2);
-      ctx.globalAlpha=light?.75:.85;ctx.fillStyle=`rgb(${col})`;ctx.beginPath();ctx.arc(p.x,p.y,sz*.45,0,6.283);ctx.fill();if(!light){ctx.globalAlpha=.25;ctx.drawImage(sprite[0],p.x-sz*2,p.y-sz*2,sz*4,sz*4)}}
+      const m=(Math.cos(a)+1)/2,col=state==='rec'?R:(light?AL:A).map((v,k)=>Math.round(v+((light?BL:B)[k]-v)*m));const sz=p.s*(2.2+lvl*2)*(light?1.35:1);
+      ctx.globalAlpha=light?.95:.85;ctx.fillStyle=`rgb(${col})`;ctx.beginPath();ctx.arc(p.x,p.y,sz*.45,0,6.283);ctx.fill();if(!light){ctx.globalAlpha=.25;ctx.drawImage(sprite[0],p.x-sz*2,p.y-sz*2,sz*4,sz*4)}}
     ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';if(!reduce||state==='rec')raf=requestAnimationFrame(frame)}
   const fmt=s=>{s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
   function go(){if(on()&&!raf)raf=requestAnimationFrame(frame)}
