@@ -397,13 +397,10 @@ main>.ch.ch-contactpage{display:none}
 #veil{display:none}
 /* v62: big screens. Everything except the home hero, services and footer is capped at 1440px and centred */
 @media (min-width:1500px){
-  main>.ch2,main>.ch-soul,main>.ch3,main>.ch-about,main>.ch-workpage,main>.ch-contactpage{padding-left:calc((100vw - 1440px)/2)!important;padding-right:calc((100vw - 1440px)/2)!important}
+  main>.ch2,main>.ch-soul,main>.ch3,main>.ch-about,main>.ch-contactpage{padding-left:calc((100vw - 1440px)/2)!important;padding-right:calc((100vw - 1440px)/2)!important}
   .pj-body{max-width:1440px}
-  :root.route-work main>.ch-workpage{padding-left:calc((100vw - 1440px)/2)!important;padding-right:calc((100vw - 1440px)/2)!important}
-  :root.route-work .ch-workpage .ab-back{left:calc((100vw - 1440px)/2)}
 }
 /* ===== Work: phone gallery cards + project pages (own rebuild after Mobile UI Gallery, 3D Device Mockups, Phone Mockup 3D, iPad stand) ===== */
-.route-work main>.ch-workpage{height:auto!important;min-height:100vh;overflow:visible!important;padding:96px clamp(16px,4vw,56px) 80px!important}
 .wk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:28px 0 34px}
 .wk-head h2{margin:0;font:700 clamp(40px,7vw,104px)/.9 var(--f-display);text-transform:uppercase;letter-spacing:-.01em}
 .wk-head h2 em{font-style:normal;color:var(--red,#E3361F)}
@@ -730,8 +727,6 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
   <section class="ch ch-workpage" data-s="3" id="workpage" aria-labelledby="gcTitle">
     <a class="ab-back" href="#home">← Back home</a>
     <div class="gc-slot" id="gcSlot"></div>
-    <div class="wk-head"><h2>Selected<br><em>work.</em></h2><p>Apps, websites and identities I designed, most of them for Nigerian businesses and teams. Drag any card to scroll its screens.</p></div>
-    <div class="wk-grid" id="wkGrid"></div>
   </section>
   <section class="ch ch-project" data-s="3" id="project" aria-labelledby="pjTitle">
     <div class="pj-hero"><a class="ab-back pj-back" href="#work">← All work</a><div class="mg" id="pjGal"></div>
@@ -1408,7 +1403,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
     {slug:'lions',name:'Lion Autos',kind:'Website · Brand',year:'2026',a:'#E8B04A',bg:'#14100a',
       lede:'Know the landed price before you order. A car-import website for a Lagos dealer, with every price shown landed in Lagos.',
       chips:['Web design','Brand','Lagos, Nigeria'],device:'tablet',
-      screens:T('lions',R(1,9).map(n=>'m-'+n+'.jpg')),web:T('lions',['web-1.jpg','web-2.jpg','web-3.jpg']),
+      screens:T('lions',R(1,12).map(n=>'m-'+n+'.jpg')),web:T('lions',['web-1.jpg','web-2.jpg','web-3.jpg']),
       stats:[['Transit','22–50','days by sea'],['Origins','5','USA, Canada, UK'],['Ordering','WhatsApp','one tap'],['Prices','Landed','in naira and dollars']],
       cols:[['Challenge','Buyers in Lagos could not tell what a car would really cost once shipping, duty and clearing were added, so they stopped at the first price they saw.'],['What I did','Brand, website and a landed-price calculator. Every card shows the Lagos price range, and ordering happens on WhatsApp.'],['Outcome','A fast static site the dealer edits from a spreadsheet: stock, rates and contact details. (Placeholder: add results)']]},
     {slug:'candor',name:'Candor',kind:'Mobile app',year:'2026',a:'#FF7AC6',bg:'#1a0b16',
@@ -1594,7 +1589,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
       const rest=atHome()?.35:1;gl.uniform1f(U.bend,reduce?rest:rest+Math.min(Math.abs(vel),4)*.55);if(atHome()&&home)home.style.setProperty('--fl',(cv.clientHeight/2+ph()/2+22).toFixed(0)+'px');gl.uniform1f(U.vel,reduce?0:vel);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
     requestAnimationFrame(frame)}
   const box=document.getElementById('gcBox'),home=document.getElementById('gcHome'),slot=document.getElementById('gcSlot');let homeVis=false;
-  function route(){const on=false,want=home;if(box&&want&&box.parentNode!==want)want.appendChild(box);
+  function route(){const on=root.classList.contains('route-work'),want=on?slot:home;if(box&&want&&box.parentNode!==want)want.appendChild(box);
     const go=on||homeVis;if(go&&!running){running=true;requestAnimationFrame(()=>{size();last=performance.now();requestAnimationFrame(frame)})}else if(!go)running=false;else size()}
   if(home&&'IntersectionObserver' in window)new IntersectionObserver(es=>{homeVis=es[0].isIntersecting;route()},{rootMargin:'100px'}).observe(home);
   // the stream pours the carousel in: reveal it top-down as it scrolls into view
