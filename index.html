@@ -1480,11 +1480,12 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
       chips:['Product design','iOS','Health'],device:'phone',ph:['Mood','Today','Flower','Badges','Log','Insights'],
       stats:[['Mood','Bloom','3D glass flower'],['Streak','12','days logged'],['Badges','18','to earn'],['Logging','10s','per check-in']],
       cols:[['Challenge','(Placeholder) Tracking symptoms feels like homework, so people stop after a few days.'],['What I did','(Placeholder) A daily check-in under ten seconds, a living mood flower and badges that reward honesty, not perfection.'],['Outcome','(Placeholder) Add results and real screens.']]},
-    {slug:'beon',name:'BEON Studio',kind:'Brand identity · Motion',year:'2026',a:'#E3361F',bg:'#160909',
-      lede:'Identity, logo explorations and a studio film for BEON, a creative studio. (Placeholder: send logo files and stills)',
-      chips:['Identity','Motion','Studio'],device:'tablet',ph:['Logo','Grid','Type','Colour','Film','Merch'],sq:true,
-      stats:[['Logo routes','12','explored'],['Film','60s','studio reel'],['Palette','4','core colours'],['Type','2','families']],
-      cols:[['Challenge','(Placeholder) A young studio needed a name and mark that felt bold without looking like every other agency.'],['What I did','(Placeholder) Logo tryouts, the final mark, type and colour system, and a short studio film.'],['Outcome','(Placeholder) Add the final mark and film stills.']]},
+    {slug:'beon',name:'BEON Studios',kind:'Website · Wellness platform',year:'2026',a:'#C27A4E',bg:'#160d08',
+      lede:'Eight studios, one ecosystem. A booking website for BEON Studios, a Brazilian group of high-end workout studios, from indoor cycling to hot yoga and boxing.',
+      chips:['Web design','Responsive','Brazil · Wellness'],device:'tablet',
+      screens:T('beon',['m-01.jpg','m-02.jpg','m-03.jpg']),web:T('beon',['web-1.jpg','web-2.jpg','web-3.jpg','web-4.jpg','web-5.jpg']),
+      stats:[['Studios','8','brands, one pass'],['Booking','3','steps to class'],['Locations','BR','across Brazil'],['Layout','Mobile','first']],
+      cols:[['Challenge','Eight studio brands, each with its own vibe, needed one home where people could compare them and book a class without hopping between sites.'],['What I did','(Placeholder: confirm your role) A studio carousel with a colour per brand, a three-step how-it-works, newsletter by brand and a store locator.'],['Outcome','(Placeholder) Add results, e.g. sign-ups or first-class bookings.']]},
     {slug:'gratitude',name:'Gratitude',kind:'Mobile app',year:'',a:'#5EE7FF',bg:'#061413',
       lede:'(Placeholder) Tell me what Gratitude is and send its screens.',chips:['Product design','iOS'],device:'phone',ph:['Today','Write','Prompts','Streak','Moments','Share'],
       stats:[['Entries','3','a day'],['Streak','21','days'],['Prompts','90','built in'],['Mood','↑','over time']],
@@ -1596,10 +1597,10 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // href: link each card to its case study page later (e.g. 'work/ledger.html'). Empty = the card does not navigate.
   const PROJ=[
-    {n:'Termy',href:'#p/termy',s:'School register app · 2026',c:['#1B2CC9','#0B0F3A'],a:'#7484FF',k:'list'},
-    {n:'Lion Autos',href:'#p/lions',s:'Car import website · 2026',c:['#3B2A10','#120D07'],a:'#FFC65C',k:'board'},
+    {n:'Termy',href:'#p/termy',s:'School register app · 2026',c:['#1B2CC9','#0B0F3A'],a:'#7484FF',k:'list',img:'work/termy/web-teacher-home.jpg'},
+    {n:'Lion Autos',href:'#p/lions',s:'Car import website · 2026',c:['#3B2A10','#120D07'],a:'#FFC65C',k:'board',img:'work/lions/web-1.jpg'},
     {n:'Candor',href:'#p/candor',s:'Mood tracker app · 2026',c:['#5A1040','#1A0B16'],a:'#FF7AC6',k:'dash'},
-    {n:'BEON Studio',href:'#p/beon',s:'Studio identity · 2026',c:['#5A1010','#1A0B0E'],a:'#FF4B33',k:'map'},
+    {n:'BEON Studios',href:'#p/beon',s:'Wellness studios website · 2026',c:['#5A3018','#1A0E08'],a:'#E39A62',k:'map',img:'work/beon/web-1.jpg'},
     {n:'Gratitude',href:'#p/gratitude',s:'Journal app',c:['#0D3B3A','#061413'],a:'#5EE7FF',k:'bank'}];
   const n=PROJ.length,TW=1280,TH=800;
   function art(p){const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');
@@ -1608,8 +1609,12 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
     for(let i=0;i<5200;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.05})`;x.fillRect(Math.random()*TW,Math.random()*TH,1.5,1.5)}
     x.fillStyle='#F1F0EC';x.font='900 150px Gabarito, "Space Grotesk", sans-serif';x.textBaseline='alphabetic';x.fillText(p.n.toLowerCase(),80,TH-110);
     x.font='500 22px "Space Grotesk", sans-serif';x.globalAlpha=.7;x.fillText(p.s.toUpperCase(),84,TH-62);x.globalAlpha=1;
-    // a stand-in product screen
     const rr=(X,Y,w,h,ra,f)=>{x.beginPath();x.roundRect(X,Y,w,h,ra);x.fillStyle=f;x.fill()};
+    // a real screen when the project has one
+    if(p.im&&p.im.naturalWidth){const w=620,h=Math.round(w*p.im.naturalHeight/p.im.naturalWidth),H2=Math.min(h,470),ox=TW-w-70,oy=70;
+      x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=60;x.shadowOffsetY=24;rr(ox-10,oy-10,w+20,H2+20,26,'rgba(255,255,255,.10)');x.restore();
+      x.save();x.beginPath();x.roundRect(ox,oy,w,H2,18);x.clip();x.drawImage(p.im,0,0,p.im.naturalWidth,p.im.naturalWidth*H2/w,ox,oy,w,H2);x.restore();return c}
+    // a stand-in product screen
     const ox=TW*.55,oy=90,w=470,h=440;rr(ox,oy,w,h,26,'rgba(255,255,255,.07)');rr(ox+22,oy+22,w-44,40,12,'rgba(255,255,255,.10)');
     if(p.k==='bank'||p.k==='list'){for(let i=0;i<5;i++){rr(ox+22,oy+84+i*66,w-44,52,14,'rgba(255,255,255,.06)');rr(ox+40,oy+98+i*66,24,24,12,p.a);rr(ox+80,oy+100+i*66,180,10,5,'rgba(255,255,255,.45)');rr(ox+80,oy+118+i*66,110,8,4,'rgba(255,255,255,.2)')}}
     else if(p.k==='dash'){for(let i=0;i<12;i++){const bh=40+Math.abs(Math.sin(i*1.7))*170;rr(ox+40+i*34,oy+h-40-bh,20,bh,6,i===8?p.a:'rgba(255,255,255,.18)')}rr(ox+22,oy+84,180,60,12,'rgba(255,255,255,.08)')}
@@ -1633,7 +1638,8 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   let TEX=[];function makeTex(){TEX=PROJ.map(p=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,art(p));
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t})}
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(makeTex);
+  const imgs=PROJ.filter(p=>p.img).map(p=>new Promise(r=>{const im=new Image();im.onload=()=>{p.im=im;r()};im.onerror=r;im.src=p.img}));
+  Promise.all([document.fonts?document.fonts.ready:Promise.resolve(),...imgs]).then(makeTex);
   let idx=0,T=0,vel=0,last=performance.now(),shown=-1,running=false,D=1;
   const title=document.getElementById('gcTitle'),sub=document.getElementById('gcSub'),count=document.getElementById('gcCount'),head=document.querySelector('.gc-head');
   const mod=a=>((a%n)+n)%n;
