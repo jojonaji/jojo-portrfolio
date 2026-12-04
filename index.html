@@ -500,6 +500,55 @@ main>.ch.ch-contactpage{display:none}
 @media (max-width:700px){.wk-card .mg{height:340px}.fc{min-width:0;padding:10px 12px}.fc b{font-size:18px}.fc.f1{left:3%;top:6%}.fc.f2{right:3%;top:10%}.fc.f3{left:3%;bottom:8%}.fc.f4{display:none}.pj-strip{height:420px}}
 @media (prefers-reduced-motion:reduce){.mg-sc img,.wk-card{transition:none}}
 
+
+/* ===== case study page (layout after a Framer agency template: sticky info column + stacked mockups) */
+.route-project main>.ch-project{background:var(--ground);pointer-events:auto;z-index:3}
+.cz{max-width:1360px;margin:0 auto;padding:clamp(96px,14vh,140px) clamp(16px,3vw,40px) 0}
+.cz-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.cz-side{position:sticky;top:clamp(88px,12vh,112px)}
+.cz-back,.cz-idx{display:inline-flex;gap:10px;margin:0 0 clamp(22px,4vh,40px);font:500 12px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.cz-back span{color:var(--thread)}.cz-back:hover{color:var(--text)}
+.cz-idx{display:block;margin:0 0 14px}.cz-idx b{font-weight:500;color:var(--text)}
+.cz-title{margin:0 0 22px;font:700 clamp(46px,6.4vw,104px)/.86 var(--f-display);text-transform:uppercase;letter-spacing:-.045em;color:var(--text);overflow-wrap:anywhere}
+.cz-title i{font-style:normal;color:var(--thread)}
+.cz-lede{margin:0 0 clamp(26px,5vh,44px);max-width:44ch;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--muted)}
+.cz-meta{margin:0;border-top:1px solid var(--line)}
+.cz-meta>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.cz-meta dt{font:500 11.5px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cz-meta dd{margin:0;text-align:right;font-size:14.5px;color:var(--text)}
+.cz-meta dd.ph{color:var(--muted);font-style:italic}.cz-meta dd.soon{color:var(--muted)}
+.cz-meta a{color:var(--text);text-decoration:none;display:inline-flex;gap:6px;align-items:center;border-bottom:1px solid var(--thread);padding-bottom:2px}.cz-meta a:hover{color:var(--thread)}
+.cz-main{display:flex;flex-direction:column;gap:clamp(18px,2.2vw,26px)}
+.cz-fig{margin:0;border-radius:clamp(14px,1.6vw,22px);overflow:hidden;background:var(--surface);aspect-ratio:var(--ar,1200/1280);position:relative}
+.cz-fig img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.cz-fig.ph img{object-fit:contain;padding:8%}
+.cz-fig.in img{transform:scale(1)}
+.cz-fig figcaption{position:absolute;left:14px;top:14px;padding:6px 10px;border-radius:999px;background:rgba(10,11,16,.6);color:#F4F5F8;font:500 10.5px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cz-txt{padding:clamp(22px,4vw,48px) 0 clamp(14px,2vw,24px)}
+.cz-txt h3{margin:0 0 14px;display:flex;gap:12px;align-items:baseline;font:700 clamp(22px,2.2vw,32px)/1.05 var(--f-display);letter-spacing:-.02em;color:var(--text)}
+.cz-txt h3 small{font:500 11.5px/1 var(--f-display);letter-spacing:.12em;color:var(--thread)}
+.cz-txt p{margin:0;max-width:56ch;font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.65;color:var(--muted)}
+.cz-txt p .ph{font-style:italic}
+.cz-reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.cz-reveal.in{opacity:1;transform:none}
+.cz-h2{margin:0;font:700 clamp(40px,6vw,92px)/.9 var(--f-display);text-transform:uppercase;letter-spacing:-.045em;color:var(--text)}
+.cz-h2 i{font-style:normal;color:var(--thread)}
+.cz-more{margin-top:clamp(90px,14vw,180px)}
+.cz-cards{display:grid;gap:clamp(22px,3vw,40px);margin-top:clamp(30px,5vw,64px)}
+.cz-card{display:block;color:inherit;text-decoration:none}
+.cz-card .cz-fig{--ar:1890/1100}
+.cz-card .cz-fig img{transform:scale(1);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cz-card:hover .cz-fig img{transform:scale(1.035)}
+.cz-card-m{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 4px 0;font:500 12.5px/1.2 var(--f-display);letter-spacing:.1em;text-transform:uppercase}
+.cz-card-m b{font-weight:500;color:var(--text);transition:color .3s}.cz-card:hover .cz-card-m b{color:var(--thread)}
+.cz-card-m span{color:var(--muted)}.cz-card-m em{flex:1;font-style:normal;color:var(--muted);text-align:center}
+.cz-cta{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(100px,16vw,200px) 0 clamp(90px,12vw,160px)}
+.cz-cta .cz-h2{max-width:11ch}
+.cz-cta p{margin:22px 0 30px;max-width:40ch;color:var(--muted);font-size:16px;line-height:1.6}
+.cz-btn{display:inline-flex;height:56px;align-items:center;overflow:hidden;padding:0 28px;border-radius:999px;background:var(--thread);color:#fff;text-decoration:none;font:600 15px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;transition:transform .3s}
+.cz-btn:hover{transform:scale(1.04)}
+.cz-btn .roll{display:grid;height:1em;overflow:hidden}.cz-btn .roll span{display:block;line-height:1;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.cz-btn:hover .roll span{transform:translateY(-100%)}
+@media (max-width:860px){.cz-grid{grid-template-columns:1fr}.cz-side{position:static}.cz-card-m em{display:none}}
+@media (prefers-reduced-motion:reduce){.cz-reveal,.cz-fig img{transition:none;transform:none;opacity:1}}
 /* music pill: bottom-left, plays Jojo's YouTube playlist, dodges content while scrolling */
 .mp{position:fixed;left:16px;bottom:16px;z-index:56;font-family:var(--f-display);color:var(--text);transition:bottom .45s cubic-bezier(.2,.9,.2,1)}
 .mp-card{width:min(320px,calc(100vw - 32px));height:0;overflow:hidden;border-radius:16px;background:#000;transition:height .4s cubic-bezier(.2,.9,.2,1),margin .4s;box-shadow:0 18px 40px rgba(0,0,0,.35)}
@@ -795,19 +844,26 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
     <div class="gc-slot" id="gcSlot"></div>
   </section>
   <section class="ch ch-project" data-s="3" id="project" aria-labelledby="pjTitle">
-    <div class="pj-hero"><a class="ab-back pj-back" href="#work">← All work</a><div class="mg" id="pjGal"></div>
-      <div class="pj-over"><div class="pj-sec pj-sec-h"><span>01/</span><b id="pjKind"></b><span>/05</span></div><h2 class="pj-h" id="pjTitle"></h2><p id="pjLede"></p><div class="pj-chips" id="pjChips"></div></div></div>
-    <div class="pj-body">
-      <div class="pj-sec"><span>02/</span><b>Overview</b><span>/05</span></div>
-      <div class="pj-cols" id="pjCols"></div>
-      <div class="pj-sec"><span>03/</span><b id="pjS3">The product</b><span>/05</span></div>
-      <div class="pj-show" id="pjShow"></div>
-      <div class="pj-feat" id="pjFeat"></div>
-      <div class="pj-sec"><span>04/</span><b>More screens</b><span>/05</span></div>
-      <div class="pj-strip"><div class="mg" id="pjStrip" style="height:100%"></div></div>
-      <div class="pj-sec"><span>05/</span><b>Credits</b><span>/05</span></div>
-      <ul class="pj-cred" id="pjCred"></ul>
-      <a class="pj-next" id="pjNext" href="#work"><span>Next project</span><b></b></a>
+    <div class="cz">
+      <div class="cz-grid">
+        <aside class="cz-side">
+          <a class="cz-back" href="#work"><span>(&nbsp;←&nbsp;)</span> All work</a>
+          <p class="cz-idx" id="pjIdx"></p>
+          <h2 class="cz-title" id="pjTitle"></h2>
+          <p class="cz-lede" id="pjLede"></p>
+          <dl class="cz-meta" id="pjMeta"></dl>
+        </aside>
+        <div class="cz-main" id="pjMain"></div>
+      </div>
+      <div class="cz-more">
+        <h2 class="cz-h2">More projects<i>.</i></h2>
+        <div class="cz-cards" id="pjMore"></div>
+      </div>
+      <div class="cz-cta">
+        <h2 class="cz-h2">Have a project in mind<i>?</i></h2>
+        <p>Whether it’s an app, a website or a rough idea on a napkin, I’d love to hear about it.</p>
+        <a class="cz-btn" href="#contact"><span class="roll"><span>Let’s talk</span><span aria-hidden="true">Let’s talk</span></span></a>
+      </div>
     </div>
   </section>
   <section class="ch ch4 ch-contactpage" data-s="4" id="contact" aria-label="Contact">
@@ -1462,14 +1518,14 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   const T=(dir,arr)=>arr.map(f=>'work/'+dir+'/'+f);
   const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i).padStart(2,'0'));
   const W=window.WORK=[
-    {slug:'termy',name:'Termy',kind:'Mobile app · Mobile site · Web app',year:'2026',a:'#3B5BFF',bg:'#0b0f2a',
+    {slug:'termy',mocks:{cover:'work/termy/mock-cover.jpg',wide:'work/termy/mock-wide.jpg',tall:[['work/termy/mock-tall-1.jpg','Head’s dashboard on the web app'],['work/termy/mock-tall-2.jpg','Register and report cards on the teacher app'],['work/termy/mock-tall-3.jpg','Attendance table on the web app'],['work/termy/mock-tall-4.jpg','Termy marketing site on mobile']]},role:'Product design, UI, design system',scope:'iOS · Android · Web · Marketing site',timeline:'Under 1 month',live:'',name:'Termy',kind:'Mobile app · Mobile site · Web app',year:'2026',a:'#3B5BFF',bg:'#0b0f2a',
       lede:'The school register, made digital. A teacher takes the class register in two minutes, and the head sees every unmarked class at a glance.',
       chips:['Product design','iOS · Android · Web','Nigerian schools'],device:'phone',
       screens:T('termy',R(1,12).map(n=>'app-'+n+'.jpg')).concat(T('termy',R(1,6).map(n=>'site-'+n+'.jpg'))),
       web:T('termy',['web-teacher-home.jpg','web-attendance.jpg','web-admin-home.jpg','web-t-grades.jpg']),
       stats:[['Register time','2 min','teacher, whole class'],['Attendance','94%','JSS 1A this week'],['Web app','33','screens designed'],['Built for','NG','schools, offline-first']],
       cols:[['Challenge','Most Nigerian schools still take the register on paper. Heads only find out a class was never marked days later, and nothing adds up at the end of term.'],['What I did','Designed the teacher app, the head’s dashboard and the marketing site: one tap per pupil, P / A / L marking, stats, grades, timetable and report cards.'],['Outcome','A demo schools can try with a class code, and a design system shared across mobile, web and the marketing site. (Placeholder: add results)']]},
-    {slug:'lions',name:'Lion Autos',kind:'Website · Brand',year:'2026',a:'#E8B04A',bg:'#14100a',
+    {slug:'lions',mocks:{cover:'work/lions/mock-cover.jpg',wide:'work/lions/mock-wide.jpg',tall:[['work/lions/mock-tall-1.jpg','Lion Autos on mobile'],['work/lions/mock-tall-2.jpg','Landed-price calculator on desktop'],['work/lions/mock-tall-3.jpg','Stock and filters on mobile'],['work/lions/mock-tall-4.jpg','About page on tablet']]},role:'Brand, web design, build',scope:'Website · Brand · Calculator',timeline:'Under 1 month',live:'',name:'Lion Autos',kind:'Website · Brand',year:'2026',a:'#E8B04A',bg:'#14100a',
       lede:'Know the landed price before you order. A car-import website for a Lagos dealer, with every price shown landed in Lagos.',
       chips:['Web design','Brand','Lagos, Nigeria'],device:'tablet',
       screens:T('lions',R(1,12).map(n=>'m-'+n+'.jpg')),web:T('lions',['web-1.jpg','web-2.jpg','web-3.jpg']),
@@ -1480,12 +1536,17 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
       chips:['Product design','iOS','Health'],device:'phone',ph:['Mood','Today','Flower','Badges','Log','Insights'],
       stats:[['Mood','Bloom','3D glass flower'],['Streak','12','days logged'],['Badges','18','to earn'],['Logging','10s','per check-in']],
       cols:[['Challenge','(Placeholder) Tracking symptoms feels like homework, so people stop after a few days.'],['What I did','(Placeholder) A daily check-in under ten seconds, a living mood flower and badges that reward honesty, not perfection.'],['Outcome','(Placeholder) Add results and real screens.']]},
-    {slug:'beon',name:'BEON Studios',kind:'Website · Photography studio',year:'2026',a:'#FF7A33',bg:'#120a06',
+    {slug:'beon',mocks:{cover:'work/beon/mock-cover.jpg',wide:'work/beon/mock-wide.jpg',tall:[['work/beon/mock-tall-1.jpg','BEON Studios on mobile'],['work/beon/mock-tall-2.jpg','Expertise section'],['work/beon/mock-tall-3.jpg','Portrait hero on desktop'],['work/beon/mock-tall-4.jpg','Reviews and the Let’s Talk shutter on mobile']]},role:'Founder, design, build',scope:'Website · Photography',timeline:'Under 1 month',live:'https://www.studiosbeon.com/',name:'BEON Studios',kind:'Website · Photography studio',year:'2026',a:'#FF7A33',bg:'#120a06',
       lede:'One frame at a time. The website for BEON Studios, my photography studio for portraits, brand and event work, built around full-bleed photos and a bold orange.',
       chips:['Web design','Framer','Photography'],device:'tablet',
       screens:T('beon',['m-01.jpg','m-02.jpg','m-03.jpg','m-04.jpg']),web:T('beon',['web-1.jpg','web-2.jpg','web-3.jpg','web-4.jpg','web-5.jpg']),
       stats:[['Services','6','portrait to aerial'],['Hero','Full-bleed','portrait photography'],['Built in','Framer','with scroll motion'],['Contact','1 tap','email or Instagram']],
       cols:[['Challenge','A photography studio site has to let the pictures speak first, while still making it clear what I shoot and how to book me.'],['What I did','Designed and built the BEON Studios site: a full-bleed portrait hero, a scrolling expertise section for each service, client reviews and a big orange Let’s Talk shutter.'],['Outcome','(Placeholder) Add results, e.g. enquiries or bookings since launch.']]},
+    {slug:'graticube',mocks:{cover:'work/graticube/mock-cover.jpg',wide:'work/graticube/mock-wide.jpg',tall:[['work/graticube/mock-tall-1.jpg','Ask! game box render'],['work/graticube/mock-tall-2.jpg','Story cards render'],['work/graticube/mock-tall-3.jpg','Earth game box render'],['work/graticube/mock-tall-4.jpg','Card face design']]},role:'UX design, packaging, playtesting',scope:'Game boxes · Cards · 3D renders',timeline:'',live:'',name:'Graticube',kind:'Packaging · Game design',year:'2022',a:'#8FB5A6',bg:'#121a17',
+      lede:'A little game with a big heart. Box and card design for Graticube, a game company that works with authors, films and producers to turn their stories into games people play with strangers, friends and family.',
+      chips:['UX design','Packaging','Playtesting'],device:'tablet',
+      screens:T('graticube',['g-cubes-big.jpg','g-cubes-ask.jpg','g-cubes-earth.jpg','g-cards.jpg','g-coasters.jpg','g-card-total.jpg']),sq:true,
+      cols:[['Challenge','Graticube needed each game to earn trust with players from very different places, and every author’s game needed its own box that stood out on a shelf while staying inside price and shipping limits.'],['What I did','Ran playtests with players from more than 10 countries and fed what I learned back into the gameplay and content. Designed the game boxes and cards, rendered in 3D, sized to cut shipping costs. I also joined strategy calls and monthly meetings with ambassadors and retailers.'],['Outcome','(Placeholder) Add results, e.g. games launched or boxes shipped.']]},
     {slug:'gratitude',name:'Gratitude',kind:'Mobile app',year:'',a:'#5EE7FF',bg:'#061413',
       lede:'(Placeholder) Tell me what Gratitude is and send its screens.',chips:['Product design','iOS'],device:'phone',ph:['Today','Write','Prompts','Streak','Moments','Share'],
       stats:[['Entries','3','a day'],['Streak','21','days'],['Prompts','90','built in'],['Mood','↑','over time']],
@@ -1544,31 +1605,33 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   if(grid){W.forEach(p=>{const a=document.createElement('a');a.className='wk-card';a.href='#p/'+p.slug;a.style.setProperty('--wkbg',p.bg);
     a.innerHTML=`<span class="wk-tag">${p.kind.split(' · ')[0]}</span><div class="mg"></div><div class="wk-meta"><div><b>${p.name}</b><span>${p.kind}${p.year?' · '+p.year:''}</span></div><span class="wk-go" aria-hidden="true">→</span></div>`;
     grid.appendChild(a);gallery(a.querySelector('.mg'),{images:p.screens,square:!!p.sq,cols:()=>a.clientWidth<480?2:3,w:()=>Math.min(150,Math.max(104,(a.clientWidth-60)/3.3)),gap:16,speed:26,fade:12})})}
-  // ---------- project page
-  const $=id=>document.getElementById(id);let hero=null,strip=null,tiltOff=null,cycle=0;
-  function devPhone(p){const imgs=p.screens.slice(0,8);return `<div class="pj-sw" role="group" aria-label="Phone frame"><button type="button" data-fr="ti" aria-pressed="true">Titanium</button><button type="button" data-fr="bk" aria-pressed="false">Black</button></div>
-    <div class="d3" id="pjDev"><div class="ph3"><div class="scr"><span class="isl"></span>${imgs.map((u,i)=>`<img alt="${p.name} screen ${i+1}" src="${u}"${i?'':' class="on"'}>`).join('')}</div></div></div>
-    ${p.stats.map((s,i)=>`<div class="fc f${i+1}" data-z="${[60,90,70,50][i]}"><small>${s[0]}</small><b>${s[1]}</b><em>${s[2]}</em></div>`).join('')}`}
-  function devTablet(p){const imgs=(p.web&&p.web.length?p.web:p.screens).slice(0,6);return `<div class="plinth" aria-hidden="true"></div><div class="tb3" id="pjDev"><div class="tb"><div class="scr">${imgs.map((u,i)=>`<img alt="${p.name} page ${i+1}" src="${u}"${i?'':' class="on"'}>`).join('')}</div></div><div class="tb-stand"></div></div>
-    ${p.stats.slice(0,2).map((s,i)=>`<div class="fc f${i+1}" data-z="${[70,90][i]}"><small>${s[0]}</small><b>${s[1]}</b><em>${s[2]}</em></div>`).join('')}`}
-  function render(){const h=location.hash.slice(1);if(!/^p\//.test(h))return;const p=W.find(x=>x.slug===h.slice(2))||W[0];
+  // ---------- project page (case study layout)
+  const $=id=>document.getElementById(id);let csIO=null;
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const phTxt=t=>esc(t).replace(/\((Placeholder[^)]*)\)/g,'<span class="ph">($1)</span>');
+  function fig(src,alt,ar,ph,bgc){return `<figure class="cz-fig cz-reveal${ph?' ph':''}" style="--ar:${ar};${bgc?'background:'+bgc:''}"><img loading="lazy" alt="${esc(alt)}" src="${src}"></figure>`}
+  function render(){const h=location.hash.slice(1);if(!/^p\//.test(h))return;const p=W.find(x=>x.slug===h.slice(2))||W[0];const n=W.indexOf(p)+1;
     document.documentElement.style.setProperty('--pj-a',p.a);document.title=p.name+' · Jojo';
-    $('pjKind').textContent=p.kind+(p.year?' · '+p.year:'');$('pjTitle').textContent=p.name;$('pjLede').textContent=p.lede;
-    $('pjChips').innerHTML='<i>Skills used</i>'+p.chips.map(c=>`<span>${c}</span>`).join('');$('pjS3').textContent=p.device==='tablet'?'Website':'The app';$('pjFeat').innerHTML=`<h3>${p.featT||(p.name+' at every angle')}</h3><p>${p.feat||p.lede}</p>`;$('pjCred').innerHTML=(p.credits||[['Product design','Jojo'],['Research','Jojo'],['Build','Jojo + Claude']]).map(c=>`<li><span>${c[0]}</span><i>→</i><b>${c[1]}</b></li>`).join('');
-    hero=gallery($('pjGal'),{images:p.screens,square:!!p.sq,cols:()=>innerWidth<560?2:innerWidth<900?4:innerWidth<1300?5:6,w:()=>innerWidth<560?150:innerWidth<1300?190:210,gap:26,speed:34,fade:8});
-    const show=$('pjShow');show.innerHTML=p.device==='tablet'?devTablet(p):devPhone(p);
-    show.querySelectorAll('.pj-sw button').forEach(b=>b.addEventListener('click',()=>{show.querySelectorAll('.pj-sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));show.querySelector('.ph3').classList.toggle('black',b.dataset.fr==='bk')}));
-    $('pjCols').innerHTML=p.cols.map(c=>`<div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
-    const more=p.web&&p.web.length&&p.device==='phone'?p.web:p.screens.slice().reverse();
-    strip=gallery($('pjStrip'),{images:more,square:!!p.sq||more===p.web,cols:()=>innerWidth<700?2:more===p.web?3:5,w:()=>more===p.web?Math.min(380,innerWidth*.28):(innerWidth<700?140:170),gap:20,speed:22,fade:10});
-    const nx=W[(W.indexOf(p)+1)%W.length];$('pjNext').href='#p/'+nx.slug;$('pjNext').querySelector('b').textContent=nx.name+' →';
-    // tilt + parallax
-    const dev=$('pjDev'),cards=[...show.querySelectorAll('.fc')];const tb=show.querySelector('.tb');
-    show.onpointermove=e=>{if(reduce)return;const r=show.getBoundingClientRect(),nx2=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;
-      if(tb)tb.style.transform=`rotateX(${8-ny*8}deg) rotateY(${-16+nx*14}deg) rotateZ(-.6deg)`;else dev.style.transform=`rotateY(${nx*22}deg) rotateX(${-ny*14}deg)`;
-      cards.forEach(c=>{const z=+c.dataset.z;c.style.transform=`translate3d(${nx*z*.35}px,${ny*z*.35}px,0)`})};
-    show.onpointerleave=()=>{if(tb)tb.style.transform='';else dev.style.transform='';cards.forEach(c=>c.style.transform='')};
-    clearInterval(cycle);const sc=show.querySelectorAll('.scr img');let k=0;if(sc.length>1&&!reduce)cycle=setInterval(()=>{if(!document.documentElement.classList.contains('route-project'))return;sc[k].classList.remove('on');k=(k+1)%sc.length;sc[k].classList.add('on')},2600)}
+    $('pjIdx').innerHTML=`( _${String(n).padStart(2,'0')} ) &nbsp;<b>${esc(p.kind.split(' · ')[0])}</b>`;
+    $('pjTitle').innerHTML=esc(p.name)+'<i>.</i>';$('pjLede').innerHTML=phTxt(p.lede);
+    const meta=[['Year',p.year||''],['Role',p.role||'Product design'],['Scope',p.scope||p.kind],['Timeline',p.timeline||'']];
+    $('pjMeta').innerHTML=meta.map(m=>`<div><dt>${m[0]}</dt><dd${m[1]?'':' class="ph"'}>${m[1]?esc(m[1]):'Add'}</dd></div>`).join('')+
+      `<div><dt>Live project</dt><dd${p.live?'':' class="soon"'}>${p.live?`<a href="${esc(p.live)}" target="_blank" rel="noopener">Preview ↗</a>`:'Coming soon'}</dd></div>`;
+    // right column: cover, then text and tall mockups woven together
+    let parts=[];const mk=p.mocks;
+    const talls=mk?mk.tall:(p.web&&p.web.length?p.web:p.screens).slice(0,4).map((u,i)=>[u,p.name+' screen '+(i+1)]);
+    parts.push(mk?fig(mk.cover,p.name+' cover','1200/944'):fig(p.screens[0],p.name+' cover','1200/944',true,p.bg));
+    const txt=(c,i)=>`<div class="cz-txt cz-reveal"><h3><small>0${i+1}</small>${esc(c[0])}</h3><p>${phTxt(c[1])}</p></div>`;
+    p.cols.forEach((c,i)=>{parts.push(txt(c,i));
+      (i===0?talls.slice(0,1):i===1?talls.slice(1,3):talls.slice(3)).forEach(t=>parts.push(fig(t[0],t[1],'1200/1280',!mk,p.bg)))});
+    $('pjMain').innerHTML=parts.join('');
+    // more projects: the next two finished projects
+    const ready=W.filter(x=>x.mocks&&x!==p);const start=ready.findIndex(x=>W.indexOf(x)>W.indexOf(p));const nx=[];for(let k=0;k<Math.min(2,ready.length);k++)nx.push(ready[((start<0?0:start)+k)%ready.length]);
+    $('pjMore').innerHTML=nx.map(x=>`<a class="cz-card" href="#p/${x.slug}">${fig(x.mocks.wide,x.name+' preview','1890/1100')}<div class="cz-card-m"><b>${esc(x.name)}</b><em>${esc(x.kind)}</em><span>${esc(x.year)}</span></div></a>`).join('');
+    // reveal on scroll
+    if(csIO)csIO.disconnect();const els=document.querySelectorAll('#project .cz-reveal');
+    if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
+    else{csIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');csIO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>csIO.observe(e))}}
   addEventListener('routechange',render);addEventListener('hashchange',()=>{if(/^#p\//.test(location.hash))setTimeout(render,0)});
   window.renderProject=render;
 })();
@@ -1601,6 +1664,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
     {n:'Lion Autos',href:'#p/lions',s:'Car import website · 2026',c:['#3B2A10','#120D07'],a:'#FFC65C',k:'board',img:'work/lions/web-1.jpg'},
     {n:'Candor',href:'#p/candor',s:'Mood tracker app · 2026',c:['#5A1040','#1A0B16'],a:'#FF7AC6',k:'dash'},
     {n:'BEON Studios',href:'#p/beon',s:'Photography studio website · 2026',c:['#5A2A10','#140A06'],a:'#FF7A33',k:'map',img:'work/beon/web-1.jpg'},
+    {n:'Graticube',href:'#p/graticube',s:'Game box and card design · 2022',c:['#2E4A40','#0E1613'],a:'#8FB5A6',k:'board',img:'work/graticube/mock-cover.jpg'},
     {n:'Gratitude',href:'#p/gratitude',s:'Journal app',c:['#0D3B3A','#061413'],a:'#5EE7FF',k:'bank'}];
   const n=PROJ.length,TW=1280,TH=800;
   function art(p){const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');
