@@ -469,9 +469,17 @@ main>.ch.ch-contactpage{display:none}
 .pf-grid figure{margin:0;overflow:hidden;background:#0b0b0e;position:relative}
 .pf-grid img{display:block;width:100%;height:100%;object-fit:cover}
 .pf-full{grid-column:1/-1;aspect-ratio:16/10}.pf-wide{grid-column:span 7;aspect-ratio:4/3}.pf-narrow{grid-column:span 5;aspect-ratio:5/6}
-.pf-half{grid-column:span 6;aspect-ratio:4/3}.pf-third{grid-column:span 4;aspect-ratio:3/4}
+.pf-half{grid-column:span 6;aspect-ratio:4/3}.pf-third{grid-column:span 4;aspect-ratio:3/4}.pf-quarter{grid-column:span 3;aspect-ratio:3/4}
 .pf-grid figure.pf-light{background:#fff}
-@media (max-width:700px){.pf-wide,.pf-narrow,.pf-half{grid-column:1/-1}.pf-third{grid-column:span 6}.pf-full{aspect-ratio:4/3}}
+.pf-grid figure.pf-scr{aspect-ratio:auto!important;padding:clamp(28px,4vw,56px) 0;display:grid;place-items:center;background:color-mix(in srgb,var(--pj-a,#888) 14%,#0b0b0e);opacity:0;transform:translateY(46px) scale(.96);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.pf-grid figure.pf-scr.in{opacity:1;transform:none}
+.pf-grid figure.pf-scr img{width:auto;height:auto;width:68%;max-width:none;object-fit:contain;border-radius:26px;box-shadow:0 30px 70px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1);animation:pfFloat 7s ease-in-out infinite}
+.pf-grid figure.pf-scr.sq img{border-radius:10px;width:84%}
+.pf-grid figure.pf-scr:nth-child(2n) img{animation-delay:-2.4s}.pf-grid figure.pf-scr:nth-child(3n) img{animation-delay:-4.6s}
+@keyframes pfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.pf-grid figure.pf-scr{opacity:1;transform:none;transition:none}.pf-grid figure.pf-scr img{animation:none}}
+
+@media (max-width:700px){.pf-wide,.pf-narrow,.pf-half{grid-column:1/-1}.pf-third,.pf-quarter{grid-column:span 6}.pf-full{aspect-ratio:4/3}}
 .pj-hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#07080c}
 .pj-hero .mg{position:absolute;inset:0}
 .pj-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,8,12,.85) 0%,rgba(7,8,12,.35) 42%,rgba(7,8,12,0) 65%),linear-gradient(180deg,rgba(7,8,12,.2) 0%,rgba(7,8,12,0) 35%,rgba(7,8,12,.5) 72%,#07080c 100%)}
@@ -1823,9 +1831,12 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
     {const fr=$('pjFrame'),ph=p.device==='phone',wide=(p.web||[]).slice(),tall=p.screens.slice(0,9),cov=p.cover||wide[0]||tall[0];
       const f=(u,c,l)=>u?`<figure class="${c}${l?' pf-light':''}"><img src="${u}" alt="" loading="lazy"></figure>`:'';
       let g=f(cov,'pf-full',p.coverLight);const rest=wide.filter(u=>u!==cov);
-      g+=f(rest[0],'pf-wide')+f(rest[1]||tall[0],'pf-narrow')+f(rest[2],'pf-full');
-      g+=tall.slice(1,4).map(u=>f(u,'pf-third')).join('')+f(rest[3],'pf-half')+f(rest[4]||tall[4],'pf-half')+tall.slice(5,8).map(u=>f(u,'pf-third')).join('');
-      fr.innerHTML=`<div class="pf-meta"><span>Kind<b>${p.kind}</b></span>${p.year?`<span>Year<b>${p.year}</b></span>`:''}<span>Skills<b>${p.chips.join(', ')}</b></span>${p.link?`<span>Website<b><a href="${p.link}" target="_blank" rel="noopener">${p.link.replace(/^https?:\/\/|\/$/g,'')} ↗</a></b></span>`:''}</div><p class="pf-lede">${p.lede}</p><div class="pf-grid">${g}</div>`}
+      g+=f(rest[0],'pf-wide')+f(rest[1],'pf-narrow')+f(rest[2],'pf-full')+f(rest[3],'pf-half')+f(rest[4],'pf-half');
+      const cl=tall.length%3===0||tall.length>5?'pf-third':'pf-quarter';
+      const sc=u=>u?`<figure class="${cl} pf-scr${p.sq?' sq':''}"><img src="${u}" alt="${p.name} screen" loading="lazy"></figure>`:'';
+      g+=tall.map(sc).join('');
+      fr.innerHTML=`<div class="pf-meta"><span>Kind<b>${p.kind}</b></span>${p.year?`<span>Year<b>${p.year}</b></span>`:''}<span>Skills<b>${p.chips.join(', ')}</b></span>${p.link?`<span>Website<b><a href="${p.link}" target="_blank" rel="noopener">${p.link.replace(/^https?:\/\/|\/$/g,'')} ↗</a></b></span>`:''}</div><p class="pf-lede">${p.lede}</p><div class="pf-grid">${g}</div>`;
+      {const els=fr.querySelectorAll('.pf-scr');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});els.forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+'s';io.observe(el)})}else els.forEach(el=>el.classList.add('in'))}}
     clearInterval(cycle);const sc=show.querySelectorAll('.scr img');let k=0;if(sc.length>1&&!reduce)cycle=setInterval(()=>{if(!document.documentElement.classList.contains('route-project'))return;sc[k].classList.remove('on');k=(k+1)%sc.length;sc[k].classList.add('on')},2600)}
   addEventListener('routechange',render);addEventListener('hashchange',()=>{if(/^#p\//.test(location.hash))setTimeout(render,0)});
   window.renderProject=render;
