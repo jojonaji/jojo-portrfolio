@@ -471,6 +471,8 @@ main>.ch.ch-contactpage{display:none}
 .pf-full{grid-column:1/-1;aspect-ratio:16/10}.pf-wide{grid-column:span 7;aspect-ratio:4/3}.pf-narrow{grid-column:span 5;aspect-ratio:5/6}
 .pf-half{grid-column:span 6;aspect-ratio:4/3}.pf-third{grid-column:span 4;aspect-ratio:3/4}.pf-quarter{grid-column:span 3;aspect-ratio:3/4}
 .pf-grid figure.pf-light{background:#fff}
+.ch-project.story .pj-body>:nth-child(n+3):nth-child(-n+7),.ch-project.story #pjGal{display:none}
+.pf-grid figure.pf-nat{aspect-ratio:auto}.pf-grid figure.pf-nat img{height:auto}
 .pf-grid figure.pf-scr{aspect-ratio:auto!important;padding:clamp(28px,4vw,56px) 0;display:grid;place-items:center;background:color-mix(in srgb,var(--pj-a,#888) 14%,#0b0b0e);opacity:0;transform:translateY(46px) scale(.96);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .pf-grid figure.pf-scr.in{opacity:1;transform:none}
 .pf-grid figure.pf-scr img{width:auto;height:auto;width:68%;max-width:none;object-fit:contain;border-radius:26px;box-shadow:0 30px 70px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1);animation:pfFloat 7s ease-in-out infinite}
@@ -1751,6 +1753,12 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
       web:T('graticube',['ask.jpg','big.jpg','earth.jpg']),screens:T('graticube',['story.jpg','coins.jpg','meditation.jpg']),
       stats:[['Games','3','Ask!, Earth, B.I.G.'],['Testers','10+','countries'],['Focus','Box size','lower shipping cost'],['Launch','Sep 2022','ongoing project']],
       cols:[['Challenge','Graticube™ is a game company working with authors, movies and producers to gamify unique experiences. I was contracted to test and keep developing multiple experiences for players across the world, and to design a standout box and experience for each game, within price and shipping constraints.'],['My role','More than design: strategy calls, and monthly meetings with ambassadors and potential retailers globally. New authors and creators join from time to time, so there is a steady flow of new designs and new ways to put a game box together. I focus on the user experience of the packaging, and on box size, to cut shipping cost and stay profitable.'],['Approach','An ongoing project with a launch date of September 2022. I made sure to have a very diverse set of players, gathered from over 10 countries, to see how each game fit people with different norms and cultures, then took their feedback to improve the gameplay and content.']]},
+    {slug:'cruise9ja',cover:'work/cruise9ja/mockup.jpg',coverLight:1,story:T('cruise9ja',['overview.jpg','empathize.jpg','persona.jpg','problem.jpg','flow.jpg','wireframe.jpg','onboarding.jpg','search.jpg','payment.jpg']),pair:T('cruise9ja',['settings.jpg','screens.jpg']),name:'Cruise9ja',kind:'UX design · Mobile app',year:'',a:'#12B981',bg:'#06281c',
+      lede:'A ride-sharing app for long distance trips in Nigeria, made to take the stress out of booking and scheduling.',
+      chips:['UX design','User flow','Wireframing','UI design','Prototyping'],device:'phone',
+      screens:[],web:[],
+      stats:[['Duration','5 weeks','end to end'],['Role','UX Designer','flow to prototype'],['Persona','Kunle','27, Lagos'],['Flow','Book to ticket','search, pay, board']],
+      cols:[['Problem','Booking a long distance bus in person is slow and tedious. Confirmations are delayed, time options are few, and boarding takes long.'],['Goal','A fast sign up, searchable routes and times, seat booking with full online payment, and the ticket loaded in the app.'],['What I did','Empathy map and persona for Kunle, a freelance Cisco expert who travels by bus. Then user flow, low and high fidelity wireframes, UI design and a prototype of onboarding, search and booking, payment and ticket.']]},
     {slug:'logos',name:'Logofolio',kind:'Logos · Marks',year:'2019–2026',a:'#B36BFF',bg:'#0e0818',
       lede:'Selected logos and marks. (Placeholder: send the logo files)',chips:['Identity','Logo design'],device:'tablet',ph:['Mark 01','Mark 02','Mark 03','Mark 04','Mark 05','Mark 06','Mark 07','Mark 08'],sq:true,
       stats:[['Marks','40+','designed'],['Clients','NG','and abroad'],['Years','7','of logos'],['Styles','All','word, symbol, monogram']],
@@ -1813,7 +1821,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   function devTablet(p){const imgs=(p.web&&p.web.length?p.web:p.screens).slice(0,6);return `<div class="plinth" aria-hidden="true"></div><div class="tb3" id="pjDev"><div class="tb"><div class="scr">${imgs.map((u,i)=>`<img alt="${p.name} page ${i+1}" src="${u}"${i?'':' class="on"'}>`).join('')}</div></div><div class="tb-stand"></div></div>
     ${p.stats.slice(0,2).map((s,i)=>`<div class="fc f${i+1}" data-z="${[70,90][i]}"><small>${s[0]}</small><b>${s[1]}</b><em>${s[2]}</em></div>`).join('')}`}
   function render(){const h=location.hash.slice(1);if(!/^p\//.test(h))return;const p=W.find(x=>x.slug===h.slice(2))||W[0];
-    document.documentElement.style.setProperty('--pj-a',p.a);document.title=p.name+' · Jojo';
+    document.documentElement.style.setProperty('--pj-a',p.a);document.title=p.name+' · Jojo';document.getElementById('project').classList.toggle('story',!!p.story);
     $('pjKind').textContent=p.kind+(p.year?' · '+p.year:'');$('pjTitle').textContent=p.name;$('pjLede').textContent=p.lede;
     $('pjChips').innerHTML='<i>Skills used</i>'+p.chips.map(c=>`<span>${c}</span>`).join('');$('pjS3').textContent=p.device==='tablet'?'Website':'The app';$('pjFeat').innerHTML=`<h3>${p.featT||(p.name+' at every angle')}</h3><p>${p.feat||p.lede}</p>`;$('pjCred').innerHTML=(p.credits||[['Product design','Jojo'],['Research','Jojo'],['Build','Jojo + Claude']]).map(c=>`<li><span>${c[0]}</span><i>→</i><b>${c[1]}</b></li>`).join('');
     hero=gallery($('pjGal'),{images:p.screens,square:!!p.sq,cols:()=>innerWidth<560?2:innerWidth<900?4:innerWidth<1300?5:6,w:()=>innerWidth<560?150:innerWidth<1300?190:210,gap:26,speed:34,fade:8});
@@ -1837,6 +1845,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
       const cl=flat.length%3===0||flat.length>5?'pf-third':'pf-quarter';
       const sc=u=>u?`<figure class="${isF(u)?'pf-third':cl} pf-scr${isF(u)?' fr':''}${p.sq?' sq':''}"><img src="${u}" alt="${p.name} screen" loading="lazy"></figure>`:'';
       g+=fr3.map(sc).join('')+flat.map(sc).join('');
+      if(p.story){g=f(cov,'pf-full',p.coverLight)+p.story.map(u=>f(u,'pf-full pf-nat')).join('')+(p.pair||[]).map(u=>f(u,'pf-half pf-nat')).join('')}
       fr.innerHTML=`<div class="pf-meta"><span>Kind<b>${p.kind}</b></span>${p.year?`<span>Year<b>${p.year}</b></span>`:''}<span>Skills<b>${p.chips.join(', ')}</b></span>${p.link?`<span>Website<b><a href="${p.link}" target="_blank" rel="noopener">${p.link.replace(/^https?:\/\/|\/$/g,'')} ↗</a></b></span>`:''}</div><p class="pf-lede">${p.lede}</p><div class="pf-grid">${g}</div>`;
       {const els=fr.querySelectorAll('.pf-scr');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});els.forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+'s';io.observe(el)})}else els.forEach(el=>el.classList.add('in'))}}
     clearInterval(cycle);const sc=show.querySelectorAll('.scr img');let k=0;if(sc.length>1&&!reduce)cycle=setInterval(()=>{if(!document.documentElement.classList.contains('route-project'))return;sc[k].classList.remove('on');k=(k+1)%sc.length;sc[k].classList.add('on')},2600)}
@@ -1872,6 +1881,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
     {n:'Lion Autos',href:'#p/lions',s:'Car import website · 2026',c:['#101010','#101010'],a:'#FFC65C',k:'board',img:'work/lions/hero-card.jpg'},
     {n:'Candor',href:'#p/candor',s:'Women’s health app · 2026',c:['#ffffff','#ffffff'],a:'#C8E64A',k:'dash',light:1,img:'work/tracker/hero-card.jpg'},
     {n:'BEON Studios',href:'#p/beon',s:'Photography studio website · 2026',c:['#5A2A10','#140A06'],a:'#FF7A33',k:'map',img:'work/beon/hero-card.jpg'},
+    {n:'Cruise9ja',href:'#p/cruise9ja',s:'Ride-sharing app · 2022',c:['#06281c','#020d09'],a:'#12B981',k:'bank',light:1,img:'work/cruise9ja/hero-card.jpg'},
     {n:'Graticube',href:'#p/graticube',s:'Conversation games · Packaging',c:['#2a0f4a','#12081f'],a:'#F4B820',k:'bank',img:'work/graticube/hero-card.jpg'}];
   const n=PROJ.length,TW=1280,TH=800;
   function art(p){const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');
