@@ -1870,7 +1870,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   addEventListener('keydown',e=>{if(!running||e.target.closest&&e.target.closest('#stamps'))return;if(e.key==='ArrowRight'){T=Math.round(T)+1}else if(e.key==='ArrowLeft'){T=Math.round(T)-1}});
   document.getElementById('gcNext').onclick=()=>T=Math.round(T)+1;document.getElementById('gcPrev').onclick=()=>T=Math.round(T)-1;
-  const atHome=()=>!root.classList.contains('route-work');const pw=()=>cv.clientWidth*(cv.clientWidth<760?.84:atHome()?.5:.6),ph=()=>atHome()?Math.min(pw()/1.6,cv.clientHeight*.56):Math.min(pw()*.72,cv.clientHeight*.62),gap=()=>cv.clientWidth*.07;
+  const atHome=()=>!root.classList.contains('route-work');const pw=()=>cv.clientWidth*(cv.clientWidth<760?.84:atHome()?.5:.6),ph=()=>Math.min(pw()/1.6,cv.clientHeight*(atHome()?.56:.66)),gap=()=>cv.clientWidth*.07;
   function label(i){const p=PROJ[i];head.classList.add('swap');setTimeout(()=>{title.textContent=p.n;sub.textContent=p.s;count.textContent=String(i+1).padStart(2,'0')+'/'+String(n).padStart(2,'0');head.classList.remove('swap')},180)}
   function frame(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);last=now;const prev=idx;idx+=(T-idx)*(reduce?1:1-Math.pow(.0008,dt));vel=(idx-prev)/Math.max(dt,.001);
     const c0=Math.round(idx),cur=mod(c0);if(cur!==shown){shown=cur;label(cur)}
