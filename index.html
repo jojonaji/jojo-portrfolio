@@ -826,6 +826,25 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
 .lf-meta p{margin:5px 0 0;color:var(--muted);font-size:12.5px}
 .lf-meta a{flex:none;color:var(--text);text-decoration:none;font:500 13px/1 var(--f-display);padding-top:4px}
 .lf-meta a:hover{color:var(--thread)}
+:root[data-lfg="full"] .ch-lfwork .lf-head{display:block;margin-bottom:clamp(30px,5vw,70px)}
+:root[data-lfg="full"] .lf-head h2{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+:root[data-lfg="full"] .lf-head h2 span{color:var(--thread)}
+:root[data-lfg="full"] .lf-head p{max-width:none;margin:0;font:400 clamp(26px,4.1vw,64px)/1.04 var(--f-display);letter-spacing:-.035em;text-transform:uppercase;color:var(--text)}
+:root[data-lfg="full"] .lf-list{width:100vw;margin-left:calc(50% - 50vw);gap:10px;grid-template-columns:1.25fr .75fr;padding:0 10px}
+:root[data-lfg="full"] .lf-list li:nth-child(1),:root[data-lfg="full"] .lf-list li:nth-child(4){grid-column:1/-1}
+:root[data-lfg="full"] .lf-list li:nth-child(1) .lf-slot{aspect-ratio:16/10}
+:root[data-lfg="full"] .lf-list li:nth-child(2) .lf-slot{aspect-ratio:1.18/1}
+:root[data-lfg="full"] .lf-list li:nth-child(3) .lf-slot{aspect-ratio:.72/1}
+:root[data-lfg="full"] .lf-list li:nth-child(4) .lf-slot{aspect-ratio:21/6}
+:root[data-lfg="full"] .lf-slot,:root[data-lfg="full"] .lf-card{border-radius:0}
+:root[data-lfg="full"] .lf-meta{padding:10px 2px 14px}
+:root[data-lfg="full"] .lf-meta h3{font:500 12px/1.2 var(--f-mono);letter-spacing:.08em}
+:root[data-lfg="full"] .lf-meta p{font:400 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+:root[data-lfg="full"] .lf-meta a{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+:root[data-lfg="full"] .lf-card .f{object-fit:cover}
+:root[data-lfg="full"] .lf-card.all .t{font-size:clamp(30px,6vw,96px);bottom:50%;transform:translateY(50%);text-transform:uppercase}
+:root[data-lfg="full"] .lf-card.all .t small{font:400 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+:root[data-lfg="full"] .lf-card.all .arr{top:50%;right:4%;transform:translateY(-50%);width:84px;height:84px}
 .lf-more{display:flex;justify-content:center;margin-top:clamp(36px,5vw,56px)}
 .lf-more a{display:inline-flex;gap:10px;align-items:center;padding:14px 22px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;font:600 14px/1 var(--f-display);transition:border-color .3s}
 .lf-more a:hover{border-color:var(--thread)}
@@ -943,7 +962,7 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
   </section>
   <section class="ch ch-lf ch-lfwork" data-s="3" id="latest" aria-labelledby="lfW">
     <div class="lf-in">
-      <div class="lf-head"><h2 id="lfW">Latest projects</h2><p>Three things I shipped this year, start to finish. Scroll in from the stack above.</p></div>
+      <div class="lf-head"><h2 id="lfW">Latest projects <span>[03]</span></h2><p>I turn tangled problems into calm products. These are the ones I shipped this year, from the first sketch to the last pixel.</p></div>
       <ul class="lf-list" id="lfList">
         <li><div class="lf-slot" data-i="0"></div><div class="lf-meta"><div><h3>Termy</h3><p>School register app · Mobile + web</p></div><a href="#p/termy">↗ View project</a></div></li>
         <li><div class="lf-slot" data-i="1"></div><div class="lf-meta"><div><h3>Lion Autos</h3><p>Car import website · Brand</p></div><a href="#p/lions">↗ View project</a></div></li>
@@ -2359,16 +2378,18 @@ const qs=new URLSearchParams(location.search).get('data');set(qs?qs!=='off':save
    start = the fanned anchor in the hero (scaled down + tilted), end = the grid slot. Progress comes from scroll, staggered per card. */
 (()=>{const r=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);let on=qs.get('lf')!=='0';try{if(!qs.has('lf')){const s=localStorage.getItem('jojo-lf');if(s)on=s==='on'}}catch(e){}
+let fl=true;try{fl=localStorage.getItem('jojo-lfg')!=='cards'}catch(e){}if(qs.get('lfg'))fl=qs.get('lfg')!=='cards';r.dataset.lfg=fl?'full':'cards';
 const set=v=>{on=v;r.dataset.lf=v?'on':'off';try{localStorage.setItem('jojo-lf',r.dataset.lf)}catch(e){}fb.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='on')===v));requestAnimationFrame(()=>{measure();tick()})};
 const w=document.createElement('div');w.className='lf-flip';w.setAttribute('role','group');w.setAttribute('aria-label','Compare sections');
-w.innerHTML='<small>After hello</small><button type="button" data-v="off">Current</button><button type="button" data-v="on">Launchfolio</button>';document.body.appendChild(w);
-const fb=[...w.querySelectorAll('button')];fb.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.v==='on');if(on){const h=document.getElementById('hero');h&&scrollTo({top:h.offsetTop,behavior:reduce?'auto':'smooth'})}}));
+w.innerHTML='<small>After hello</small><button type="button" data-v="off">Current</button><button type="button" data-v="on">Launchfolio</button><button type="button" data-g="1">Full-frame grid</button>';document.body.appendChild(w);
+const gb=w.querySelector('[data-g]');const sg=()=>gb.setAttribute('aria-pressed',r.dataset.lfg==='full');sg();gb.addEventListener('click',()=>{r.dataset.lfg=r.dataset.lfg==='full'?'cards':'full';try{localStorage.setItem('jojo-lfg',r.dataset.lfg)}catch(e){}sg();requestAnimationFrame(()=>{measure();tick()})});
+const fb=[...w.querySelectorAll('button[data-v]')];fb.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.v==='on');if(on){const h=document.getElementById('hero');h&&scrollTo({top:h.offsetTop,behavior:reduce?'auto':'smooth'})}}));
 const hero=document.getElementById('hero'),work=document.getElementById('latest'),fly=document.getElementById('lfFly'),dock=document.getElementById('lfDock');
 const cards=[...fly.querySelectorAll('.lf-card')],anc=[...document.querySelectorAll('.lf-anc')],slots=[...document.querySelectorAll('.lf-slot')],lis=slots.map(s=>s.parentNode);
 let M=null;const rel=(el,base)=>{const a=el.getBoundingClientRect(),b=base.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}};
 function measure(){if(!on||hero.offsetParent===null){M=null;return}
   const S=slots.map(s=>rel(s,hero)),A=anc.map(a=>rel(a,hero));
-  const W=S[0].w,H=S[0].h;cards.forEach(c=>{c.style.width=W+'px';c.style.height=H+'px'});
+  const W=S.map(q=>q.w),H=S.map(q=>q.h);cards.forEach((c,i)=>{c.style.width=W[i]+'px';c.style.height=H[i]+'px'});
   const top=hero.offsetTop,sl=slots[0].getBoundingClientRect().top+scrollY;
   M={S,A,W,H,s0:top-innerHeight*.05,s1:sl-innerHeight*.16}}
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=x=>x<0?0:x>1?1:x;
@@ -2380,8 +2401,8 @@ function tick(){if(!M){dock.classList.remove('on');return}
   const T=reduce?1:cl((scrollY-M.s0)/Math.max(1,M.s1-M.s0)),n=cards.length;
   cards.forEach((c,i)=>{const st=i*.09,p=ease(cl((T-st)/(1-.09*(n-1)))),a=M.A[i],s=M.S[i];
     const fan=(1-p)*spread,sx=a.x+a.w/2+(i-1.5)*26*fan,sy=a.y+a.h/2-(i%2?14:-6)*fan,rr=+anc[i].dataset.r*(1+.35*fan);
-    const cx=sx+(s.x+s.w/2-sx)*p,cy=sy+(s.y+s.h/2-sy)*p,sc=(a.w/M.W)+(1-a.w/M.W)*p,rot=rr*(1-p);
-    c.style.transform=`translate(${cx-M.W/2}px,${cy-M.H/2}px) rotate(${rot}deg) scale(${sc})`;c.style.zIndex=p>.5?20+i:10-i;
+    const cx=sx+(s.x+s.w/2-sx)*p,cy=sy+(s.y+s.h/2-sy)*p,sc=(a.w/M.W[i])+(1-a.w/M.W[i])*p,rot=rr*(1-p);
+    c.style.transform=`translate(${cx-M.W[i]/2}px,${cy-M.H[i]/2}px) rotate(${rot}deg) scale(${sc})`;c.style.zIndex=p>.5?20+i:10-i;
     lis[i].classList.toggle('in',p>.92)});
   const wb=work.getBoundingClientRect();dock.classList.toggle('on',scrollY>M.s0+innerHeight*.35&&wb.bottom>innerHeight*.5)}
 set(on);addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{measure();tick()});addEventListener('load',()=>{measure();tick()});
