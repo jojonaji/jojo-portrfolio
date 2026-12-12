@@ -887,7 +887,7 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
   <div class="dl-cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="dl-rl"><span class="dl-mk"></span></div>
   <div class="dl-rb"><span class="dl-mk"></span></div>
-  <div class="dl-side">06.5244° N · 03.3792° E · <b>JJ/PD-26</b></div>
+  <div class="dl-side">LAGOS, NG · 06.5244° N · 03.3792° E · <b>JJ/PD-26</b></div>
   <div class="dl-tick"><span class="dl-tick-lab"><i></i>SEC <span id="dlIdx">01</span>/<span id="dlTot">06</span> <span id="dlName">INTRO</span></span><div class="dl-run" id="dlRun"></div><span class="dl-hr"><span>X <b id="dlX">0000</b></span><span>Y <b id="dlY">0000</b></span><span class="dl-bar"></span><span class="dl-pg"></span><b id="dlP">000%</b></span></div>
 </div>
 
@@ -2320,7 +2320,7 @@ const GL='▚▞▟#/\\<>_01';function scr(el,txt){if(el.textContent===txt)retur
   el._s=setInterval(()=>{f++;el.textContent=[...txt].map((c,k)=>k<f*txt.length/9||c===' '?c:GL[Math.random()*GL.length|0]).join('');if(f>=9){clearInterval(el._s);el.textContent=txt}},32)}
 /* ticker */
 const tz=()=>{try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){return'--:--'}};
-function tick(){const it=['JOJO / <em>PRODUCT DESIGN</em>','STATUS <em>●</em> OPEN TO WORK','BOOKING Q1’27','LAT 06.5244 N · LON 03.3792 E','LOCAL '+tz()+' WAT','EXP 11 YRS','RELEASES 40+','FIELDS FINTECH / HEALTH / TEAM TOOLS','THEME '+(r.dataset.theme==='light'?'LIGHT':'DARK'),'BUILD 2026.12','MANIFEST JJ/PD-26'];
+function tick(){const it=['JOJO / <em>PRODUCT DESIGN</em>','STATUS <em>●</em> OPEN TO WORK','BOOKING Q1’27','LOC LAGOS, NIGERIA','LAT 06.5244 N · LON 03.3792 E','NG TIME '+tz()+' WAT','EXP 11 YRS','RELEASES 40+','FIELDS FINTECH / HEALTH / TEAM TOOLS','THEME '+(r.dataset.theme==='light'?'LIGHT':'DARK'),'BUILD 2026.12','MANIFEST JJ/PD-26'];
   const h=it.map(s=>'<span>'+s+'</span>').join('');$('dlRun').innerHTML=h+h}
 /* readouts */
 let mx=0,my=0,raf=0;function paint(){raf=0;const W=innerWidth,H=innerHeight;r.style.setProperty('--mx',(mx-10)+'px');r.style.setProperty('--my',my+'px');
