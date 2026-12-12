@@ -12,16 +12,20 @@
 
 <script>document.documentElement.lang='en'</script>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" href="fonts/figtree-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700..900&family=Playfair+Display:ital,wght@1,400&family=Space+Grotesk:wght@400;500;700&display=swap">
 <style>
+/* Figtree: self-hosted, SIL OFL. Stands in for Glide (Glide is cut from Lineto's licensed Circular, so it can't be hosted). */
+@font-face{font-family:"Figtree";src:url("fonts/figtree-var.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-var-italic.woff2") format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
 /* Layout: one sticky particle stage; three scroll chapters morph the particles (sphere > wordmark > thread ribbon). Dark-only on purpose: this is the dark showcase mode. */
 :root{
   color-scheme:dark;
   --ground:#0E0E12; --surface:#17171D; --text:#F1F0EC; --muted:#9497A3; --line:#2A2B33;
   --cobalt:#E3361F; --thread:#E3361F; --thread-deep:#E3361F; /* v42: thread red everywhere for now (was cobalt #7484FF / thread #FF4B33) */
-  --f-display:"Space Grotesk",system-ui,sans-serif;
-  --f-title:"Gabarito","Space Grotesk",system-ui,sans-serif;
+  --f-display:"Figtree","Space Grotesk",system-ui,sans-serif; /* v-type: Glide-style geometric sans for headings + labels */
+  --f-title:"Figtree","Gabarito",system-ui,sans-serif;
   --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
 }
 /* Light mode: gallery white. Dark stays the default showcase; the nav switch flips it and is remembered. */
@@ -30,6 +34,13 @@
   --ground:#E9EDF4; --surface:#F6F8FC; --text:#090A10; --muted:#454957; --line:#C8CEDA; /* v47: bluish off-white, darker muted so light things read */
   --cobalt:#E3361F; --thread:#E3361F; --thread-deep:#E3361F;
 }
+/* Before/after type check: add ?type to the URL to get the toggle. data-type="before" puts the old fonts back. */
+:root[data-type="before"]{--f-display:"Space Grotesk",system-ui,sans-serif;--f-title:"Gabarito","Space Grotesk",system-ui,sans-serif}
+.type-flip{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:60;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(10px);font:600 12px/1 var(--f-display);letter-spacing:.04em}
+.type-flip button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;color:var(--muted);transition:background-color .25s,color .25s}
+.type-flip button[aria-pressed="true"]{background:var(--thread);color:#fff}
+.type-flip button:focus-visible{outline:2px solid var(--thread);outline-offset:2px}
+.type-flip small{align-self:center;padding:0 8px 0 6px;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em}
 *{box-sizing:border-box}
 html,body{background:var(--ground);color:var(--text);transition:background-color .5s,color .5s}
 body{font-family:var(--f-body);font-size:15px;line-height:1.5}
@@ -1172,7 +1183,7 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
     for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc)}
   if(h1&&!reduce){(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{paintText();textOK=true;document.documentElement.classList.add('gltext')})}
-  addEventListener('themechange',()=>{if(textOK)paintText()});
+  addEventListener('themechange',()=>{if(textOK)paintText()});addEventListener('typechange',()=>{if(textOK)paintText()});
   requestAnimationFrame(frame);
   const t=document.getElementById('inkToggle');
   if(t){t.setAttribute('aria-pressed',String(on));t.addEventListener('click',()=>{on=!on;t.setAttribute('aria-pressed',String(on));if(on){init()}})}
@@ -2092,5 +2103,14 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
 document.querySelector('.nav-home')?.addEventListener('click',()=>{setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),60)});
 </script>
 
+<script>
+/* Type toggle: shows only with ?type in the URL (press T to flip). */
+(()=>{if(!/[?&]type\b/.test(location.search))return;const r=document.documentElement,w=document.createElement('div');w.className='type-flip';w.setAttribute('role','group');w.setAttribute('aria-label','Compare typefaces');
+w.innerHTML='<small>Type</small><button type="button" data-v="after">Figtree (new)</button><button type="button" data-v="before">Before</button>';
+const set=v=>{if(v==='before')r.dataset.type='before';else delete r.dataset.type;w.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));dispatchEvent(new Event('typechange'))};
+w.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.v)});
+addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))set(r.dataset.type==='before'?'after':'before')});
+document.body.appendChild(w);set('after')})();
+</script>
 </body>
 </html>
