@@ -804,7 +804,7 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
 .lf-card{position:absolute;left:0;top:0;border-radius:18px;overflow:hidden;pointer-events:auto;transform-origin:50% 50%;will-change:transform;display:block;color:#fff;text-decoration:none;
   box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -30px rgba(0,0,0,.75),0 8px 20px -12px rgba(0,0,0,.5);background:var(--c1)}
 .lf-card .bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,var(--c2),transparent 60%),linear-gradient(160deg,var(--c1),var(--c3))}
-.lf-card .f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+.lf-card .f{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
 .lf-card:hover .f{transform:scale(1.03)}
 .lf-card .tag{position:absolute;left:14px;bottom:12px;font:600 11px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);color:#fff}
 .lf-card.all{background:var(--thread)}
@@ -935,7 +935,7 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
       <ul class="lf-tags"><li>Research</li><li>Product strategy</li><li>Interaction</li><li>Design systems</li><li>Prototyping</li></ul>
     </div>
     <div class="lf-fly" id="lfFly">
-      <a class="lf-card" data-i="0" href="#p/termy" aria-label="Termy case study" style="--c1:#06060A;--c2:#1B2CC9;--c3:#06060A"><span class="bg"></span><img class="f" src="work/termy/hero-hand.jpg" alt="" loading="lazy"><span class="tag">Product design</span></a>
+      <a class="lf-card" data-i="0" href="#p/termy" aria-label="Termy case study" style="--c1:#000;--c2:#000;--c3:#000"><span class="bg"></span><img class="f" src="work/termy/hero-hand.jpg" alt="" loading="lazy"><span class="tag">Product design</span></a>
       <a class="lf-card" data-i="1" href="#p/lions" aria-label="Lion Autos case study" style="--c1:#3B2A10;--c2:#E8B04A;--c3:#120D07"><span class="bg"></span><img class="f" src="work/lions/hero-card.jpg" alt="" loading="lazy"><span class="tag">Web · Brand</span></a>
       <a class="lf-card" data-i="2" href="#p/beon" aria-label="BEON Studios case study" style="--c1:#5A2A10;--c2:#FF7A33;--c3:#140A06"><span class="bg"></span><img class="f" src="work/beon/hero-card.jpg" alt="" loading="lazy"><span class="tag">Website</span></a>
       <a class="lf-card all" data-i="3" href="#work" aria-label="All work"><span class="bg"></span><span class="arr" aria-hidden="true">↗</span><span class="t">The whole archive<small>Candor, Gratitude and more</small></span></a>
@@ -1815,7 +1815,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // href: link each card to its case study page later (e.g. 'work/ledger.html'). Empty = the card does not navigate.
   const PROJ=[
-    {n:'Termy',href:'#p/termy',s:'School register app · 2026',c:['#06060A','#06060A'],a:'#7484FF',k:'list',img:'work/termy/hero-hand.jpg'},
+    {n:'Termy',href:'#p/termy',s:'School register app · 2026',c:['#000000','#000000'],a:'#7484FF',k:'list',img:'work/termy/hero-hand.jpg'},
     {n:'Lion Autos',href:'#p/lions',s:'Car import website · 2026',c:['#3B2A10','#120D07'],a:'#FFC65C',k:'board',img:'work/lions/hero-card.jpg'},
     {n:'Candor',href:'#p/candor',s:'Mood tracker app · 2026',c:['#5A1040','#1A0B16'],a:'#FF7AC6',k:'dash'},
     {n:'BEON Studios',href:'#p/beon',s:'Photography studio website · 2026',c:['#5A2A10','#140A06'],a:'#FF7A33',k:'map',img:'work/beon/hero-card.jpg'},
@@ -1825,7 +1825,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
     const g=x.createLinearGradient(0,0,TW,TH);g.addColorStop(0,p.c[0]);g.addColorStop(1,p.c[1]);x.fillStyle=g;x.fillRect(0,0,TW,TH);
     const rr=(X,Y,w,h,ra,f)=>{x.beginPath();x.roundRect(X,Y,w,h,ra);x.fillStyle=f;x.fill()};
     // the design fills the whole card (cover crop), with a scrim so the name stays readable
-    if(p.im&&p.im.naturalWidth){const iw=p.im.naturalWidth,ih=p.im.naturalHeight,k=Math.max(TW/iw,TH/ih),w=iw*k,h=ih*k;
+    if(p.im&&p.im.naturalWidth){const iw=p.im.naturalWidth,ih=p.im.naturalHeight,k=Math.min(TW/iw,TH/ih),w=iw*k,h=ih*k;
       x.drawImage(p.im,0,0,iw,ih,(TW-w)/2,(TH-h)*(p.fit==='top'?0:.5),w,h)}
     else{const r=x.createRadialGradient(TW*.78,TH*.3,0,TW*.78,TH*.3,TW*.6);r.addColorStop(0,p.a+'55');r.addColorStop(1,p.a+'00');x.fillStyle=r;x.fillRect(0,0,TW,TH);
       for(let i=0;i<4200;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.05})`;x.fillRect(Math.random()*TW,Math.random()*TH,1.5,1.5)}
