@@ -1736,12 +1736,12 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
       screens:T('beon',['m-01.jpg','m-02.jpg','m-03.jpg','m-04.jpg']),web:T('beon',['web-1.jpg','web-2.jpg','web-3.jpg','web-4.jpg','web-5.jpg']),
       stats:[['Services','6','portrait to aerial'],['Hero','Full-bleed','portrait photography'],['Built in','Framer','with scroll motion'],['Contact','1 tap','email or Instagram']],
       cols:[['Challenge','A photography studio site has to let the pictures speak first, while still making it clear what I shoot and how to book me.'],['What I did','Designed and built the BEON Studios site: a full-bleed portrait hero, a scrolling expertise section for each service, client reviews and a big orange Let’s Talk shutter.'],['Outcome','(Placeholder) Add results, e.g. enquiries or bookings since launch.']]},
-    {slug:'graticube',cover:'work/graticube/ask.jpg',name:'Graticube',kind:'Games · Product design',year:'',a:'#F4B820',bg:'#1a0b2e',
-      lede:'Conversation games in a cube. Ask!, Earth and B.I.G. each turn a box into a reason to talk, with card decks, packaging and a QR bridge to the story.',
-      chips:['Product design','Packaging','Games'],device:'tablet',sq:true,
+    {slug:'graticube',cover:'work/graticube/ask.jpg',link:'https://graticube.game/',name:'Graticube',kind:'UX design · Packaging · Games',year:'',a:'#F4B820',bg:'#1a0b2e',
+      lede:'Games that build trust between strangers, friends and even family. A showcase of box and card 3D renders.',
+      chips:['UX design','Packaging','Strategy'],device:'tablet',sq:true,
       web:T('graticube',['ask.jpg','big.jpg','earth.jpg']),screens:T('graticube',['story.jpg','coins.jpg','meditation.jpg']),
-      stats:[['Games','3','Ask!, Earth, B.I.G.'],['Format','Cube','card decks inside'],['Players','Any','15 min each'],['Ages','13+','family to team']],
-      cols:[['Challenge','(Add) What the games had to do, and for whom.'],['What I did','(Add) Your role: packaging, card design, the cube mockups.'],['Outcome','(Add) Results and the website link.']]},
+      stats:[['Games','3','Ask!, Earth, B.I.G.'],['Testers','10+','countries'],['Focus','Box size','lower shipping cost'],['Launch','Sep 2022','ongoing project']],
+      cols:[['Challenge','Graticube™ is a game company working with authors, movies and producers to gamify unique experiences. I was contracted to test and keep developing multiple experiences for players across the world, and to design a standout box and experience for each game, within price and shipping constraints.'],['My role','More than design: strategy calls, and monthly meetings with ambassadors and potential retailers globally. New authors and creators join from time to time, so there is a steady flow of new designs and new ways to put a game box together. I focus on the user experience of the packaging, and on box size, to cut shipping cost and stay profitable.'],['Approach','An ongoing project with a launch date of September 2022. I made sure to have a very diverse set of players, gathered from over 10 countries, to see how each game fit people with different norms and cultures, then took their feedback to improve the gameplay and content.']]},
     {slug:'logos',name:'Logofolio',kind:'Logos · Marks',year:'2019–2026',a:'#B36BFF',bg:'#0e0818',
       lede:'Selected logos and marks. (Placeholder: send the logo files)',chips:['Identity','Logo design'],device:'tablet',ph:['Mark 01','Mark 02','Mark 03','Mark 04','Mark 05','Mark 06','Mark 07','Mark 08'],sq:true,
       stats:[['Marks','40+','designed'],['Clients','NG','and abroad'],['Years','7','of logos'],['Styles','All','word, symbol, monogram']],
@@ -1825,7 +1825,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
       let g=f(cov,'pf-full',p.coverLight);const rest=wide.filter(u=>u!==cov);
       g+=f(rest[0],'pf-wide')+f(rest[1]||tall[0],'pf-narrow')+f(rest[2],'pf-full');
       g+=tall.slice(1,4).map(u=>f(u,'pf-third')).join('')+f(rest[3],'pf-half')+f(rest[4]||tall[4],'pf-half')+tall.slice(5,8).map(u=>f(u,'pf-third')).join('');
-      fr.innerHTML=`<div class="pf-meta"><span>Kind<b>${p.kind}</b></span>${p.year?`<span>Year<b>${p.year}</b></span>`:''}<span>Skills<b>${p.chips.join(', ')}</b></span></div><p class="pf-lede">${p.lede}</p><div class="pf-grid">${g}</div>`}
+      fr.innerHTML=`<div class="pf-meta"><span>Kind<b>${p.kind}</b></span>${p.year?`<span>Year<b>${p.year}</b></span>`:''}<span>Skills<b>${p.chips.join(', ')}</b></span>${p.link?`<span>Website<b><a href="${p.link}" target="_blank" rel="noopener">${p.link.replace(/^https?:\/\/|\/$/g,'')} ↗</a></b></span>`:''}</div><p class="pf-lede">${p.lede}</p><div class="pf-grid">${g}</div>`}
     clearInterval(cycle);const sc=show.querySelectorAll('.scr img');let k=0;if(sc.length>1&&!reduce)cycle=setInterval(()=>{if(!document.documentElement.classList.contains('route-project'))return;sc[k].classList.remove('on');k=(k+1)%sc.length;sc[k].classList.add('on')},2600)}
   addEventListener('routechange',render);addEventListener('hashchange',()=>{if(/^#p\//.test(location.hash))setTimeout(render,0)});
   window.renderProject=render;
