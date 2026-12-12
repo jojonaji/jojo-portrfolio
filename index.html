@@ -870,7 +870,7 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
 .lf-dock a+a{background:var(--ground);color:var(--text);border:1px solid var(--line)}
 .lf-dock svg{width:17px;height:17px}
 /* compare pill */
-.lf-flip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:60;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(10px);font:600 12px/1 var(--f-display);letter-spacing:.04em}
+.lf-flip{display:none!important;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:60;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(10px);font:600 12px/1 var(--f-display);letter-spacing:.04em}
 :root[data-grid="on"] .lf-flip{bottom:calc(var(--dl-tk) + 16px)}
 .lf-flip small{align-self:center;padding:0 8px 0 10px;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em}
 .lf-flip button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;color:var(--muted);transition:background-color .25s,color .25s}
@@ -2396,7 +2396,7 @@ const qs=new URLSearchParams(location.search).get('data');set(qs?qs!=='off':save
 /* Launchfolio-style variant: hero card stack -> Latest projects grid. Cards are laid out at their grid size and moved with one transform:
    start = the fanned anchor in the hero (scaled down + tilted), end = the grid slot. Progress comes from scroll, staggered per card. */
 (()=>{const r=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const qs=new URLSearchParams(location.search);let on=qs.get('lf')!=='0';try{if(!qs.has('lf')){on=localStorage.getItem('jojo-lf3')!=='off'}}catch(e){}
+const qs=new URLSearchParams(location.search);let on=qs.get('lf')!=='0';
 let fl=false;try{fl=localStorage.getItem('jojo-lfg3')==='full'}catch(e){}if(qs.get('lfg'))fl=qs.get('lfg')==='full';r.dataset.lfg=fl?'full':'cards';
 const set=v=>{on=v;r.dataset.lf=v?'on':'off';try{localStorage.setItem('jojo-lf3',r.dataset.lf)}catch(e){}fb.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='on')===v));requestAnimationFrame(()=>{measure();tick()})};
 const w=document.createElement('div');w.className='lf-flip';w.setAttribute('role','group');w.setAttribute('aria-label','Compare sections');
