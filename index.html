@@ -756,6 +756,92 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
 </style>
 <script>try{var _t=localStorage.getItem('jojo-theme');if(_t==='light'||_t==='dark')document.documentElement.dataset.theme=_t}catch(e){}</script>
 
+<style>
+/* ===== Launchfolio-style hero + Latest projects (variant). Toggle: bottom-right pill, or ?lf=0 for the current sections. =====
+   After the intro + statement, a light-touch hero with a fanned card stack; on scroll each card leaves the stack and lands in its slot in the project grid. */
+:root[data-lf="on"] main>.ch-soul,:root[data-lf="on"] main>.ch3{display:none}
+:root:not([data-lf="on"]) main>.ch-lf{display:none}
+.ch-lf{--lf-w:min(1200px,calc(100vw - 2*max(20px,4vw)));background:var(--ground);pointer-events:auto;padding-left:0!important;padding-right:0!important}
+.ch-lf::before{content:"";position:absolute;inset:0;-webkit-mask:linear-gradient(transparent,#000 30vh);mask:linear-gradient(transparent,#000 30vh);pointer-events:none;background:linear-gradient(var(--line),var(--line)) calc(50% - var(--lf-w)/2 - 1px) 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) calc(50% + var(--lf-w)/2) 0/1px 100% no-repeat;opacity:.7}
+.lf-in{width:var(--lf-w);margin:0 auto;position:relative}
+.ch-lfhero{background:linear-gradient(to bottom,transparent,var(--ground) 32vh);z-index:4;min-height:100vh;padding-bottom:6vh;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
+.lf-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.lf-badge{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font:500 12.5px/1 var(--f-display);color:var(--text);box-shadow:0 6px 18px -10px rgba(0,0,0,.35)}
+.lf-badge i{width:8px;height:8px;border-radius:50%;background:var(--thread);box-shadow:0 0 0 0 color-mix(in srgb,var(--thread) 60%,transparent);animation:lfPulse 2.2s infinite}
+@keyframes lfPulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.lf-h{margin:22px 0 22px;font-family:var(--f-display);font-weight:600;font-size:clamp(44px,5.6vw,86px);line-height:.98;letter-spacing:-.045em}
+.lf-h span{display:block;color:var(--muted);opacity:.85}
+.lf-h em{font-style:normal;color:var(--thread)}
+.lf-sub{margin:0 0 34px;max-width:44ch;font-size:clamp(15px,1.15vw,17.5px);line-height:1.5;color:var(--muted)}
+.lf-sub b{color:var(--text);font-weight:600}
+.lf-cta{display:inline-flex;align-items:center;gap:12px;padding:7px 22px 7px 7px;border-radius:999px;background:var(--text);color:var(--ground);text-decoration:none;font:600 15px/1 var(--f-display);box-shadow:0 14px 30px -14px rgba(0,0,0,.6),inset 0 -3px 8px rgba(255,255,255,.12);transition:transform .3s cubic-bezier(.2,.9,.2,1),box-shadow .3s}
+.lf-cta:hover{transform:translateY(-2px);box-shadow:0 20px 38px -16px rgba(0,0,0,.7)}
+.lf-cta img,.lf-ava{width:38px;height:38px;border-radius:50%;object-fit:cover;display:block}
+.lf-cta:focus-visible,.lf-card:focus-visible,.lf-more:focus-visible,.lf-dock a:focus-visible{outline:2px solid var(--thread);outline-offset:3px}
+.lf-stack{position:relative;aspect-ratio:1/.86;width:100%}
+.lf-anc{position:absolute;width:62%;aspect-ratio:4/3;border-radius:16px}
+.lf-anc[data-i="0"]{left:22%;top:14%}.lf-anc[data-i="1"]{left:34%;top:4%}.lf-anc[data-i="2"]{left:4%;top:22%}.lf-anc[data-i="3"]{left:36%;top:28%}
+.lf-proof{display:flex;align-items:center;gap:clamp(18px,3vw,40px);margin-top:clamp(40px,8vh,80px);padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lf-pf{display:flex;align-items:center;gap:12px;flex:none;font:500 13px/1.3 var(--f-display);color:var(--muted)}
+.lf-pf b{display:block;color:var(--text);letter-spacing:.18em;font-size:11px}
+.lf-mq{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.lf-mq div{display:flex;gap:56px;width:max-content;animation:lfMq 26s linear infinite}
+.lf-mq span{font:700 clamp(18px,1.6vw,24px)/1 var(--f-display);letter-spacing:-.03em;color:var(--muted);opacity:.75;white-space:nowrap}
+.lf-mq span::before{content:"✳ ";color:var(--thread);opacity:.9}
+@keyframes lfMq{to{transform:translateX(-50%)}}
+/* flying cards */
+.lf-fly{position:absolute;inset:0;pointer-events:none;z-index:2}
+.lf-card{position:absolute;left:0;top:0;border-radius:18px;overflow:hidden;pointer-events:auto;transform-origin:50% 50%;will-change:transform;display:block;color:#fff;text-decoration:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -30px rgba(0,0,0,.75),0 8px 20px -12px rgba(0,0,0,.5);background:var(--c1)}
+.lf-card .bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,var(--c2),transparent 60%),linear-gradient(160deg,var(--c1),var(--c3))}
+.lf-card .d{position:absolute;left:7%;top:12%;width:80%;border-radius:10px;box-shadow:0 24px 50px -20px rgba(0,0,0,.8);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.lf-card .m{position:absolute;right:6%;bottom:-14%;width:25%;border-radius:14px;box-shadow:0 20px 40px -14px rgba(0,0,0,.85);transform:rotate(4deg);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.lf-card:hover .d{transform:translateY(-6px) scale(1.015)}.lf-card:hover .m{transform:rotate(1deg) translateY(-12px)}
+.lf-card .tag{position:absolute;left:14px;bottom:12px;font:600 11px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);color:#fff}
+.lf-card.all{background:var(--thread)}
+.lf-card.all .bg{background:radial-gradient(90% 80% at 100% 0%,#FF7A5C,transparent 60%),linear-gradient(150deg,#E3361F,#8E1A0C)}
+.lf-card.all .t{position:absolute;left:8%;bottom:10%;right:8%;font:600 clamp(26px,3vw,46px)/.95 var(--f-display);letter-spacing:-.04em}
+.lf-card.all .t small{display:block;margin-top:14px;font:500 13px/1.3 var(--f-body);letter-spacing:0;opacity:.85}
+.lf-card.all .arr{position:absolute;right:7%;top:9%;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center;font-size:22px;transition:transform .4s}
+.lf-card.all:hover .arr{transform:rotate(45deg)}
+/* latest projects */
+.ch-lfwork{z-index:3;padding-top:clamp(80px,14vh,160px);padding-bottom:clamp(80px,14vh,160px)}
+.lf-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(28px,4vw,48px)}
+.lf-head h2{margin:0;font:600 clamp(40px,5vw,76px)/.95 var(--f-display);letter-spacing:-.045em}
+.lf-head p{margin:0;max-width:30ch;color:var(--muted);font-size:14px}
+.lf-list{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,28px) clamp(18px,2vw,28px);list-style:none;margin:0;padding:0}
+.lf-slot{aspect-ratio:4/3;border-radius:18px;background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.lf-meta{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:16px 2px 8px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.lf-list li.in .lf-meta{opacity:1;transform:none}
+.lf-meta h3{margin:0;font:600 19px/1.2 var(--f-display);letter-spacing:-.02em}
+.lf-meta p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.lf-meta a{flex:none;color:var(--text);text-decoration:none;font:500 13px/1 var(--f-display);padding-top:4px}
+.lf-meta a:hover{color:var(--thread)}
+.lf-more{display:flex;justify-content:center;margin-top:clamp(36px,5vw,56px)}
+.lf-more a{display:inline-flex;gap:10px;align-items:center;padding:14px 22px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;font:600 14px/1 var(--f-display);transition:border-color .3s}
+.lf-more a:hover{border-color:var(--thread)}
+/* floating dock (appears once you are past the hero) */
+.lf-dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:57;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 20px;border-radius:999px;background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -18px rgba(0,0,0,.6);
+  transform:translate(-50%,140%);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.2,1),opacity .4s;font-family:var(--f-display)}
+.lf-dock.on{transform:translate(-50%,0);opacity:1}
+:root[data-grid="on"] .lf-dock{bottom:calc(var(--dl-tk) + 18px)}
+.lf-dock span{margin-right:14px;font:600 13.5px/1.25 var(--f-display)}
+.lf-dock span small{display:block;font:400 11.5px/1.2 var(--f-body);color:var(--muted)}
+.lf-dock a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ground);background:var(--text);text-decoration:none}
+.lf-dock a+a{background:var(--ground);color:var(--text);border:1px solid var(--line)}
+.lf-dock svg{width:17px;height:17px}
+/* compare pill */
+.lf-flip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:60;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(10px);font:600 12px/1 var(--f-display);letter-spacing:.04em}
+:root[data-grid="on"] .lf-flip{bottom:calc(var(--dl-tk) + 16px)}
+.lf-flip small{align-self:center;padding:0 8px 0 10px;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em}
+.lf-flip button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;color:var(--muted);transition:background-color .25s,color .25s}
+.lf-flip button[aria-pressed="true"]{background:var(--thread);color:#fff}
+.lf-flip button:focus-visible{outline:2px solid var(--thread);outline-offset:2px}
+:root.route-work .lf-dock,:root.route-about .lf-dock,:root.route-project .lf-dock,:root.route-contact .lf-dock{display:none}
+@media (max-width:900px){.lf-grid{grid-template-columns:1fr}.lf-stack{width:min(520px,100%);margin:10px auto 0}.ch-lfhero{padding-top:96px}}
+@media (max-width:640px){.lf-list{grid-template-columns:1fr}.lf-head{flex-direction:column;align-items:start}.lf-proof{flex-direction:column;align-items:start}.lf-mq{width:100%}.lf-dock{display:none}.lf-flip small{display:none}}
+@media (prefers-reduced-motion:reduce){.lf-mq div{animation:none}.lf-badge i{animation:none}}
+</style>
 <div id="veil" aria-hidden="true"></div>
 <div class="rc-wrap" id="rcWrap" aria-hidden="true"><div class="rc" role="dialog" aria-modal="true" aria-labelledby="rcT">
   <button type="button" class="rc-x" id="rcX" aria-label="Close">✕</button>
@@ -817,6 +903,41 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
     </div>
     <p class="lede">Product designer working across fintech, health<br>and tools for teams. 11 years. (Placeholder copy)</p>
     <div class="follow">Move across the words · scroll <span>↓</span></div>
+  </section>
+  <section class="ch ch-lf ch-lfhero" data-s="3" id="hero" aria-labelledby="lfH">
+    <div class="lf-in lf-grid">
+      <div class="lf-copy">
+        <span class="lf-badge"><i aria-hidden="true"></i>Available for new projects · 2027</span>
+        <h2 class="lf-h" id="lfH"><span>Tangled problems,</span>calm products.</h2>
+        <p class="lf-sub"><b>Product design for fintech, health and tools for teams.</b> From the first interview to the last pixel that ships, I make things people come back to.</p>
+        <a class="lf-cta" href="#contact"><img src="work/jojo-avatar.jpg" alt="" width="38" height="38">Book a call with me</a>
+      </div>
+      <div class="lf-stack" id="lfStack" aria-hidden="true">
+        <div class="lf-anc" data-i="0" data-r="-4"></div><div class="lf-anc" data-i="1" data-r="7"></div><div class="lf-anc" data-i="2" data-r="-11"></div><div class="lf-anc" data-i="3" data-r="13"></div>
+      </div>
+    </div>
+    <div class="lf-in lf-proof">
+      <div class="lf-pf"><img class="lf-ava" src="work/jojo-avatar.jpg" alt="" width="38" height="38"><div><b>★★★★★</b>11 years · 40+ releases</div></div>
+      <div class="lf-mq" aria-label="Clients and products"><div><span>Termy</span><span>Lion Autos</span><span>BEON Studios</span><span>Model College</span><span>Candor</span><span>Gratitude</span><span aria-hidden="true">Termy</span><span aria-hidden="true">Lion Autos</span><span aria-hidden="true">BEON Studios</span><span aria-hidden="true">Model College</span><span aria-hidden="true">Candor</span><span aria-hidden="true">Gratitude</span></div></div>
+    </div>
+    <div class="lf-fly" id="lfFly">
+      <a class="lf-card" data-i="0" href="#p/termy" aria-label="Termy case study" style="--c1:#1B2CC9;--c2:#7484FF;--c3:#0B0F3A"><span class="bg"></span><img class="d" src="work/termy/web-teacher-home.jpg" alt="" loading="lazy"><img class="m" src="work/termy/app-01.jpg" alt="" loading="lazy"><span class="tag">Product design</span></a>
+      <a class="lf-card" data-i="1" href="#p/lions" aria-label="Lion Autos case study" style="--c1:#3B2A10;--c2:#E8B04A;--c3:#120D07"><span class="bg"></span><img class="d" src="work/lions/web-1.jpg" alt="" loading="lazy"><img class="m" src="work/lions/m-01.jpg" alt="" loading="lazy"><span class="tag">Web · Brand</span></a>
+      <a class="lf-card" data-i="2" href="#p/beon" aria-label="BEON Studios case study" style="--c1:#5A2A10;--c2:#FF7A33;--c3:#140A06"><span class="bg"></span><img class="d" src="work/beon/web-1.jpg" alt="" loading="lazy"><img class="m" src="work/beon/m-01.jpg" alt="" loading="lazy"><span class="tag">Website</span></a>
+      <a class="lf-card all" data-i="3" href="#work" aria-label="All work"><span class="bg"></span><span class="arr" aria-hidden="true">↗</span><span class="t">The whole archive<small>Candor, Gratitude and more</small></span></a>
+    </div>
+  </section>
+  <section class="ch ch-lf ch-lfwork" data-s="3" id="latest" aria-labelledby="lfW">
+    <div class="lf-in">
+      <div class="lf-head"><h2 id="lfW">Latest projects</h2><p>Three things I shipped this year, start to finish. Scroll in from the stack above.</p></div>
+      <ul class="lf-list" id="lfList">
+        <li><div class="lf-slot" data-i="0"></div><div class="lf-meta"><div><h3>Termy</h3><p>School register app · Mobile + web</p></div><a href="#p/termy">↗ View project</a></div></li>
+        <li><div class="lf-slot" data-i="1"></div><div class="lf-meta"><div><h3>Lion Autos</h3><p>Car import website · Brand</p></div><a href="#p/lions">↗ View project</a></div></li>
+        <li><div class="lf-slot" data-i="2"></div><div class="lf-meta"><div><h3>BEON Studios</h3><p>Photography studio website</p></div><a href="#p/beon">↗ View project</a></div></li>
+        <li><div class="lf-slot" data-i="3"></div><div class="lf-meta"><div><h3>All work</h3><p>Every case study in one place</p></div><a href="#work">↗ Browse</a></div></li>
+      </ul>
+      <div class="lf-more"><a href="#work">View all my projects <span aria-hidden="true">→</span></a></div>
+    </div>
   </section>
   <section class="ch ch-soul" data-s="5" id="stardust" aria-label="Interlude">
     <div class="soul-copy"><div class="eyebrow">Interlude</div><h2>My little<br><em>blue dot.</em></h2><p>In a galaxy this size, everyone is a small blue dot. Mine holds 11 years of curiosity, late-night sketches and products people come back to. This is a glimpse of my orbit. (Placeholder copy)</p><div class="trail look sh-look" role="group" aria-label="Interlude shape"><span>Shape</span><button type="button" data-sh="galaxy">Galaxy</button><button type="button" data-sh="infinity">Infinity</button></div></div>
@@ -2189,7 +2310,7 @@ document.body.appendChild(w);set('after')})();
 (()=>{const r=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,$=id=>document.getElementById(id);
 const pad=(n,l)=>String(Math.max(0,Math.round(n))).padStart(l,'0');
 /* sections: [selector, name, index] — home chapters are numbered, routed pages get a letter */
-const SEC=[['.ch1','Intro','01'],['.ch2','Statement','02'],['.ch-soul','Interlude','03'],['.ch3','Selected work','04'],['.ch-sv','Services','05'],['.ch-foot','Contact / end','06'],
+const SEC=[['.ch1','Intro','01'],['.ch2','Statement','02'],['.ch-soul','Interlude','03'],['.ch3','Selected work','04'],['.ch-lfhero','Hero','03'],['.ch-lfwork','Latest projects','04'],['.ch-sv','Services','05'],['.ch-foot','Contact / end','06'],
   ['.ch-about','About','A1'],['.ch-workpage','Work index','W1'],['.ch-project','Case study','P1'],['.ch-contactpage','Voice note','C1']];
 const list=[];SEC.forEach(([s,n,i])=>{const el=document.querySelector('main>'+s);if(!el)return;list.push({el,n,i});
   if(s==='.ch1')return;const t=document.createElement('div');t.className='dl-tag';t.setAttribute('aria-hidden','true');
@@ -2219,6 +2340,41 @@ b.addEventListener('click',()=>set(r.dataset.grid!=='on'));
 addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))set(r.dataset.grid!=='on')});
 let saved=null;try{saved=localStorage.getItem('jojo-data')}catch(e){}
 const qs=new URLSearchParams(location.search).get('data');set(qs?qs!=='off':saved!=='off')})();
+</script>
+<div class="lf-dock" id="lfDock" role="region" aria-label="Get in touch"><span>Speak to me<small>Email or book a call</small></span><a href="mailto:onaji3@gmail.com" aria-label="Email Jojo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="#contact" aria-label="Book a call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a></div>
+<script>
+/* Launchfolio-style variant: hero card stack -> Latest projects grid. Cards are laid out at their grid size and moved with one transform:
+   start = the fanned anchor in the hero (scaled down + tilted), end = the grid slot. Progress comes from scroll, staggered per card. */
+(()=>{const r=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const qs=new URLSearchParams(location.search);let on=qs.get('lf')!=='0';try{if(!qs.has('lf')){const s=localStorage.getItem('jojo-lf');if(s)on=s==='on'}}catch(e){}
+const set=v=>{on=v;r.dataset.lf=v?'on':'off';try{localStorage.setItem('jojo-lf',r.dataset.lf)}catch(e){}fb.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='on')===v));requestAnimationFrame(()=>{measure();tick()})};
+const w=document.createElement('div');w.className='lf-flip';w.setAttribute('role','group');w.setAttribute('aria-label','Compare sections');
+w.innerHTML='<small>After hello</small><button type="button" data-v="off">Current</button><button type="button" data-v="on">Launchfolio</button>';document.body.appendChild(w);
+const fb=[...w.querySelectorAll('button')];fb.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.v==='on');if(on){const h=document.getElementById('hero');h&&scrollTo({top:h.offsetTop,behavior:reduce?'auto':'smooth'})}}));
+const hero=document.getElementById('hero'),work=document.getElementById('latest'),fly=document.getElementById('lfFly'),dock=document.getElementById('lfDock');
+const cards=[...fly.querySelectorAll('.lf-card')],anc=[...document.querySelectorAll('.lf-anc')],slots=[...document.querySelectorAll('.lf-slot')],lis=slots.map(s=>s.parentNode);
+let M=null;const rel=(el,base)=>{const a=el.getBoundingClientRect(),b=base.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}};
+function measure(){if(!on||hero.offsetParent===null){M=null;return}
+  const S=slots.map(s=>rel(s,hero)),A=anc.map(a=>rel(a,hero));
+  const W=S[0].w,H=S[0].h;cards.forEach(c=>{c.style.width=W+'px';c.style.height=H+'px'});
+  const top=hero.offsetTop,sl=slots[0].getBoundingClientRect().top+scrollY;
+  M={S,A,W,H,s0:top-innerHeight*.05,s1:sl-innerHeight*.16}}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=x=>x<0?0:x>1?1:x;
+let spread=0,spreadT=0;const stk=document.getElementById('lfStack');stk.style.pointerEvents='auto';
+stk.addEventListener('pointerenter',()=>{spreadT=1;loop()});stk.addEventListener('pointerleave',()=>{spreadT=0;loop()});
+fly.addEventListener('pointerover',e=>{if(e.target.closest('.lf-card')&&M&&scrollY<M.s0+20){spreadT=1;loop()}});fly.addEventListener('pointerout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('.lf-card,.lf-stack')){spreadT=0;loop()}});
+let raf=0;function loop(){if(raf)return;raf=requestAnimationFrame(function f(){raf=0;spread+=(spreadT-spread)*.14;tick();if(Math.abs(spreadT-spread)>.002)raf=requestAnimationFrame(f)})}
+function tick(){if(!M){dock.classList.remove('on');return}
+  const T=reduce?1:cl((scrollY-M.s0)/Math.max(1,M.s1-M.s0)),n=cards.length;
+  cards.forEach((c,i)=>{const st=i*.09,p=ease(cl((T-st)/(1-.09*(n-1)))),a=M.A[i],s=M.S[i];
+    const fan=(1-p)*spread,sx=a.x+a.w/2+(i-1.5)*26*fan,sy=a.y+a.h/2-(i%2?14:-6)*fan,rr=+anc[i].dataset.r*(1+.35*fan);
+    const cx=sx+(s.x+s.w/2-sx)*p,cy=sy+(s.y+s.h/2-sy)*p,sc=(a.w/M.W)+(1-a.w/M.W)*p,rot=rr*(1-p);
+    c.style.transform=`translate(${cx-M.W/2}px,${cy-M.H/2}px) rotate(${rot}deg) scale(${sc})`;c.style.zIndex=p>.5?20+i:10-i;
+    lis[i].classList.toggle('in',p>.92)});
+  const wb=work.getBoundingClientRect();dock.classList.toggle('on',scrollY>M.s0+innerHeight*.35&&wb.bottom>innerHeight*.5)}
+set(on);addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{measure();tick()});addEventListener('load',()=>{measure();tick()});
+addEventListener('hashchange',()=>setTimeout(()=>{measure();tick()},60));document.fonts&&document.fonts.ready.then(()=>{measure();tick()});
+new ResizeObserver(()=>{measure();tick()}).observe(document.querySelector('main'))})();
 </script>
 </body>
 </html>
