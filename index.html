@@ -461,6 +461,17 @@ main>.ch.ch-contactpage{display:none}
 .route-project main>.ch-project{display:block;padding:0!important}
 :root.route-project main>.ch.ch-foot{display:flex}
 .route-project .hint,.route-project .note{display:none}
+.pj-frame{background:var(--ground);padding:clamp(56px,9vw,120px) 0 10px}
+.pf-meta{display:flex;flex-wrap:wrap;gap:10px 48px;padding:0 10px;margin-bottom:clamp(20px,3vw,36px);font:500 12px/1.3 var(--f-mono,ui-monospace,Menlo,monospace);letter-spacing:.08em;text-transform:uppercase}
+.pf-meta span{color:var(--muted)}.pf-meta b{font-weight:500;color:var(--text);margin-left:8px}
+.pf-lede{margin:0 0 clamp(30px,5vw,72px);padding:0 10px;font:400 clamp(26px,4.4vw,70px)/1.04 var(--f-display);letter-spacing:-.035em;text-transform:uppercase;max-width:22em}
+.pf-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;padding:0 10px}
+.pf-grid figure{margin:0;overflow:hidden;background:#0b0b0e;position:relative}
+.pf-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.pf-full{grid-column:1/-1;aspect-ratio:16/10}.pf-wide{grid-column:span 7;aspect-ratio:4/3}.pf-narrow{grid-column:span 5;aspect-ratio:5/6}
+.pf-half{grid-column:span 6;aspect-ratio:4/3}.pf-third{grid-column:span 4;aspect-ratio:3/4}
+.pf-grid figure.pf-light{background:#fff}
+@media (max-width:700px){.pf-wide,.pf-narrow,.pf-half{grid-column:1/-1}.pf-third{grid-column:span 6}.pf-full{aspect-ratio:4/3}}
 .pj-hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#07080c}
 .pj-hero .mg{position:absolute;inset:0}
 .pj-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,8,12,.85) 0%,rgba(7,8,12,.35) 42%,rgba(7,8,12,0) 65%),linear-gradient(180deg,rgba(7,8,12,.2) 0%,rgba(7,8,12,0) 35%,rgba(7,8,12,.5) 72%,#07080c 100%)}
@@ -1034,6 +1045,7 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
   <section class="ch ch-project" data-s="3" id="project" aria-labelledby="pjTitle">
     <div class="pj-hero"><a class="ab-back pj-back" href="#work">← All work</a><div class="mg" id="pjGal"></div>
       <div class="pj-over"><div class="pj-sec pj-sec-h"><span>01/</span><b id="pjKind"></b><span>/05</span></div><h2 class="pj-h" id="pjTitle"></h2><p id="pjLede"></p><div class="pj-chips" id="pjChips"></div></div></div>
+    <div class="pj-frame" id="pjFrame"></div>
     <div class="pj-body">
       <div class="pj-sec"><span>02/</span><b>Overview</b><span>/05</span></div>
       <div class="pj-cols" id="pjCols"></div>
@@ -1699,25 +1711,26 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   const T=(dir,arr)=>arr.map(f=>'work/'+dir+'/'+f);
   const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i).padStart(2,'0'));
   const W=window.WORK=[
-    {slug:'termy',name:'Termy',kind:'Mobile app · Mobile site · Web app',year:'2026',a:'#3B5BFF',bg:'#0b0f2a',
+    {slug:'termy',cover:'work/termy/hero-hand.jpg',name:'Termy',kind:'Mobile app · Mobile site · Web app',year:'2026',a:'#3B5BFF',bg:'#0b0f2a',
       lede:'The school register, made digital. A teacher takes the class register in two minutes, and the head sees every unmarked class at a glance.',
       chips:['Product design','iOS · Android · Web','Nigerian schools'],device:'phone',
       screens:T('termy',R(1,12).map(n=>'app-'+n+'.jpg')).concat(T('termy',R(1,6).map(n=>'site-'+n+'.jpg'))),
       web:T('termy',['web-teacher-home.jpg','web-attendance.jpg','web-admin-home.jpg','web-t-grades.jpg']),
       stats:[['Register time','2 min','teacher, whole class'],['Attendance','94%','JSS 1A this week'],['Web app','33','screens designed'],['Built for','NG','schools, offline-first']],
       cols:[['Challenge','Most Nigerian schools still take the register on paper. Heads only find out a class was never marked days later, and nothing adds up at the end of term.'],['What I did','Designed the teacher app, the head’s dashboard and the marketing site: one tap per pupil, P / A / L marking, stats, grades, timetable and report cards.'],['Outcome','A demo schools can try with a class code, and a design system shared across mobile, web and the marketing site. (Placeholder: add results)']]},
-    {slug:'lions',name:'Lion Autos',kind:'Website · Brand',year:'2026',a:'#E8B04A',bg:'#14100a',
+    {slug:'lions',cover:'work/lions/hero-ipad.jpg',name:'Lion Autos',kind:'Website · Brand',year:'2026',a:'#E8B04A',bg:'#14100a',
       lede:'Know the landed price before you order. A car-import website for a Lagos dealer, with every price shown landed in Lagos.',
       chips:['Web design','Brand','Lagos, Nigeria'],device:'tablet',
       screens:T('lions',R(1,12).map(n=>'m-'+n+'.jpg')),web:T('lions',['web-1.jpg','web-2.jpg','web-3.jpg']),
       stats:[['Transit','22–50','days by sea'],['Origins','5','USA, Canada, UK'],['Ordering','WhatsApp','one tap'],['Prices','Landed','in naira and dollars']],
       cols:[['Challenge','Buyers in Lagos could not tell what a car would really cost once shipping, duty and clearing were added, so they stopped at the first price they saw.'],['What I did','Brand, website and a landed-price calculator. Every card shows the Lagos price range, and ordering happens on WhatsApp.'],['Outcome','A fast static site the dealer edits from a spreadsheet: stock, rates and contact details. (Placeholder: add results)']]},
-    {slug:'candor',name:'Candor',kind:'Mobile app',year:'2026',a:'#FF7AC6',bg:'#1a0b16',
-      lede:'A mood and hot-flash tracker built around a 3D glass mood flower that blooms with how you feel. (Placeholder: send screens)',
-      chips:['Product design','iOS','Health'],device:'phone',ph:['Mood','Today','Flower','Badges','Log','Insights'],
-      stats:[['Mood','Bloom','3D glass flower'],['Streak','12','days logged'],['Badges','18','to earn'],['Logging','10s','per check-in']],
-      cols:[['Challenge','(Placeholder) Tracking symptoms feels like homework, so people stop after a few days.'],['What I did','(Placeholder) A daily check-in under ten seconds, a living mood flower and badges that reward honesty, not perfection.'],['Outcome','(Placeholder) Add results and real screens.']]},
-    {slug:'beon',name:'BEON Studios',kind:'Website · Photography studio',year:'2026',a:'#FF7A33',bg:'#120a06',
+    {slug:'candor',cover:'work/tracker/hero-card.jpg',coverLight:1,name:'Candor',kind:'Mobile app',year:'2026',a:'#D8F25C',bg:'#0b0b0b',
+      lede:'A women’s health and fitness app for perimenopause. Log mood, sleep and hot flashes in seconds, and see what the patterns mean.',
+      chips:['Product design','iOS','Women’s health'],device:'phone',
+      screens:T('candor',['Today.jpg','Calendar.jpg','Insights.jpg','Mood.jpg']),
+      stats:[['Today','1 screen','tips, mood, sleep, cycle'],['Calendar','Week · Month · Year','colour = mood'],['Insights','Flashes × sleep','shared with a doctor'],['Check-in','10s','per log']],
+      cols:[['Challenge','Tracking symptoms feels like homework, so people stop after a few days, just when the patterns start to matter.'],['What I did','A daily check-in under ten seconds, a stacked Today view, a mood-colour calendar and insights that link hot flashes to sleep.'],['Outcome','(Add results when you have them.)']]},
+    {slug:'beon',cover:'work/beon/hero-card.jpg',name:'BEON Studios',kind:'Website · Photography studio',year:'2026',a:'#FF7A33',bg:'#120a06',
       lede:'One frame at a time. The website for BEON Studios, my photography studio for portraits, brand and event work, built around full-bleed photos and a bold orange.',
       chips:['Web design','Framer','Photography'],device:'tablet',
       screens:T('beon',['m-01.jpg','m-02.jpg','m-03.jpg','m-04.jpg']),web:T('beon',['web-1.jpg','web-2.jpg','web-3.jpg','web-4.jpg','web-5.jpg']),
@@ -1805,6 +1818,12 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
       if(tb)tb.style.transform=`rotateX(${8-ny*8}deg) rotateY(${-16+nx*14}deg) rotateZ(-.6deg)`;else dev.style.transform=`rotateY(${nx*22}deg) rotateX(${-ny*14}deg)`;
       cards.forEach(c=>{const z=+c.dataset.z;c.style.transform=`translate3d(${nx*z*.35}px,${ny*z*.35}px,0)`})};
     show.onpointerleave=()=>{if(tb)tb.style.transform='';else dev.style.transform='';cards.forEach(c=>c.style.transform='')};
+    {const fr=$('pjFrame'),ph=p.device==='phone',wide=(p.web||[]).slice(),tall=p.screens.slice(0,9),cov=p.cover||wide[0]||tall[0];
+      const f=(u,c,l)=>u?`<figure class="${c}${l?' pf-light':''}"><img src="${u}" alt="" loading="lazy"></figure>`:'';
+      let g=f(cov,'pf-full',p.coverLight);const rest=wide.filter(u=>u!==cov);
+      g+=f(rest[0],'pf-wide')+f(rest[1]||tall[0],'pf-narrow')+f(rest[2],'pf-full');
+      g+=tall.slice(1,4).map(u=>f(u,'pf-third')).join('')+f(rest[3],'pf-half')+f(rest[4]||tall[4],'pf-half')+tall.slice(5,8).map(u=>f(u,'pf-third')).join('');
+      fr.innerHTML=`<div class="pf-meta"><span>Kind<b>${p.kind}</b></span>${p.year?`<span>Year<b>${p.year}</b></span>`:''}<span>Skills<b>${p.chips.join(', ')}</b></span></div><p class="pf-lede">${p.lede}</p><div class="pf-grid">${g}</div>`}
     clearInterval(cycle);const sc=show.querySelectorAll('.scr img');let k=0;if(sc.length>1&&!reduce)cycle=setInterval(()=>{if(!document.documentElement.classList.contains('route-project'))return;sc[k].classList.remove('on');k=(k+1)%sc.length;sc[k].classList.add('on')},2600)}
   addEventListener('routechange',render);addEventListener('hashchange',()=>{if(/^#p\//.test(location.hash))setTimeout(render,0)});
   window.renderProject=render;
@@ -1836,7 +1855,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   const PROJ=[
     {n:'Termy',href:'#p/termy',s:'School register app · 2026',c:['#000000','#000000'],a:'#7484FF',k:'list',img:'work/termy/hero-hand.jpg'},
     {n:'Lion Autos',href:'#p/lions',s:'Car import website · 2026',c:['#101010','#101010'],a:'#FFC65C',k:'board',img:'work/lions/hero-card.jpg'},
-    {n:'Perimenopause tracker',href:'#p/candor',s:'Health app · 2026',c:['#ffffff','#ffffff'],a:'#C8E64A',k:'dash',light:1,img:'work/tracker/hero-card.jpg'},
+    {n:'Candor',href:'#p/candor',s:'Women’s health app · 2026',c:['#ffffff','#ffffff'],a:'#C8E64A',k:'dash',light:1,img:'work/tracker/hero-card.jpg'},
     {n:'BEON Studios',href:'#p/beon',s:'Photography studio website · 2026',c:['#5A2A10','#140A06'],a:'#FF7A33',k:'map',img:'work/beon/hero-card.jpg'},
     {n:'Gratitude',href:'#p/gratitude',s:'Journal app',c:['#0D3B3A','#061413'],a:'#5EE7FF',k:'bank'}];
   const n=PROJ.length,TW=1280,TH=800;
@@ -2377,9 +2396,9 @@ const qs=new URLSearchParams(location.search).get('data');set(qs?qs!=='off':save
 /* Launchfolio-style variant: hero card stack -> Latest projects grid. Cards are laid out at their grid size and moved with one transform:
    start = the fanned anchor in the hero (scaled down + tilted), end = the grid slot. Progress comes from scroll, staggered per card. */
 (()=>{const r=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const qs=new URLSearchParams(location.search);let on=qs.get('lf')!=='0';try{if(!qs.has('lf')){const s=localStorage.getItem('jojo-lf');if(s)on=s==='on'}}catch(e){}
+const qs=new URLSearchParams(location.search);let on=qs.get('lf')==='1';try{if(!qs.has('lf')){on=localStorage.getItem('jojo-lf2')==='on'}}catch(e){}
 let fl=true;try{fl=localStorage.getItem('jojo-lfg')!=='cards'}catch(e){}if(qs.get('lfg'))fl=qs.get('lfg')!=='cards';r.dataset.lfg=fl?'full':'cards';
-const set=v=>{on=v;r.dataset.lf=v?'on':'off';try{localStorage.setItem('jojo-lf',r.dataset.lf)}catch(e){}fb.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='on')===v));requestAnimationFrame(()=>{measure();tick()})};
+const set=v=>{on=v;r.dataset.lf=v?'on':'off';try{localStorage.setItem('jojo-lf2',r.dataset.lf)}catch(e){}fb.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='on')===v));requestAnimationFrame(()=>{measure();tick()})};
 const w=document.createElement('div');w.className='lf-flip';w.setAttribute('role','group');w.setAttribute('aria-label','Compare sections');
 w.innerHTML='<small>After hello</small><button type="button" data-v="off">Current</button><button type="button" data-v="on">Launchfolio</button><button type="button" data-g="1">Full-frame grid</button>';document.body.appendChild(w);
 const gb=w.querySelector('[data-g]');const sg=()=>gb.setAttribute('aria-pressed',r.dataset.lfg==='full');sg();gb.addEventListener('click',()=>{r.dataset.lfg=r.dataset.lfg==='full'?'cards':'full';try{localStorage.setItem('jojo-lfg',r.dataset.lfg)}catch(e){}sg();requestAnimationFrame(()=>{measure();tick()})});
