@@ -1817,7 +1817,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   const PROJ=[
     {n:'Termy',href:'#p/termy',s:'School register app · 2026',c:['#000000','#000000'],a:'#7484FF',k:'list',img:'work/termy/hero-hand.jpg'},
     {n:'Lion Autos',href:'#p/lions',s:'Car import website · 2026',c:['#101010','#101010'],a:'#FFC65C',k:'board',img:'work/lions/hero-card.jpg'},
-    {n:'Candor',href:'#p/candor',s:'Mood tracker app · 2026',c:['#5A1040','#1A0B16'],a:'#FF7AC6',k:'dash'},
+    {n:'Perimenopause tracker',href:'#p/candor',s:'Health app · 2026',c:['#ffffff','#ffffff'],a:'#C8E64A',k:'dash',light:1,img:'work/tracker/hero-card.jpg'},
     {n:'BEON Studios',href:'#p/beon',s:'Photography studio website · 2026',c:['#5A2A10','#140A06'],a:'#FF7A33',k:'map',img:'work/beon/hero-card.jpg'},
     {n:'Gratitude',href:'#p/gratitude',s:'Journal app',c:['#0D3B3A','#061413'],a:'#5EE7FF',k:'bank'}];
   const n=PROJ.length,TW=1280,TH=800;
@@ -1833,8 +1833,8 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
       if(p.k==='bank'||p.k==='list'){for(let i=0;i<5;i++){rr(ox+22,oy+84+i*78,w-44,62,14,'rgba(255,255,255,.06)');rr(ox+40,oy+100+i*78,28,28,14,p.a);rr(ox+86,oy+104+i*78,210,11,5,'rgba(255,255,255,.45)');rr(ox+86,oy+126+i*78,130,9,4,'rgba(255,255,255,.2)')}}
       else if(p.k==='dash'){for(let i=0;i<12;i++){const bh=40+Math.abs(Math.sin(i*1.7))*200;rr(ox+40+i*40,oy+h-40-bh,24,bh,6,i===8?p.a:'rgba(255,255,255,.18)')}rr(ox+22,oy+84,200,64,12,'rgba(255,255,255,.08)')}
       else{x.strokeStyle=p.a;x.lineWidth=4;x.beginPath();x.moveTo(ox+60,oy+h-80);x.bezierCurveTo(ox+170,oy+140,ox+320,oy+430,ox+w-70,oy+120);x.stroke()}}
-    const sc=x.createLinearGradient(0,TH*.52,0,TH);sc.addColorStop(0,'rgba(0,0,0,0)');sc.addColorStop(1,'rgba(0,0,0,.78)');x.fillStyle=sc;x.fillRect(0,TH*.52,TW,TH*.48);
-    x.fillStyle='#F1F0EC';x.font='600 56px Figtree, "Space Grotesk", sans-serif';x.textBaseline='alphabetic';x.fillText(p.n.toUpperCase(),72,TH-86);
+    if(!p.light){const sc=x.createLinearGradient(0,TH*.52,0,TH);sc.addColorStop(0,'rgba(0,0,0,0)');sc.addColorStop(1,'rgba(0,0,0,.78)');x.fillStyle=sc;x.fillRect(0,TH*.52,TW,TH*.48)}
+    if(p.light)return c;x.fillStyle='#F1F0EC';x.font='600 56px Figtree, "Space Grotesk", sans-serif';x.textBaseline='alphabetic';x.fillText(p.n.toUpperCase(),72,TH-86);
     x.font='500 20px "Space Grotesk", sans-serif';x.globalAlpha=.72;x.fillText(p.s.toUpperCase(),74,TH-50);x.globalAlpha=1;
     return c}
   if(!gl){cv.remove();return}
