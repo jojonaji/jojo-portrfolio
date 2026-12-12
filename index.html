@@ -696,13 +696,14 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
 :root{--f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--dl-gut:max(clamp(20px,3.2vw,72px),env(safe-area-inset-left,0px));--dl-tk:24px}
 #dl{display:none}
 :root[data-grid="on"] #dl{display:block}
-#dl{position:fixed;inset:0;z-index:4;pointer-events:none;font-family:var(--f-mono);font-size:10px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+#dl{position:fixed;inset:0;pointer-events:none;font-family:var(--f-mono);font-size:10px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
 /* 12-column Swiss grid: hairlines only, under everything readable */
-.dl-cols{position:absolute;inset:0 var(--dl-gut);display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(10px,1.4vw,24px)}
+.dl-cols{position:fixed;z-index:1;inset:0 var(--dl-gut);display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(10px,1.4vw,24px)}
 .dl-cols i{border-inline:1px solid color-mix(in srgb,var(--line) 42%,transparent)}
+:root.route-about .dl-cols,:root.route-work .dl-cols,:root.route-project .dl-cols,:root.route-contact .dl-cols{display:none}
 /* edge rulers with a thread-red marker that follows the cursor */
-.dl-rl{position:absolute;left:0;top:0;bottom:var(--dl-tk);width:10px;border-right:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 8px) right/5px 100% no-repeat,repeating-linear-gradient(to bottom,var(--muted) 0 1px,transparent 1px 64px) right/10px 100% no-repeat}
-.dl-rb{position:absolute;left:10px;right:0;bottom:var(--dl-tk);height:10px;border-top:1px solid var(--line);background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 8px) top/100% 5px no-repeat,repeating-linear-gradient(to right,var(--muted) 0 1px,transparent 1px 64px) top/100% 10px no-repeat}
+.dl-rl{position:fixed;z-index:4;left:0;top:0;bottom:var(--dl-tk);width:10px;border-right:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 8px) right/5px 100% no-repeat,repeating-linear-gradient(to bottom,var(--muted) 0 1px,transparent 1px 64px) right/10px 100% no-repeat}
+.dl-rb{position:fixed;z-index:4;left:10px;right:0;bottom:var(--dl-tk);height:10px;border-top:1px solid var(--line);background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 8px) top/100% 5px no-repeat,repeating-linear-gradient(to right,var(--muted) 0 1px,transparent 1px 64px) top/100% 10px no-repeat}
 .dl-mk{position:absolute;background:var(--thread)}
 .dl-rl .dl-mk{right:-1px;width:12px;height:2px;top:0;transform:translateY(var(--my,-9px))}
 .dl-rb .dl-mk{top:-1px;height:12px;width:2px;left:0;transform:translateX(var(--mx,-9px))}
@@ -712,10 +713,10 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
 .dl-bar{width:40px;height:11px;background:repeating-linear-gradient(90deg,var(--text) 0 1px,transparent 1px 3px,var(--text) 3px 5px,transparent 5px 6px,var(--text) 6px 7px,transparent 7px 10px,var(--text) 10px 12px,transparent 12px 13px);opacity:.75}
 .dl-pg{display:inline-block;width:56px;height:5px;border:1px solid var(--line);position:relative}
 .dl-pg::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--sp,0) * 100%);background:var(--thread)}
-.dl-side{position:absolute;right:4px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);letter-spacing:.22em;white-space:nowrap}
+.dl-side{position:fixed;z-index:4;right:4px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);letter-spacing:.22em;white-space:nowrap}
 .dl-side b{font-weight:500;color:var(--thread)}
 /* ticker strip */
-.dl-tick{position:absolute;left:0;right:0;bottom:0;height:var(--dl-tk);display:flex;align-items:center;overflow:hidden;border-top:1px solid var(--line);background:var(--ground);color:var(--text);pointer-events:auto}
+.dl-tick{position:fixed;z-index:4;left:0;right:0;bottom:0;height:var(--dl-tk);display:flex;align-items:center;overflow:hidden;border-top:1px solid var(--line);background:var(--ground);color:var(--text);pointer-events:auto}
 .dl-tick-lab{flex:none;position:relative;z-index:1;align-self:stretch;display:flex;align-items:center;gap:7px;min-width:21ch;padding:0 12px;white-space:nowrap;background:var(--thread);color:#fff;font-weight:600;letter-spacing:.14em}
 .dl-tick-lab i{width:6px;height:6px;border-radius:50%;background:#fff;animation:dlBlink 1.2s steps(2,start) infinite}
 .dl-run{flex:none;display:flex;width:max-content;animation:dlRun 48s linear infinite}
@@ -789,14 +790,22 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
 .lf-mq span{font:700 clamp(18px,1.6vw,24px)/1 var(--f-display);letter-spacing:-.03em;color:var(--muted);opacity:.75;white-space:nowrap}
 .lf-mq span::before{content:"✳ ";color:var(--thread);opacity:.9}
 @keyframes lfMq{to{transform:translateX(-50%)}}
+.lf-say{padding:clamp(26px,4vh,46px) 0 clamp(10px,2vh,24px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3vw,56px);align-items:start}
+.lf-say-l{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(19px,2.1vw,30px);line-height:1.25;letter-spacing:-.025em;color:var(--text)}
+.lf-say-l em{font-style:normal;color:var(--thread)}
+.lf-say-l span{font:400 12px/1 var(--f-body);color:var(--muted);letter-spacing:0;vertical-align:middle}
+.lf-stats{display:flex;gap:clamp(18px,2.4vw,38px);margin:0}
+.lf-stats dt{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,3vw,42px);line-height:1;letter-spacing:-.04em;color:var(--thread)}
+.lf-stats dd{margin:6px 0 0;max-width:16ch;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.lf-tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.lf-tags li{padding:7px 13px;border:1px solid var(--line);border-radius:999px;font:500 12px/1 var(--f-display);color:var(--muted)}
 /* flying cards */
 .lf-fly{position:absolute;inset:0;pointer-events:none;z-index:2}
 .lf-card{position:absolute;left:0;top:0;border-radius:18px;overflow:hidden;pointer-events:auto;transform-origin:50% 50%;will-change:transform;display:block;color:#fff;text-decoration:none;
   box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -30px rgba(0,0,0,.75),0 8px 20px -12px rgba(0,0,0,.5);background:var(--c1)}
 .lf-card .bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,var(--c2),transparent 60%),linear-gradient(160deg,var(--c1),var(--c3))}
-.lf-card .d{position:absolute;left:7%;top:12%;width:80%;border-radius:10px;box-shadow:0 24px 50px -20px rgba(0,0,0,.8);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
-.lf-card .m{position:absolute;right:6%;bottom:-14%;width:25%;border-radius:14px;box-shadow:0 20px 40px -14px rgba(0,0,0,.85);transform:rotate(4deg);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
-.lf-card:hover .d{transform:translateY(-6px) scale(1.015)}.lf-card:hover .m{transform:rotate(1deg) translateY(-12px)}
+.lf-card .f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+.lf-card:hover .f{transform:scale(1.03)}
 .lf-card .tag{position:absolute;left:14px;bottom:12px;font:600 11px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);color:#fff}
 .lf-card.all{background:var(--thread)}
 .lf-card.all .bg{background:radial-gradient(90% 80% at 100% 0%,#FF7A5C,transparent 60%),linear-gradient(150deg,#E3361F,#8E1A0C)}
@@ -813,8 +822,8 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
 .lf-slot{aspect-ratio:4/3;border-radius:18px;background:color-mix(in srgb,var(--surface) 60%,transparent)}
 .lf-meta{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:16px 2px 8px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
 .lf-list li.in .lf-meta{opacity:1;transform:none}
-.lf-meta h3{margin:0;font:600 19px/1.2 var(--f-display);letter-spacing:-.02em}
-.lf-meta p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.lf-meta h3{margin:0;font:600 14px/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+.lf-meta p{margin:5px 0 0;color:var(--muted);font-size:12.5px}
 .lf-meta a{flex:none;color:var(--text);text-decoration:none;font:500 13px/1 var(--f-display);padding-top:4px}
 .lf-meta a:hover{color:var(--thread)}
 .lf-more{display:flex;justify-content:center;margin-top:clamp(36px,5vw,56px)}
@@ -839,7 +848,7 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
 .lf-flip button:focus-visible{outline:2px solid var(--thread);outline-offset:2px}
 :root.route-work .lf-dock,:root.route-about .lf-dock,:root.route-project .lf-dock,:root.route-contact .lf-dock{display:none}
 @media (max-width:900px){.lf-grid{grid-template-columns:1fr}.lf-stack{width:min(520px,100%);margin:10px auto 0}.ch-lfhero{padding-top:96px}}
-@media (max-width:640px){.lf-list{grid-template-columns:1fr}.lf-head{flex-direction:column;align-items:start}.lf-proof{flex-direction:column;align-items:start}.lf-mq{width:100%}.lf-dock{display:none}.lf-flip small{display:none}}
+@media (max-width:640px){.lf-say{grid-template-columns:1fr}.lf-stats{flex-wrap:wrap}.lf-list{grid-template-columns:1fr}.lf-head{flex-direction:column;align-items:start}.lf-proof{flex-direction:column;align-items:start}.lf-mq{width:100%}.lf-dock{display:none}.lf-flip small{display:none}}
 @media (prefers-reduced-motion:reduce){.lf-mq div{animation:none}.lf-badge i{animation:none}}
 </style>
 <div id="veil" aria-hidden="true"></div>
@@ -920,10 +929,15 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
       <div class="lf-pf"><img class="lf-ava" src="work/jojo-avatar.jpg" alt="" width="38" height="38"><div><b>★★★★★</b>11 years · 40+ releases</div></div>
       <div class="lf-mq" aria-label="Clients and products"><div><span>Termy</span><span>Lion Autos</span><span>BEON Studios</span><span>Model College</span><span>Candor</span><span>Gratitude</span><span aria-hidden="true">Termy</span><span aria-hidden="true">Lion Autos</span><span aria-hidden="true">BEON Studios</span><span aria-hidden="true">Model College</span><span aria-hidden="true">Candor</span><span aria-hidden="true">Gratitude</span></div></div>
     </div>
+    <div class="lf-in lf-say">
+      <p class="lf-say-l">I turn tangled problems into <em>calm, useful products</em>, from the first interview to the last pixel that ships. <span>(Placeholder copy)</span></p>
+      <dl class="lf-stats"><div><dt>11</dt><dd>years in product design</dd></div><div><dt>40+</dt><dd>releases shipped</dd></div><div><dt>3</dt><dd>fields: fintech, health, team tools</dd></div></dl>
+      <ul class="lf-tags"><li>Research</li><li>Product strategy</li><li>Interaction</li><li>Design systems</li><li>Prototyping</li></ul>
+    </div>
     <div class="lf-fly" id="lfFly">
-      <a class="lf-card" data-i="0" href="#p/termy" aria-label="Termy case study" style="--c1:#1B2CC9;--c2:#7484FF;--c3:#0B0F3A"><span class="bg"></span><img class="d" src="work/termy/web-teacher-home.jpg" alt="" loading="lazy"><img class="m" src="work/termy/app-01.jpg" alt="" loading="lazy"><span class="tag">Product design</span></a>
-      <a class="lf-card" data-i="1" href="#p/lions" aria-label="Lion Autos case study" style="--c1:#3B2A10;--c2:#E8B04A;--c3:#120D07"><span class="bg"></span><img class="d" src="work/lions/web-1.jpg" alt="" loading="lazy"><img class="m" src="work/lions/m-01.jpg" alt="" loading="lazy"><span class="tag">Web · Brand</span></a>
-      <a class="lf-card" data-i="2" href="#p/beon" aria-label="BEON Studios case study" style="--c1:#5A2A10;--c2:#FF7A33;--c3:#140A06"><span class="bg"></span><img class="d" src="work/beon/web-1.jpg" alt="" loading="lazy"><img class="m" src="work/beon/m-01.jpg" alt="" loading="lazy"><span class="tag">Website</span></a>
+      <a class="lf-card" data-i="0" href="#p/termy" aria-label="Termy case study" style="--c1:#06060A;--c2:#1B2CC9;--c3:#06060A"><span class="bg"></span><img class="f" src="work/termy/hero-hand.jpg" alt="" loading="lazy"><span class="tag">Product design</span></a>
+      <a class="lf-card" data-i="1" href="#p/lions" aria-label="Lion Autos case study" style="--c1:#3B2A10;--c2:#E8B04A;--c3:#120D07"><span class="bg"></span><img class="f" src="work/lions/web-1.jpg" alt="" loading="lazy"><span class="tag">Web · Brand</span></a>
+      <a class="lf-card" data-i="2" href="#p/beon" aria-label="BEON Studios case study" style="--c1:#5A2A10;--c2:#FF7A33;--c3:#140A06"><span class="bg"></span><img class="f" src="work/beon/web-1.jpg" alt="" loading="lazy"><span class="tag">Website</span></a>
       <a class="lf-card all" data-i="3" href="#work" aria-label="All work"><span class="bg"></span><span class="arr" aria-hidden="true">↗</span><span class="t">The whole archive<small>Candor, Gratitude and more</small></span></a>
     </div>
   </section>
@@ -1801,29 +1815,27 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // href: link each card to its case study page later (e.g. 'work/ledger.html'). Empty = the card does not navigate.
   const PROJ=[
-    {n:'Termy',href:'#p/termy',s:'School register app · 2026',c:['#1B2CC9','#0B0F3A'],a:'#7484FF',k:'list',img:'work/termy/web-teacher-home.jpg'},
+    {n:'Termy',href:'#p/termy',s:'School register app · 2026',c:['#06060A','#06060A'],a:'#7484FF',k:'list',img:'work/termy/hero-hand.jpg'},
     {n:'Lion Autos',href:'#p/lions',s:'Car import website · 2026',c:['#3B2A10','#120D07'],a:'#FFC65C',k:'board',img:'work/lions/web-1.jpg'},
     {n:'Candor',href:'#p/candor',s:'Mood tracker app · 2026',c:['#5A1040','#1A0B16'],a:'#FF7AC6',k:'dash'},
-    {n:'BEON Studios',href:'#p/beon',s:'Photography studio website · 2026',c:['#5A2A10','#140A06'],a:'#FF7A33',k:'map',img:'work/beon/web-1.jpg'},
+    {n:'BEON Studios',href:'#p/beon',s:'Photography studio website · 2026',c:['#5A2A10','#140A06'],a:'#FF7A33',k:'map',img:'work/beon/web-1.jpg',fit:'top'},
     {n:'Gratitude',href:'#p/gratitude',s:'Journal app',c:['#0D3B3A','#061413'],a:'#5EE7FF',k:'bank'}];
   const n=PROJ.length,TW=1280,TH=800;
   function art(p){const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');
     const g=x.createLinearGradient(0,0,TW,TH);g.addColorStop(0,p.c[0]);g.addColorStop(1,p.c[1]);x.fillStyle=g;x.fillRect(0,0,TW,TH);
-    const r=x.createRadialGradient(TW*.78,TH*.3,0,TW*.78,TH*.3,TW*.6);r.addColorStop(0,p.a+'55');r.addColorStop(1,p.a+'00');x.fillStyle=r;x.fillRect(0,0,TW,TH);
-    for(let i=0;i<5200;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.05})`;x.fillRect(Math.random()*TW,Math.random()*TH,1.5,1.5)}
-    x.fillStyle='#F1F0EC';x.font='900 150px Gabarito, "Space Grotesk", sans-serif';x.textBaseline='alphabetic';x.fillText(p.n.toLowerCase(),80,TH-110);
-    x.font='500 22px "Space Grotesk", sans-serif';x.globalAlpha=.7;x.fillText(p.s.toUpperCase(),84,TH-62);x.globalAlpha=1;
     const rr=(X,Y,w,h,ra,f)=>{x.beginPath();x.roundRect(X,Y,w,h,ra);x.fillStyle=f;x.fill()};
-    // a real screen when the project has one
-    if(p.im&&p.im.naturalWidth){const w=620,h=Math.round(w*p.im.naturalHeight/p.im.naturalWidth),H2=Math.min(h,470),ox=TW-w-70,oy=70;
-      x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=60;x.shadowOffsetY=24;rr(ox-10,oy-10,w+20,H2+20,26,'rgba(255,255,255,.10)');x.restore();
-      x.save();x.beginPath();x.roundRect(ox,oy,w,H2,18);x.clip();x.drawImage(p.im,0,0,p.im.naturalWidth,p.im.naturalWidth*H2/w,ox,oy,w,H2);x.restore();return c}
-    // a stand-in product screen
-    const ox=TW*.55,oy=90,w=470,h=440;rr(ox,oy,w,h,26,'rgba(255,255,255,.07)');rr(ox+22,oy+22,w-44,40,12,'rgba(255,255,255,.10)');
-    if(p.k==='bank'||p.k==='list'){for(let i=0;i<5;i++){rr(ox+22,oy+84+i*66,w-44,52,14,'rgba(255,255,255,.06)');rr(ox+40,oy+98+i*66,24,24,12,p.a);rr(ox+80,oy+100+i*66,180,10,5,'rgba(255,255,255,.45)');rr(ox+80,oy+118+i*66,110,8,4,'rgba(255,255,255,.2)')}}
-    else if(p.k==='dash'){for(let i=0;i<12;i++){const bh=40+Math.abs(Math.sin(i*1.7))*170;rr(ox+40+i*34,oy+h-40-bh,20,bh,6,i===8?p.a:'rgba(255,255,255,.18)')}rr(ox+22,oy+84,180,60,12,'rgba(255,255,255,.08)')}
-    else if(p.k==='board'){for(let c2=0;c2<3;c2++)for(let i=0;i<3+c2%2;i++)rr(ox+22+c2*146,oy+84+i*84,130,70,12,i===0&&c2===1?p.a+'cc':'rgba(255,255,255,.08)')}
-    else{x.strokeStyle=p.a;x.lineWidth=4;x.beginPath();x.moveTo(ox+60,oy+h-80);x.bezierCurveTo(ox+160,oy+120,ox+300,oy+380,ox+w-70,oy+110);x.stroke();[[60,h-80],[w-70,110]].forEach(([a,b])=>rr(ox+a-10,oy+b-10,20,20,10,'#fff'))}
+    // the design fills the whole card (cover crop), with a scrim so the name stays readable
+    if(p.im&&p.im.naturalWidth){const iw=p.im.naturalWidth,ih=p.im.naturalHeight,k=Math.max(TW/iw,TH/ih),w=iw*k,h=ih*k;
+      x.drawImage(p.im,0,0,iw,ih,(TW-w)/2,(TH-h)*(p.fit==='top'?0:.5),w,h)}
+    else{const r=x.createRadialGradient(TW*.78,TH*.3,0,TW*.78,TH*.3,TW*.6);r.addColorStop(0,p.a+'55');r.addColorStop(1,p.a+'00');x.fillStyle=r;x.fillRect(0,0,TW,TH);
+      for(let i=0;i<4200;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.05})`;x.fillRect(Math.random()*TW,Math.random()*TH,1.5,1.5)}
+      const ox=TW*.5,oy=140,w=560,h=520;rr(ox,oy,w,h,26,'rgba(255,255,255,.07)');rr(ox+22,oy+22,w-44,40,12,'rgba(255,255,255,.10)');
+      if(p.k==='bank'||p.k==='list'){for(let i=0;i<5;i++){rr(ox+22,oy+84+i*78,w-44,62,14,'rgba(255,255,255,.06)');rr(ox+40,oy+100+i*78,28,28,14,p.a);rr(ox+86,oy+104+i*78,210,11,5,'rgba(255,255,255,.45)');rr(ox+86,oy+126+i*78,130,9,4,'rgba(255,255,255,.2)')}}
+      else if(p.k==='dash'){for(let i=0;i<12;i++){const bh=40+Math.abs(Math.sin(i*1.7))*200;rr(ox+40+i*40,oy+h-40-bh,24,bh,6,i===8?p.a:'rgba(255,255,255,.18)')}rr(ox+22,oy+84,200,64,12,'rgba(255,255,255,.08)')}
+      else{x.strokeStyle=p.a;x.lineWidth=4;x.beginPath();x.moveTo(ox+60,oy+h-80);x.bezierCurveTo(ox+170,oy+140,ox+320,oy+430,ox+w-70,oy+120);x.stroke()}}
+    const sc=x.createLinearGradient(0,TH*.52,0,TH);sc.addColorStop(0,'rgba(0,0,0,0)');sc.addColorStop(1,'rgba(0,0,0,.78)');x.fillStyle=sc;x.fillRect(0,TH*.52,TW,TH*.48);
+    x.fillStyle='#F1F0EC';x.font='600 56px Figtree, "Space Grotesk", sans-serif';x.textBaseline='alphabetic';x.fillText(p.n.toUpperCase(),72,TH-86);
+    x.font='500 20px "Space Grotesk", sans-serif';x.globalAlpha=.72;x.fillText(p.s.toUpperCase(),74,TH-50);x.globalAlpha=1;
     return c}
   if(!gl){cv.remove();return}
   const VS='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
@@ -1858,14 +1870,14 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   addEventListener('keydown',e=>{if(!running||e.target.closest&&e.target.closest('#stamps'))return;if(e.key==='ArrowRight'){T=Math.round(T)+1}else if(e.key==='ArrowLeft'){T=Math.round(T)-1}});
   document.getElementById('gcNext').onclick=()=>T=Math.round(T)+1;document.getElementById('gcPrev').onclick=()=>T=Math.round(T)-1;
-  const atHome=()=>!root.classList.contains('route-work');const pw=()=>cv.clientWidth*(cv.clientWidth<760?.84:atHome()?.5:.6),ph=()=>Math.min(pw()/1.6,cv.clientHeight*.56),gap=()=>cv.clientWidth*.07;
+  const atHome=()=>!root.classList.contains('route-work');const pw=()=>cv.clientWidth*(cv.clientWidth<760?.84:atHome()?.5:.6),ph=()=>atHome()?Math.min(pw()/1.6,cv.clientHeight*.56):Math.min(pw()*.72,cv.clientHeight*.62),gap=()=>cv.clientWidth*.07;
   function label(i){const p=PROJ[i];head.classList.add('swap');setTimeout(()=>{title.textContent=p.n;sub.textContent=p.s;count.textContent=String(i+1).padStart(2,'0')+'/'+String(n).padStart(2,'0');head.classList.remove('swap')},180)}
   function frame(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);last=now;const prev=idx;idx+=(T-idx)*(reduce?1:1-Math.pow(.0008,dt));vel=(idx-prev)/Math.max(dt,.001);
     const c0=Math.round(idx),cur=mod(c0);if(cur!==shown){shown=cur;label(cur)}
     gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     if(TEX.length){[c0-1,c0,c0+1].forEach((k,j)=>{gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_2D,TEX[mod(k)])});
       gl.uniform2f(U.res,cv.width,cv.height);gl.uniform1f(U.idx,idx);gl.uniform1f(U.c0,c0);gl.uniform1f(U.pw,pw()*D);gl.uniform1f(U.ph,ph()*D);gl.uniform1f(U.u,(pw()+gap())*D);
-      const rest=atHome()?.35:1;gl.uniform1f(U.bend,reduce?rest:rest+Math.min(Math.abs(vel),4)*.55);if(atHome()&&home)home.style.setProperty('--fl',(cv.clientHeight/2+ph()/2+22).toFixed(0)+'px');gl.uniform1f(U.vel,reduce?0:vel);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+      const rest=atHome()?.35:0;gl.uniform1f(U.bend,reduce?rest:rest+Math.min(Math.abs(vel),4)*(atHome()?.55:0));if(atHome()&&home)home.style.setProperty('--fl',(cv.clientHeight/2+ph()/2+22).toFixed(0)+'px');gl.uniform1f(U.vel,reduce?0:vel);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
     requestAnimationFrame(frame)}
   const box=document.getElementById('gcBox'),home=document.getElementById('gcHome'),slot=document.getElementById('gcSlot');let homeVis=false;
   function route(){const on=root.classList.contains('route-work'),want=on?slot:home;if(box&&want&&box.parentNode!==want)want.appendChild(box);
