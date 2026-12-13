@@ -36,7 +36,7 @@ const enabled=qs==='0'?false:qs==='1'||scrub?true:pref!=='off';
 const play=scrub||enabled&&(qs==='1'||!seen)&&!location.hash;
 window.__gr={enabled,play};
 if(!play){el.remove();return}
-root.classList.add('gr-lock');try{sessionStorage.setItem('jojo-gr-seen','1')}catch(e){}
+root.classList.add('gr-lock');try{history.scrollRestoration='manual';scrollTo(0,0)}catch(e){}try{sessionStorage.setItem('jojo-gr-seen','1')}catch(e){}
 })();
 </script>
 <script>
@@ -113,8 +113,9 @@ if(!start())return;
 addEventListener('DOMContentLoaded',()=>{const st=window.__gr||{enabled:true},w=document.createElement('div');w.className='gr-pill';w.setAttribute('role','group');w.setAttribute('aria-label','Galactic intro');
   w.innerHTML='<small>Intro</small><button type="button" data-v="on">Galactic</button><button type="button" data-v="off">Off</button><button type="button" data-r="1">Replay ↻</button>';document.body.appendChild(w);
   const bs=[...w.querySelectorAll('[data-v]')],sync=on=>bs.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='on')===on));sync(st.enabled);
-  bs.forEach(b=>b.addEventListener('click',()=>{const on=b.dataset.v==='on';try{localStorage.setItem('jojo-gr',on?'on':'off')}catch(e){}sync(on);if(on){const u=new URL(location.href);u.searchParams.set('gr','1');u.hash='';location.href=u.toString()}else if(new URLSearchParams(location.search).get('gr')==='1'){const u=new URL(location.href);u.searchParams.delete('gr');history.replaceState(null,'',u)}}));
-  w.querySelector('[data-r]').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('gr','1');u.hash='';try{localStorage.setItem('jojo-gr','on')}catch(e){}location.href=u.toString()});
+  const replay=()=>{try{localStorage.setItem('jojo-gr','on');sessionStorage.removeItem('jojo-gr-seen')}catch(e){}scrollTo(0,0);if(location.hash)history.replaceState(null,'',location.pathname+location.search);location.reload()};
+  bs.forEach(b=>b.addEventListener('click',()=>{const on=b.dataset.v==='on';if(on)return replay();try{localStorage.setItem('jojo-gr','off')}catch(e){}sync(false)}));
+  w.querySelector('[data-r]').addEventListener('click',replay);
 });
 </script>
 
