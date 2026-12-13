@@ -10,7 +10,7 @@
 </head>
 <body>
 <!-- Galactic reveal pre-intro (own build, after the idea of galacticreveal.framer.website): light beams race to the horizon, then the page bursts open through a spring iris into the hello hero.
-     Flags: ?gr=0 off, ?gr=1 play on every load. Default: once per browser session. Bottom-left pill: Intro on/off + Replay. -->
+     Plays on every load (locked by Jojo 2026-12-13). ?grt=<s> freezes the timeline for review. -->
 <style>
 #gr{position:fixed;inset:0;z-index:2147483000;background:#04050A;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #gr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -18,29 +18,17 @@
 #gr .gr-hud b{color:#fff;font-weight:600}
 #gr.gr-out .gr-hud{opacity:0}
 html.gr-lock,html.gr-lock body{overflow:hidden!important}
-.gr-pill{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:60;display:flex;gap:4px;padding:4px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:999px;background:color-mix(in srgb,var(--surface,#0b0c10) 86%,transparent);backdrop-filter:blur(10px);font:600 12px/1 var(--f-display,system-ui);letter-spacing:.04em}
-:root[data-grid="on"] .gr-pill{bottom:calc(var(--dl-tk,28px) + 16px)}
-.gr-pill small{align-self:center;padding:0 8px 0 10px;color:var(--muted,#999);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em}
-.gr-pill button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;color:var(--muted,#999);transition:background-color .25s,color .25s}
-.gr-pill button[aria-pressed="true"]{background:var(--thread,#E3361F);color:#fff}
-.gr-pill button:focus-visible{outline:2px solid var(--thread,#E3361F);outline-offset:2px}
-@media (max-width:640px){.gr-pill small{display:none}#gr .gr-hud span:nth-child(2){display:none}}
-</style>
+:root[data-grid="on"] @media (max-width:640px){</style>
 <div id="gr" role="img" aria-label="Intro animation. Click or press any key to skip."><canvas></canvas><div class="gr-hud"><span>Jojo · <b>Product Designer</b></span><span>Click to skip</span><span>Orbit <b id="grPct">000</b>%</span></div></div>
 <script>
-(()=>{const el=document.getElementById('gr'),root=document.documentElement,qs=new URLSearchParams(location.search).get('gr');
-let pref='on';try{pref=localStorage.getItem('jojo-gr')||'on'}catch(e){}
-let seen=false;try{seen=sessionStorage.getItem('jojo-gr-seen')==='1'}catch(e){}
-const scrub=new URLSearchParams(location.search).has('grt');
-const enabled=qs==='0'?false:qs==='1'||scrub?true:pref!=='off';
-const play=scrub||enabled&&(qs==='1'||!seen)&&!location.hash;
-window.__gr={enabled,play};
-if(!play){el.remove();return}
-root.classList.add('gr-lock');try{history.scrollRestoration='manual';scrollTo(0,0)}catch(e){}try{sessionStorage.setItem('jojo-gr-seen','1')}catch(e){}
+(()=>{const root=document.documentElement;
+// locked on (Jojo, 2026-12-13): plays on every load and reload, no toggle
+root.classList.add('gr-lock');if(!location.hash){try{history.scrollRestoration='manual';scrollTo(0,0)}catch(e){}}
 })();
 </script>
 <script>
-/* The beam field: perspective lanes from below the screen to a vanishing point on the horizon. A lead beam reaches the vanishing point when the timer ends;
+/* The beam field: long perspective lines from the bottom (and, fainter, the top) edge all converge on a light source at the centre of the horizon line.
+   Coloured light pulses travel along every line into the source. A lead beam reaches the source when the timer ends;
    the iris opens there with a spring, a glowing rim rides its edge, and the scene flies forward through the opening. */
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -49,14 +37,17 @@ const T_REVEAL=reduce?0.6:2.9;               // seconds before the burst
 const SCRUB=parseFloat(new URLSearchParams(location.search).get('grt')); // ?grt=3.2 freezes the timeline at 3.2s (review/screenshots)
 const spring=rt=>{let x=0,v=2.2;const h=1/240;for(let q=0;q<rt/h;q++){v+=(-70*(x-1)-10*v)*h;x+=v*h}return x};
 let el,cv,ctx,pct,w=0,h=0,dpr=1,vx=0,vy=0,lanes=[],beams=[],stars=[],t0=0,last=0,T=T_REVEAL,revealed=false,rt=0,x=0,v=0,raf=0,done=false;
+const pick=()=>PAL[Math.random()<.4?(Math.random()<.5?0:1):(2+Math.random()*4|0)];
 function size(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr|0;cv.height=h*dpr|0;vx=w/2;vy=h*(w<760?.44:.46)}
-function seedLanes(){const n=w<760?42:84;lanes=[];beams=[];
-  for(let i=0;i<n;i++){const u=(i+Math.random()*.8)/n,bx=-w*.9+u*w*2.8,c=PAL[Math.random()<.42?(Math.random()<.5?0:1):(2+Math.random()*4|0)];lanes.push({bx,c,wd:.8+Math.random()*2.4})}
-  for(let i=0;i<n*3;i++)beams.push(newBeam(Math.exp(Math.random()*3.3)-1));
-  stars=[];for(let i=0;i<(w<760?160:320);i++)stars.push({a:Math.random()*6.283,r:Math.random(),s:.3+Math.random()*1.1,ph:Math.random()*6.28})}
-function newBeam(D){return{l:Math.random()*lanes.length|0,D:D??0,len:.3+Math.random()*1.1,sp:.6+Math.random()*1.3}}
-const P=(lane,f)=>[lane.bx+(vx-lane.bx)*f,h*1.12+(vy-h*1.12)*f];
-const F=D=>D/(D+1);
+function seedLanes(){const nb=w<760?160:340,nt=w<760?70:170;lanes=[];beams=[];
+  // floor lines: their feet spread far past both screen edges so the fan fills the bottom; ceiling lines are fewer and fainter
+  for(let i=0;i<nb;i++){const u=(i+Math.random()*.7)/nb,x0=vx+(u-.5)*w*4.2;lanes.push({x0,y0:h*1.08,top:false,wd:.7+Math.random()*2.6})}
+  for(let i=0;i<nt;i++){const u=(i+Math.random()*.7)/nt,x0=vx+(u-.5)*w*4.2;lanes.push({x0,y0:-h*.08,top:true,wd:.5+Math.random()*1.6})}
+  for(const L of lanes){const k=L.top||Math.random()<.45?1:2;for(let j=0;j<k;j++)beams.push(newBeam(Math.random()))}
+  stars=[];for(let i=0;i<(w<760?90:180);i++)stars.push({a:Math.random()*6.283,r:Math.random(),s:.3+Math.random()*1.1,ph:Math.random()*6.28})}
+function newBeam(p){return{l:Math.random()*lanes.length|0,p:p??0,len:.35+Math.random()*.5,sp:.18+Math.random()*.32,c:pick(),c2:pick()}}
+const P=(L,f)=>[L.x0+(vx-L.x0)*f,L.y0+(vy-L.y0)*f];
+const F=p=>1-Math.pow(1-Math.min(1,Math.max(0,p)),1.7);   // travel slows as the light nears the source
 function start(){
   el=document.getElementById('gr');if(!el)return false;cv=el.querySelector('canvas');ctx=cv.getContext('2d');pct=document.getElementById('grPct');size();seedLanes();
   addEventListener('resize',()=>{if(done)return;size();seedLanes()});
@@ -73,23 +64,28 @@ function frame(now){raf=requestAnimationFrame(frame);now/=1000;const t=isFinite(
   // fly forward through the opening: zoom the scene about the vanishing point
   let zoom=1;if(revealed){rt=Math.max(0,t-T);x=spring(rt);zoom=1+rt*rt*2.6}
   ctx.translate(vx,vy);ctx.scale(zoom,zoom);ctx.translate(-vx,-vy);ctx.globalCompositeOperation='lighter';
-  // horizon glow
-  const hg=.25+.75*Math.min(1,t/T);
-  let g=ctx.createRadialGradient(vx,vy,0,vx,vy,Math.max(w,h)*.55);g.addColorStop(0,`rgba(120,150,255,${.22*hg*fade})`);g.addColorStop(.35,`rgba(227,54,31,${.07*hg*fade})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-  g=ctx.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,`rgba(220,230,255,${.55*hg*fade})`);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,vy-.5,w,1);
-  // star dust drifting out of the vanishing point
+  // the light source at the centre of the horizon: a core, a wide horizontal flare, and the horizon line brightening towards it
+  const hg=.35+.65*Math.min(1,t/T),src=fade*hg;
+  let g=ctx.createRadialGradient(vx,vy,0,vx,vy,Math.max(w,h)*.5);g.addColorStop(0,`rgba(150,175,255,${.28*src})`);g.addColorStop(.3,`rgba(227,54,31,${.08*src})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  g=ctx.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,`rgba(235,240,255,${.9*src})`);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,vy-.75,w,1.5);
+  ctx.save();ctx.translate(vx,vy);ctx.scale(6,1);g=ctx.createRadialGradient(0,0,0,0,0,w*.06);g.addColorStop(0,`rgba(255,250,245,${.55*src})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(-w*.06,-w*.06,w*.12,w*.12);ctx.restore();
+  const cr=14+26*hg;g=ctx.createRadialGradient(vx,vy,0,vx,vy,cr);g.addColorStop(0,`rgba(255,255,255,${src})`);g.addColorStop(.35,`rgba(190,210,255,${.5*src})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(vx-cr,vy-cr,cr*2,cr*2);
+  // star dust drifting out of the source
   const R=Math.hypot(w,h)*.6;
   for(const s of stars){if(!reduce)s.r+=dt*(.015+s.r*.12)*warp;if(s.r>1){s.r=.02;s.a=Math.random()*6.283}
     const rr=s.r*s.r*R,px=vx+Math.cos(s.a)*rr*1.3,py=vy+Math.sin(s.a)*rr*.75,tw=.5+.5*Math.sin(t*3+s.ph),z=s.s*(.4+s.r*1.6);
-    ctx.fillStyle=`rgba(225,232,255,${(.25+.6*tw)*Math.min(1,s.r*6)*fade})`;ctx.fillRect(px-z/2,py-z/2,z,z)}
-  // beams racing to the horizon
-  ctx.lineCap='round';
-  for(const b of beams){if(!reduce)b.D+=dt*b.sp*warp*(1+b.D)*.55;if(F(b.D)>.965){Object.assign(b,newBeam(0))}
-    if(!(b.D>=0))b.D=0;const L=lanes[b.l];if(!L)continue;const fh=F(b.D),ft=F(Math.max(0,b.D-b.len));const[x1,y1]=P(L,ft),[x2,y2]=P(L,fh),wd=L.wd*Math.pow(1-ft,1.4)*2.2+.3,al=Math.min(1,(1-fh)*3)*fade;
-    if(al<.02)continue;const lg=ctx.createLinearGradient(x1,y1,x2,y2),c=L.c.join(',');lg.addColorStop(0,`rgba(${c},0)`);lg.addColorStop(.8,`rgba(${c},${.55*al})`);lg.addColorStop(1,`rgba(255,245,235,${.95*al})`);
-    ctx.strokeStyle=lg;ctx.lineWidth=wd;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+    ctx.fillStyle=`rgba(225,232,255,${(.2+.5*tw)*Math.min(1,s.r*6)*fade})`;ctx.fillRect(px-z/2,py-z/2,z,z)}
+  // the lines themselves: one faint stroke for all, lit more strongly the closer they get to the source
+  g=ctx.createRadialGradient(vx,vy,0,vx,vy,Math.max(w,h)*.9);g.addColorStop(0,`rgba(200,215,255,${.5*src})`);g.addColorStop(.25,`rgba(170,185,255,${.13*src})`);g.addColorStop(1,`rgba(140,150,220,${.05*fade})`);
+  ctx.strokeStyle=g;ctx.lineWidth=.6;ctx.beginPath();for(const L of lanes){ctx.moveTo(L.x0,L.y0);ctx.lineTo(vx,vy)}ctx.stroke();
+  // colour and light travelling along every line into the source (a tapered quad with a gradient: colour at the tail, a second colour mid-way, white at the head)
+  for(const b of beams){if(!reduce)b.p+=dt*b.sp*warp;if(b.p-b.len>1){Object.assign(b,newBeam(0))}
+    const L=lanes[b.l];if(!L)continue;const fh=F(b.p),ft=F(b.p-b.len);if(fh-ft<.002)continue;
+    const[x1,y1]=P(L,ft),[x2,y2]=P(L,fh),dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,w1=L.wd*(1-ft)*1.6+.25,w2=L.wd*(1-fh)*1.6+.2,al=(L.top?.5:1)*fade*Math.min(1,(1-ft)*4);
+    if(al<.02)continue;const lg=ctx.createLinearGradient(x1,y1,x2,y2);lg.addColorStop(0,`rgba(${b.c},0)`);lg.addColorStop(.45,`rgba(${b.c},${.5*al})`);lg.addColorStop(.85,`rgba(${b.c2},${.75*al})`);lg.addColorStop(1,`rgba(255,248,240,${al})`);
+    ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(x1+nx*w1,y1+ny*w1);ctx.lineTo(x2+nx*w2,y2+ny*w2);ctx.lineTo(x2-nx*w2,y2-ny*w2);ctx.lineTo(x1-nx*w1,y1-ny*w1);ctx.closePath();ctx.fill()}
   // lead beam: leaves the bottom-centre and touches the vanishing point exactly as the timer ends
-  if(!revealed){const lead=Math.max(0,1-(T-t)/1.15);if(lead>0){const L={bx:vx},f=1-Math.pow(1-lead,2.1),ft=Math.max(0,f-.3*(1-f)-.04),[x1,y1]=P(L,ft),[x2,y2]=P(L,f);
+  if(!revealed){const lead=Math.max(0,1-(T-t)/1.15);if(lead>0){const L={x0:vx,y0:h*1.08},f=1-Math.pow(1-lead,2.1),ft=Math.max(0,f-.3*(1-f)-.04),[x1,y1]=P(L,ft),[x2,y2]=P(L,f);
     const lg=ctx.createLinearGradient(x1,y1,x2,y2);lg.addColorStop(0,'rgba(227,54,31,0)');lg.addColorStop(.6,'rgba(227,54,31,.8)');lg.addColorStop(1,'rgba(255,255,255,1)');ctx.strokeStyle=lg;ctx.lineWidth=6*(1-f)+1.5;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
     const hr=10+18*f;g=ctx.createRadialGradient(x2,y2,0,x2,y2,hr);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.4,'rgba(130,170,255,.45)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x2-hr,y2-hr,hr*2,hr*2)}}
   ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -107,16 +103,6 @@ function frame(now){raf=requestAnimationFrame(frame);now/=1000;const t=isFinite(
 }
 if(!start())return;
 })();
-</script>
-<script>
-/* Compare pill: Intro on/off for this browser, and Replay (reloads with ?gr=1). */
-addEventListener('DOMContentLoaded',()=>{const st=window.__gr||{enabled:true},w=document.createElement('div');w.className='gr-pill';w.setAttribute('role','group');w.setAttribute('aria-label','Galactic intro');
-  w.innerHTML='<small>Intro</small><button type="button" data-v="on">Galactic</button><button type="button" data-v="off">Off</button><button type="button" data-r="1">Replay ↻</button>';document.body.appendChild(w);
-  const bs=[...w.querySelectorAll('[data-v]')],sync=on=>bs.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='on')===on));sync(st.enabled);
-  const replay=()=>{try{localStorage.setItem('jojo-gr','on');sessionStorage.removeItem('jojo-gr-seen')}catch(e){}scrollTo(0,0);if(location.hash)history.replaceState(null,'',location.pathname+location.search);location.reload()};
-  bs.forEach(b=>b.addEventListener('click',()=>{const on=b.dataset.v==='on';if(on)return replay();try{localStorage.setItem('jojo-gr','off')}catch(e){}sync(false)}));
-  w.querySelector('[data-r]').addEventListener('click',replay);
-});
 </script>
 
 <script>document.documentElement.lang='en'</script>
@@ -1143,7 +1129,7 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
         <div class="stamp-row" id="stamps" aria-label="Stamps from places I have been, drag them around"><button type="button" class="cs cs-ng" aria-label="Nigeria stamp: National Theatre, Lagos"><span class="cs-body"><span class="cs-art" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M8 84h84v4H8z"/><path d="M16 84L20 70H80L84 84z"/><path d="M12 70Q50 60 88 70L88 66Q50 55 12 66z"/><path d="M24 65Q26 40 50 37Q74 40 76 65z"/><path fill="none" stroke="#ECEAE4" stroke-width="1.6" d="M32 63V48M41 62V42M50 62V39M59 62V42M68 63V48"/></svg><svg class="cs-wave" viewBox="0 0 120 40"><path d="M0 8q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 20q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 32q10-7 20 0t20 0t20 0t20 0t20 0t20 0"/></svg></span><span class="cs-n">Nigeria</span><span class="cs-c">National Theatre, Lagos</span><span class="cs-v">₦50</span><span class="cs-w" aria-hidden="true">≋</span></span></button><button type="button" class="cs cs-us" aria-label="USA stamp: Statue of Liberty"><span class="cs-body"><span class="cs-art" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M30 88h40v-4H30z"/><path d="M37 84h26v-5H37z"/><path d="M40 79h20V58H40z"/><path d="M44 58L46 34Q50 30 54 34L56 58z"/><circle cx="50" cy="29" r="4"/><path d="M44 27L41 22L46 25L47 19L49 24L51 18L52 24L54 19L55 25L59 22L56 27z"/><path d="M53 34L58 14L61 15L56 35z"/><path d="M56 14h7l-1-3h-5z"/><path d="M59.5 11q-3-4 0-8q3 4 0 8z"/><path d="M44 38l-5 2l2 8l5-2z"/></svg><svg class="cs-wave" viewBox="0 0 120 40"><path d="M0 8q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 20q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 32q10-7 20 0t20 0t20 0t20 0t20 0t20 0"/></svg></span><span class="cs-n">USA</span><span class="cs-c">Statue of Liberty</span><span class="cs-v">$1</span><span class="cs-w" aria-hidden="true">≋</span></span></button><button type="button" class="cs cs-uk" aria-label="United Kingdom stamp: Big Ben, London"><span class="cs-body"><span class="cs-art" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M42 88V40h16v48z"/><path d="M39 40h22V23H39z"/><circle cx="50" cy="31.5" r="6" fill="#ECEAE4"/><path fill="none" stroke="currentColor" stroke-width="1.3" d="M50 31.5V27.5M50 31.5L53 33"/><path d="M40 23L50 6L60 23z"/><path d="M49.4 6V1h1.2v5z"/><path fill="none" stroke="#ECEAE4" stroke-width="1.2" d="M46 46v38M54 46v38"/></svg><svg class="cs-wave" viewBox="0 0 120 40"><path d="M0 8q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 20q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 32q10-7 20 0t20 0t20 0t20 0t20 0t20 0"/></svg></span><span class="cs-n">United Kingdom</span><span class="cs-c">Big Ben, London</span><span class="cs-v">£1</span><span class="cs-w" aria-hidden="true">≋</span></span></button><button type="button" class="cs cs-fr" aria-label="France stamp: Eiffel Tower, Paris"><span class="cs-body"><span class="cs-art" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M50 3L52 20L55 44L60 62L72 88H63Q50 70 37 88H28L40 62L45 44L48 20z"/><path d="M37 60h26v3.5H37zM42.5 42h15v2.6h-15zM46.5 20h7v2h-7z"/><path fill="none" stroke="#ECEAE4" stroke-width=".9" d="M46 48L54 58M54 48L46 58M47.5 26L52.5 40M52.5 26L47.5 40"/></svg><svg class="cs-wave" viewBox="0 0 120 40"><path d="M0 8q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 20q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 32q10-7 20 0t20 0t20 0t20 0t20 0t20 0"/></svg></span><span class="cs-n">France</span><span class="cs-c">Eiffel Tower, Paris</span><span class="cs-v">€1</span><span class="cs-w" aria-hidden="true">≋</span></span></button><button type="button" class="cs cs-de" aria-label="Frankfurt stamp: Römer, Germany"><span class="cs-body"><span class="cs-art" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M6 86h88v3H6z"/><path d="M14 86 L14 50 L14 44 L17 44 L17 38 L20 38 L20 32 L23 32 L23 26 L29 26 L29 32 L32 32 L32 38 L35 38 L35 44 L38 44 L38 50 L38 86z"/><path fill="#ECEAE4" d="M19 56h4v7h-4zM29 56h4v7h-4zM19 68h4v7h-4zM29 68h4v7h-4zM24 36h4v6h-4z"/><path d="M38 86 L38 50 L38 44 L41 44 L41 38 L44 38 L44 32 L47 32 L47 26 L53 26 L53 32 L56 32 L56 38 L59 38 L59 44 L62 44 L62 50 L62 86z"/><path fill="#ECEAE4" d="M43 56h4v7h-4zM53 56h4v7h-4zM43 68h4v7h-4zM53 68h4v7h-4zM48 36h4v6h-4z"/><path d="M62 86 L62 50 L62 44 L65 44 L65 38 L68 38 L68 32 L71 32 L71 26 L77 26 L77 32 L80 32 L80 38 L83 38 L83 44 L86 44 L86 50 L86 86z"/><path fill="#ECEAE4" d="M67 56h4v7h-4zM77 56h4v7h-4zM67 68h4v7h-4zM77 68h4v7h-4zM72 36h4v6h-4z"/></svg><svg class="cs-wave" viewBox="0 0 120 40"><path d="M0 8q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 20q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 32q10-7 20 0t20 0t20 0t20 0t20 0t20 0"/></svg></span><span class="cs-n">Frankfurt</span><span class="cs-c">Römer, Germany</span><span class="cs-v">€1</span><span class="cs-w" aria-hidden="true">≋</span></span></button><button type="button" class="cs cs-et" aria-label="Ethiopia stamp: Obelisk of Axum"><span class="cs-body"><span class="cs-art" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M42 84V20Q42 12 50 7Q58 12 58 20V84z"/><path d="M34 88h32v-4H34z"/><path fill="#ECEAE4" d="M45 24h3.5v5H45zM51.5 24h3.5v5h-3.5z"/><path fill="#ECEAE4" d="M45 33h3.5v5H45zM51.5 33h3.5v5h-3.5z"/><path fill="#ECEAE4" d="M45 42h3.5v5H45zM51.5 42h3.5v5h-3.5z"/><path fill="#ECEAE4" d="M45 51h3.5v5H45zM51.5 51h3.5v5h-3.5z"/><path fill="#ECEAE4" d="M45 60h3.5v5H45zM51.5 60h3.5v5h-3.5z"/><path fill="#ECEAE4" d="M45 69h3.5v5H45zM51.5 69h3.5v5h-3.5z"/><path fill="#ECEAE4" d="M47 84v-6h6v6z"/></svg><svg class="cs-wave" viewBox="0 0 120 40"><path d="M0 8q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 20q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 32q10-7 20 0t20 0t20 0t20 0t20 0t20 0"/></svg></span><span class="cs-n">Ethiopia</span><span class="cs-c">Obelisk of Axum</span><span class="cs-v">Br5</span><span class="cs-w" aria-hidden="true">≋</span></span></button><button type="button" class="cs cs-qa" aria-label="Qatar stamp: Museum of Islamic Art, Doha"><span class="cs-body"><span class="cs-art" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M14 84h72V62H14z"/><path d="M27 62h46V44H27z"/><path d="M35 44h30V30H35z"/><path d="M43 30h14V18H43z"/><path fill="#ECEAE4" d="M47 30v-6a3 3 0 0 1 6 0v6zM44 84V72a6 6 0 0 1 12 0v12zM22 70h6v6h-6zM72 70h6v6h-6zM33 50h34v2H33z"/><path fill="none" stroke="currentColor" stroke-width="1.2" d="M6 88h88"/></svg><svg class="cs-wave" viewBox="0 0 120 40"><path d="M0 8q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 20q10-7 20 0t20 0t20 0t20 0t20 0t20 0M0 32q10-7 20 0t20 0t20 0t20 0t20 0t20 0"/></svg></span><span class="cs-n">Qatar</span><span class="cs-c">Museum of Islamic Art, Doha</span><span class="cs-v">QR1</span><span class="cs-w" aria-hidden="true">≋</span></span></button></div>
         <div class="env-side">
           <div class="env-icons"><button type="button" class="ic" title="Case studies" aria-label="Case studies"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg></button><button type="button" class="ic" title="Awards" aria-label="Awards"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg></button></div>
-          <div class="env-soc"><a href="#">LinkedIn</a><a href="#">Dribbble</a><a href="#">Read.cv</a></div>
+          <div class="env-soc"><a href="#">Read.cv</a></div>
           <div class="env-row"><button type="button" class="chip" id="rcOpen" aria-haspopup="dialog">About me</button><span>11 YRS → PRODUCT</span></div>
         </div>
       </div></div><figcaption>Stamped in 7 countries so far · drag the stamps</figcaption></figure>
@@ -1153,7 +1139,7 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
       <p class="ab-lead">I’ve spent 11 years designing products people rely on: banking, care platforms and tools for teams. I start in the messy part, the research and the edge cases, and stay through handoff so what ships matches what we designed. (Placeholder copy)</p>
       <div class="ab-side">
         <p>Outside work I’m usually [your hobbies here]. (Placeholder)</p>
-        <div class="ab-acts"><a class="pill" href="#contact"><span class="roll"><span>Email ↗</span><span aria-hidden="true">Email ↗</span></span></a><a class="pill" href="#"><span class="roll"><span>LinkedIn ↗</span><span aria-hidden="true">LinkedIn ↗</span></span></a></div>
+        <div class="ab-acts"><a class="pill" href="#contact"><span class="roll"><span>Email ↗</span><span aria-hidden="true">Email ↗</span></span></a></div>
       </div>
     </div>
     <div class="ab-next"><span>Next</span><a href="#work">See the work ↗</a></div>
@@ -2514,14 +2500,8 @@ let mx=0,my=0,raf=0;function paint(){raf=0;const W=innerWidth,H=innerHeight;r.st
 const q=()=>{if(!raf&&r.dataset.grid==='on')raf=requestAnimationFrame(paint)};
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;q()},{passive:true});addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('routechange',()=>setTimeout(q,60));
 new MutationObserver(tick).observe(r,{attributes:true,attributeFilter:['data-theme']});setInterval(tick,30000);
-/* switch */
-const nav=document.querySelector('.nav>span'),b=document.createElement('button');b.type='button';b.className='dlt';b.id='dlToggle';b.title='Data layer (G)';b.innerHTML='<i></i><span>Data</span>';
-nav.insertBefore(b,$('mode'));
-function set(on){r.dataset.grid=on?'on':'off';b.setAttribute('aria-pressed',on);try{localStorage.setItem('jojo-data',on?'on':'off')}catch(e){}if(on){tick();q()}dispatchEvent(new Event('scroll'))}
-b.addEventListener('click',()=>set(r.dataset.grid!=='on'));
-addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))set(r.dataset.grid!=='on')});
-let saved=null;try{saved=localStorage.getItem('jojo-data')}catch(e){}
-const qs=new URLSearchParams(location.search).get('data');set(qs?qs!=='off':saved!=='off')})();
+/* locked on (Jojo, 2026-12-13): no Data switch or G key, the data layer always shows */
+r.dataset.grid='on';tick();q();dispatchEvent(new Event('scroll'))})();
 </script>
 <div class="lf-dock" id="lfDock" role="region" aria-label="Get in touch"><span>Speak to me<small>Email or book a call</small></span><a href="mailto:onaji3@gmail.com" aria-label="Email Jojo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="#contact" aria-label="Book a call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a></div>
 <script>
