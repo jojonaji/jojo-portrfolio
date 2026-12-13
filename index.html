@@ -56,7 +56,7 @@ function start(){
   t0=performance.now()/1000;raf=requestAnimationFrame(frame);return true}
 function burst(){revealed=true;el.classList.add('gr-out');el.style.background='transparent';document.dispatchEvent(new CustomEvent('gr:reveal',{detail:{x:vx,y:vy}}))}
 function finish(){if(done)return;done=true;cancelAnimationFrame(raf);document.documentElement.classList.remove('gr-lock');el.remove();document.dispatchEvent(new CustomEvent('gr:done'))}
-function frame(now){raf=requestAnimationFrame(frame);now/=1000;const t=isFinite(SCRUB)?SCRUB:now-t0,dt=Math.max(0,Math.min(.05,now-(last||now)))||.016;last=now;
+function frame(now){raf=requestAnimationFrame(frame);if(performance.now()/1000-t0>T+4){finish();return}now/=1000;const t=isFinite(SCRUB)?SCRUB:Math.max(0,now-t0),dt=Math.max(0,Math.min(.05,now-(last||now)))||.016;last=now;
   if(!revealed&&t>=T)burst();
   const warp=revealed?2.4+rt*6:.35+Math.pow(Math.min(1,t/T),2.2)*1.9;   // speed builds while waiting
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';ctx.fillStyle='#04050A';ctx.fillRect(0,0,w,h);
@@ -79,7 +79,7 @@ function frame(now){raf=requestAnimationFrame(frame);now/=1000;const t=isFinite(
   g=ctx.createRadialGradient(vx,vy,0,vx,vy,Math.max(w,h)*.9);g.addColorStop(0,`rgba(200,215,255,${.5*src})`);g.addColorStop(.25,`rgba(170,185,255,${.13*src})`);g.addColorStop(1,`rgba(140,150,220,${.05*fade})`);
   ctx.strokeStyle=g;ctx.lineWidth=.6;ctx.beginPath();for(const L of lanes){ctx.moveTo(L.x0,L.y0);ctx.lineTo(vx,vy)}ctx.stroke();
   // colour and light travelling along every line into the source (a tapered quad with a gradient: colour at the tail, a second colour mid-way, white at the head)
-  for(const b of beams){if(!reduce)b.p+=dt*b.sp*warp;if(b.p-b.len>1){Object.assign(b,newBeam(0))}
+  for(const b of beams){if(!reduce)b.p+=dt*b.sp*warp;if(!(b.p-b.len<=1)){Object.assign(b,newBeam(0))}
     const L=lanes[b.l];if(!L)continue;const fh=F(b.p),ft=F(b.p-b.len);if(fh-ft<.002)continue;
     const[x1,y1]=P(L,ft),[x2,y2]=P(L,fh),dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,w1=L.wd*(1-ft)*1.6+.25,w2=L.wd*(1-fh)*1.6+.2,al=(L.top?.5:1)*fade*Math.min(1,(1-ft)*4);
     if(al<.02)continue;const lg=ctx.createLinearGradient(x1,y1,x2,y2);lg.addColorStop(0,`rgba(${b.c},0)`);lg.addColorStop(.45,`rgba(${b.c},${.5*al})`);lg.addColorStop(.85,`rgba(${b.c2},${.75*al})`);lg.addColorStop(1,`rgba(255,248,240,${al})`);
@@ -628,25 +628,6 @@ main>.ch.ch-contactpage{display:none}
 @media (max-width:700px){.wk-card .mg{height:340px}.fc{min-width:0;padding:10px 12px}.fc b{font-size:18px}.fc.f1{left:3%;top:6%}.fc.f2{right:3%;top:10%}.fc.f3{left:3%;bottom:8%}.fc.f4{display:none}.pj-strip{height:420px}}
 @media (prefers-reduced-motion:reduce){.mg-sc img,.wk-card{transition:none}}
 
-/* music pill: bottom-left, plays Jojo's YouTube playlist, dodges content while scrolling */
-.mp{position:fixed;left:16px;bottom:16px;z-index:56;font-family:var(--f-display);color:var(--text);transition:bottom .45s cubic-bezier(.2,.9,.2,1)}
-.mp-card{width:min(320px,calc(100vw - 32px));height:0;overflow:hidden;border-radius:16px;background:#000;transition:height .4s cubic-bezier(.2,.9,.2,1),margin .4s;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.mp.open .mp-card{height:200px;margin-bottom:10px;border:1px solid var(--line)}
-.mp-card iframe,.mp-card>div{width:100%;height:200px;display:block;border:0}
-.mp-bar{display:flex;align-items:center;gap:6px;height:44px;padding:0 6px;max-width:240px;border-radius:999px;background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transition:max-width .35s,padding .35s,width .35s}
-.mp.open .mp-bar{max-width:min(320px,calc(100vw - 32px))}
-.mp.dot{margin:0;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;animation:none} /* .dot (green status ping) was leaking onto the collapsed pill */
-.mp.dot .mp-bar{width:44px;max-width:44px;padding:0;justify-content:center}
-.mp.dot .mp-t,.mp.dot .mp-x{display:none}
-.mp button{flex:none;width:32px;height:32px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:var(--text);background:transparent;font:inherit}
-.mp .mp-play{background:#E3361F;color:#fff}
-.mp .mp-play svg{width:12px;height:12px}
-.mp-eq{display:flex;gap:2px;align-items:flex-end;height:12px}.mp-eq i{width:2.5px;background:#fff;border-radius:1px;animation:mpEq .9s ease-in-out infinite}.mp-eq i:nth-child(2){animation-delay:-.3s}.mp-eq i:nth-child(3){animation-delay:-.6s}
-@keyframes mpEq{0%,100%{height:3px}50%{height:12px}}
-.mp-t{flex:1;min-width:0;padding:0 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mp-x{display:none!important}.mp.open .mp-x{display:grid!important}
-.mp button:hover{background:color-mix(in srgb,var(--text) 10%,transparent)}.mp .mp-play:hover{background:#c92c17}
-@media (prefers-reduced-motion:reduce){.mp-eq i{animation:none;height:8px}}
 
 /* About me receipt (after relieved-marketplaces Framer receipt) */
 button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,background .2s}button.chip:hover{background:var(--red,#E3361F);color:#fff;transform:translateY(-1px)}
@@ -1006,16 +987,6 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
   <div class="rc-sig"><small>Signed,</small><span class="rc-ink" role="img" aria-label="Jojo’s signature"></span><span class="rc-line"></span></div>
   <a class="rc-cta" href="#contact" id="rcGo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4l4 4-4 4M8 4l4 4-4 4"/></svg>Start a project</a>
 </div></div>
-<div class="mp" id="mp" role="region" aria-label="Music player">
-  <div class="mp-card"><div id="mpHost"></div></div>
-  <div class="mp-bar">
-    <button type="button" class="mp-play" id="mpPlay" aria-label="Play Jojo’s playlist"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg></button>
-    <span class="mp-t" id="mpT">Play Jojo’s playlist</span>
-    <button type="button" class="mp-x" id="mpPrev" aria-label="Previous song">⏮</button>
-    <button type="button" class="mp-x" id="mpNext" aria-label="Next song">⏭</button>
-    <button type="button" class="mp-x" id="mpClose" aria-label="Hide player">✕</button>
-  </div>
-</div>
 <div class="pt-pick" role="group" aria-label="Page transition and cursor"><span class="pt-cur">Cursor</span> <select class="pt-cur" id="curSel" aria-label="Cursor style"><option value="star">Star comet</option><option value="chroma">Chromatic</option><option value="dot">Dot trail</option></select><span class="pt-sep pt-cur" aria-hidden="true"></span>Transition <select id="ptSel" aria-label="Page transition style"></select><button type="button" id="ptPlay">Play</button></div>
 <canvas id="curCv" aria-hidden="true"></canvas>
 <div id="star" aria-hidden="true"><svg viewBox="-20 -20 40 40"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#cfe0ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fb4ff" stop-opacity="0"/></radialGradient></defs><circle r="14" fill="url(#sg)"/><path d="M0-18C1.2-5 5-1.2 18 0C5 1.2 1.2 5 0 18C-1.2 5-5 1.2-18 0C-5-1.2-1.2-5 0-18Z" fill="#EEF4FF"/></svg></div>
@@ -1768,42 +1739,6 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
   addEventListener('resize',()=>{if(raf)size()});
   sel.value=MODE;sel.addEventListener('change',()=>{MODE=sel.value;try{localStorage.setItem('jojo-cur',MODE)}catch(e){}apply()});
   apply();
-})();
-</script>
-<script>
-// Music pill. Paste the full YouTube / YouTube Music playlist link here (playlist must be Public or Unlisted).
-const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
-(function(){
-  const mp=document.getElementById('mp');if(!mp)return;
-  const play=document.getElementById('mpPlay'),T=document.getElementById('mpT'),host=document.getElementById('mpHost');
-  const listId=(MUSIC_PLAYLIST.match(/[?&]list=([A-Za-z0-9_-]+)/)||[,MUSIC_PLAYLIST.trim()])[1];
-  const PLAY='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>',EQ='<span class="mp-eq" aria-hidden="true"><i></i><i></i><i></i></span>';
-  let player=null,ready=null,playing=false,open=false;
-  function api(){if(window.YT&&YT.Player)return Promise.resolve(YT);return window.__ytP||(window.__ytP=new Promise(res=>{const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res(YT)};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{T.textContent='Music plays on the live site'};document.head.appendChild(sc)}))}
-  function ensure(){if(ready)return ready;ready=api().then(YT=>new Promise(res=>{player=new YT.Player(host,{width:320,height:200,playerVars:Object.assign({listType:'playlist',list:listId,playsinline:1,rel:0,modestbranding:1},/^https?:/.test(location.origin)?{origin:location.origin}:{}),
-    events:{onReady:e=>res(e.target),onStateChange:e=>{playing=e.data===1;play.innerHTML=playing?EQ:PLAY;play.setAttribute('aria-label',playing?'Pause music':'Play music');const d=e.target.getVideoData&&e.target.getVideoData();if(d&&d.title)T.textContent=d.title},
-      onError:()=>{T.textContent=/^https?:/.test(location.origin)?'Playlist can’t play. Is it Public?':'Music plays on the live site'}}})}));return ready}
-  function setOpen(v){open=v;mp.classList.toggle('open',v);if(v){mp.classList.remove('dot');mp.style.bottom=(document.documentElement.dataset.grid==='on'?40:16)+'px'}else dodge()}
-  play.addEventListener('click',async()=>{setOpen(true);T.textContent=T.textContent.startsWith('Play Jojo')?'Loading…':T.textContent;const p=await ensure();playing?p.pauseVideo():p.playVideo()});
-  document.getElementById('mpNext').addEventListener('click',async()=>(await ensure()).nextVideo());
-  document.getElementById('mpPrev').addEventListener('click',async()=>(await ensure()).previousVideo());
-  document.getElementById('mpClose').addEventListener('click',async()=>{if(player&&playing)player.pauseVideo();setOpen(false)});
-  // dodge: never sit on top of text, links, media or cards
-  const CONTENT=new Set(['A','BUTTON','IMG','VIDEO','INPUT','TEXTAREA','SELECT','LABEL','svg','SVG','PICTURE','IFRAME','H1','H2','H3','P','LI']);
-  const own=el=>{for(const n of el.childNodes)if(n.nodeType===3&&n.textContent.trim())return true;return false};
-  const IGNORE='#mp,.pt-pick,#curCv,#star,.ptx,#dl';
-  function busy(l,t,w,h){for(let i=0;i<=4;i++)for(let j=0;j<=2;j++){const x=l+4+(w-8)*i/4,y=t+4+(h-8)*j/2;
-    for(const el of document.elementsFromPoint(x,y)){if(el===document.body||el===document.documentElement||el.closest(IGNORE))continue;
-      const cs=getComputedStyle(el);if(cs.visibility==='hidden'||+cs.opacity===0)continue;
-      const r=el.getBoundingClientRect();if(el.tagName==='CANVAS'){if(r.width<innerWidth*.98)return true;continue}if(CONTENT.has(el.tagName)||own(el))return true;
-      if((cs.backgroundImage!=='none'||!/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)||parseFloat(cs.borderTopWidth)>0)&&r.width<innerWidth*.97&&r.height<innerHeight*.95)return true}}return false}
-  function dodge(){if(open)return;const w=Math.min(240,mp.querySelector('.mp-bar').offsetWidth||200),h=44,B=16+(document.documentElement.dataset.grid==='on'?24:0);/* B: sit above the data-layer ticker */
-    for(const up of [0,64,128,192]){if(!busy(16,innerHeight-B-h-up,w,h)){mp.classList.remove('dot');mp.style.bottom=(B+up)+'px';return}}
-    mp.style.bottom=B+'px';mp.classList.add('dot')}
-  let raf=0;const q=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(dodge)};
-  addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('routechange',()=>setTimeout(q,60));setInterval(q,1200);
-  mp.addEventListener('pointerenter',()=>{if(mp.classList.contains('dot'))mp.classList.remove('dot')});
-  setTimeout(q,800);
 })();
 </script>
 <script>
