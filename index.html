@@ -1864,10 +1864,11 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
       screens:[],web:[],
       stats:[['Duration','5 weeks','end to end'],['Role','UX Designer','flow to prototype'],['Persona','Kunle','27, Lagos'],['Flow','Book to ticket','search, pay, board']],
       cols:[['Problem','Booking a long distance bus in person is slow and tedious. Confirmations are delayed, time options are few, and boarding takes long.'],['Goal','A fast sign up, searchable routes and times, seat booking with full online payment, and the ticket loaded in the app.'],['What I did','Empathy map and persona for Kunle, a freelance Cisco expert who travels by bus. Then user flow, low and high fidelity wireframes, UI design and a prototype of onboarding, search and booking, payment and ticket.']]},
-    {slug:'logos',name:'Logofolio',kind:'Logos · Marks',year:'2019–2026',a:'#B36BFF',bg:'#0e0818',
-      lede:'Selected logos and marks. (Placeholder: send the logo files)',chips:['Identity','Logo design'],device:'tablet',ph:['Mark 01','Mark 02','Mark 03','Mark 04','Mark 05','Mark 06','Mark 07','Mark 08'],sq:true,
-      stats:[['Marks','40+','designed'],['Clients','NG','and abroad'],['Years','7','of logos'],['Styles','All','word, symbol, monogram']],
-      cols:[['About','(Placeholder) A selection of marks for startups, churches, events and friends.'],['Process','(Placeholder) Sketch, digitise, test at 16px, then build the system.'],['Note','(Placeholder) Send the logos and I will lay them out.']]}];
+    {slug:'logos',cover:'work/logos/hero-card.jpg',link:'https://www.behance.net/gallery/115785507/LOGOFOLIO-2021',linkLabel:'Behance',story:T('logos',['sheet-light.jpg','sheet-dark.jpg']),pair:T('logos',['onefuture.jpg','letstalk.jpg','quancey.jpg','baff.jpg','daviddaniel.jpg','upnorth.jpg','beam.jpg','outside.jpg']),name:'Logofolio',kind:'Logo design · Branding',year:'2020–2026',a:'#E3361F',bg:'#1a0b06',
+      lede:'Logos and brand marks for startups, fashion, food and community brands. A selection from 2020 to 2026.',
+      chips:['Logo design','Branding','Illustrator'],device:'phone',screens:[],web:[],
+      stats:[['Marks','9','shown here'],['Years','2020–26','of logo work'],['Styles','Word, symbol','and monogram'],['Tool','Illustrator','vector first']],
+      cols:[['About','A selection of marks for startups, a fashion label, a writer, community networks and a restaurant brand, shown in colour and in reverse on dark.'],['Approach','Sketch the idea, draw it as a clean vector, then test it small and in one colour before adding the palette.'],['Haddy’s Kitchen','The newest mark, from 2026: a steaming bowl in a seal that reads With love for you, shown on white, red, yellow and black.']]}];
   // placeholder screens drawn once, until Jojo sends real ones
   function phShots(p){const out=[];const sq=!!p.sq;for(let i=0;i<p.ph.length;i++){const c=document.createElement('canvas');const w=sq?600:390,h=sq?600:844;c.width=w;c.height=h;const x=c.getContext('2d');
     const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,p.bg);g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,w,h);
@@ -1950,8 +1951,8 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
       const cl=flat.length%3===0||flat.length>5?'pf-third':'pf-quarter';
       const sc=u=>u?`<figure class="${isF(u)?'pf-third':cl} pf-scr${isF(u)?' fr':''}${p.sq?' sq':''}"><img src="${u}" alt="${p.name} screen" loading="lazy"></figure>`:'';
       g+=fr3.map(sc).join('')+flat.map(sc).join('');
-      if(p.story){g=f(cov,'pf-full',p.coverLight)+p.story.map(u=>f(u,'pf-full pf-nat')).join('')+(p.pair||[]).map(u=>f(u,'pf-half pf-nat')).join('')}
-      fr.innerHTML=`<div class="pf-meta"><span>Kind<b>${p.kind}</b></span>${p.year?`<span>Year<b>${p.year}</b></span>`:''}<span>Skills<b>${p.chips.join(', ')}</b></span>${p.link?`<span>Website<b><a href="${p.link}" target="_blank" rel="noopener">${p.link.replace(/^https?:\/\/|\/$/g,'')} ↗</a></b></span>`:''}</div><p class="pf-lede">${p.lede}</p><div class="pf-grid">${g}</div>`;
+      if(p.story){g=f(cov,'pf-full',p.coverLight)+p.story.map(u=>f(u,'pf-full pf-nat')).join('')+(p.pair||[]).map(u=>f(u,'pf-half pf-nat')).join('')+(p.after||[]).map(u=>f(u,'pf-full pf-nat')).join('')}
+      fr.innerHTML=`<div class="pf-meta"><span>Kind<b>${p.kind}</b></span>${p.year?`<span>Year<b>${p.year}</b></span>`:''}<span>Skills<b>${p.chips.join(', ')}</b></span>${p.link?`<span>${p.linkLabel||'Website'}<b><a href="${p.link}" target="_blank" rel="noopener">${p.link.replace(/^https?:\/\/|\/$/g,'')} ↗</a></b></span>`:''}</div><p class="pf-lede">${p.lede}</p><div class="pf-grid">${g}</div>`;
       {const els=fr.querySelectorAll('.pf-scr');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});els.forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+'s';io.observe(el)})}else els.forEach(el=>el.classList.add('in'))}}
     clearInterval(cycle);const sc=show.querySelectorAll('.scr img');let k=0;if(sc.length>1&&!reduce)cycle=setInterval(()=>{if(!document.documentElement.classList.contains('route-project'))return;sc[k].classList.remove('on');k=(k+1)%sc.length;sc[k].classList.add('on')},2600)}
   addEventListener('routechange',render);addEventListener('hashchange',()=>{if(/^#p\//.test(location.hash))setTimeout(render,0)});
@@ -1986,6 +1987,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
     {n:'Lion Autos',href:'#p/lions',s:'Car import website · 2026',c:['#101010','#101010'],a:'#FFC65C',k:'board',img:'work/lions/hero-card.jpg'},
     {n:'Candor',href:'#p/candor',s:'Women’s health app · 2026',c:['#ffffff','#ffffff'],a:'#C8E64A',k:'dash',light:1,img:'work/tracker/hero-card.jpg'},
     {n:'BEON Studios',href:'#p/beon',s:'Photography studio website · 2026',c:['#5A2A10','#140A06'],a:'#FF7A33',k:'map',img:'work/beon/hero-card.jpg'},
+    {n:'Logofolio',href:'#p/logos',s:'Logos & brand marks · 2020–26',c:['#1a0b06','#0a0402'],a:'#E3361F',k:'bank',light:1,img:'work/logos/hero-card.jpg'},
     {n:'Cruise9ja',href:'#p/cruise9ja',s:'Ride-sharing app · 2022',c:['#06281c','#020d09'],a:'#12B981',k:'bank',light:1,img:'work/cruise9ja/hero-card.jpg'},
     {n:'Graticube',href:'#p/graticube',s:'Conversation games · Packaging',c:['#2a0f4a','#12081f'],a:'#F4B820',k:'bank',img:'work/graticube/hero-card.jpg'}];
   const n=PROJ.length,TW=1280,TH=800;
