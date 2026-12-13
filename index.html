@@ -518,6 +518,7 @@ main>.ch.ch-contactpage{display:none}
 .mp-card iframe,.mp-card>div{width:100%;height:200px;display:block;border:0}
 .mp-bar{display:flex;align-items:center;gap:6px;height:44px;padding:0 6px;max-width:240px;border-radius:999px;background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transition:max-width .35s,padding .35s,width .35s}
 .mp.open .mp-bar{max-width:min(320px,calc(100vw - 32px))}
+.mp.dot{margin:0;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;animation:none} /* .dot (green status ping) was leaking onto the collapsed pill */
 .mp.dot .mp-bar{width:44px;max-width:44px;padding:0;justify-content:center}
 .mp.dot .mp-t,.mp.dot .mp-x{display:none}
 .mp button{flex:none;width:32px;height:32px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:var(--text);background:transparent;font:inherit}
@@ -688,6 +689,70 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
 @media (min-width:761px){.ch2 .lede{bottom:calc(6vh + 34px)}.ch2 .follow{right:auto;left:var(--gut);bottom:6vh}}
 
 @media (min-width:761px){.vn{margin:-1vh 0 0 -1.4vw}.vn-ring{width:min(460px,60vw,40vh)}} /* v72: ring ~35% bigger, lined up under the headline */
+/* ── Data layer (2026-12-12): brutalist data-logistics details, after Kseniya Artman's SL24 on Muzli.
+   Mono micro-type, index numbers, inventory codes, coordinates, a 12-column grid, status labels, ticker.
+   No new fonts: the mono is the system mono (SF Mono on Apple). Everything sits under data-grid="on";
+   the nav "Data" switch (or the G key) flips it and is remembered. ── */
+:root{--f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--dl-gut:max(clamp(20px,3.2vw,72px),env(safe-area-inset-left,0px));--dl-tk:24px}
+#dl{display:none}
+:root[data-grid="on"] #dl{display:block}
+#dl{position:fixed;inset:0;z-index:4;pointer-events:none;font-family:var(--f-mono);font-size:10px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+/* 12-column Swiss grid: hairlines only, under everything readable */
+.dl-cols{position:absolute;inset:0 var(--dl-gut);display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(10px,1.4vw,24px)}
+.dl-cols i{border-inline:1px solid color-mix(in srgb,var(--line) 42%,transparent)}
+/* edge rulers with a thread-red marker that follows the cursor */
+.dl-rl{position:absolute;left:0;top:0;bottom:var(--dl-tk);width:10px;border-right:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 8px) right/5px 100% no-repeat,repeating-linear-gradient(to bottom,var(--muted) 0 1px,transparent 1px 64px) right/10px 100% no-repeat}
+.dl-rb{position:absolute;left:10px;right:0;bottom:var(--dl-tk);height:10px;border-top:1px solid var(--line);background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 8px) top/100% 5px no-repeat,repeating-linear-gradient(to right,var(--muted) 0 1px,transparent 1px 64px) top/100% 10px no-repeat}
+.dl-mk{position:absolute;background:var(--thread)}
+.dl-rl .dl-mk{right:-1px;width:12px;height:2px;top:0;transform:translateY(var(--my,-9px))}
+.dl-rb .dl-mk{top:-1px;height:12px;width:2px;left:0;transform:translateX(var(--mx,-9px))}
+/* HUD readouts ride in the ticker: section index (left, red), cursor + scroll (right) */
+.dl-hr{position:absolute;right:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--ground);border-left:1px solid var(--line);white-space:nowrap;color:var(--muted)}
+.dl-hr b{font-weight:500;color:var(--text)}
+.dl-bar{width:40px;height:11px;background:repeating-linear-gradient(90deg,var(--text) 0 1px,transparent 1px 3px,var(--text) 3px 5px,transparent 5px 6px,var(--text) 6px 7px,transparent 7px 10px,var(--text) 10px 12px,transparent 12px 13px);opacity:.75}
+.dl-pg{display:inline-block;width:56px;height:5px;border:1px solid var(--line);position:relative}
+.dl-pg::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--sp,0) * 100%);background:var(--thread)}
+.dl-side{position:absolute;right:4px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);letter-spacing:.22em;white-space:nowrap}
+.dl-side b{font-weight:500;color:var(--thread)}
+/* ticker strip */
+.dl-tick{position:absolute;left:0;right:0;bottom:0;height:var(--dl-tk);display:flex;align-items:center;overflow:hidden;border-top:1px solid var(--line);background:var(--ground);color:var(--text);pointer-events:auto}
+.dl-tick-lab{flex:none;position:relative;z-index:1;align-self:stretch;display:flex;align-items:center;gap:7px;min-width:21ch;padding:0 12px;white-space:nowrap;background:var(--thread);color:#fff;font-weight:600;letter-spacing:.14em}
+.dl-tick-lab i{width:6px;height:6px;border-radius:50%;background:#fff;animation:dlBlink 1.2s steps(2,start) infinite}
+.dl-run{flex:none;display:flex;width:max-content;animation:dlRun 48s linear infinite}
+.dl-tick:hover .dl-run{animation-play-state:paused}
+.dl-run span{padding:0 18px;border-right:1px solid var(--line);white-space:nowrap}
+.dl-run span em{font-style:normal;color:var(--thread)}
+@keyframes dlRun{to{transform:translateX(-50%)}}
+@keyframes dlBlink{to{visibility:hidden}}
+/* section tags: index number, name, inventory code, on a full-width rule */
+.dl-tag{display:none}
+:root[data-grid="on"] .dl-tag{display:flex}
+.dl-tag{position:absolute;left:var(--dl-gut);right:var(--dl-gut);top:calc(env(safe-area-inset-top,0px) + 60px);z-index:3;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:10px;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none;font-variant-numeric:tabular-nums}
+.dl-tag b{font-weight:500;color:var(--text)}
+.dl-tag .n{color:var(--thread)}
+.dl-tag>span{display:flex;gap:14px}
+.dl-tag::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;background:var(--thread)}
+.ch-foot .dl-tag{color:#9497A3;border-color:#2A2B33}.ch-foot .dl-tag b{color:#F1F0EC}
+/* hairline frame on the work cards and service rows */
+:root[data-grid="on"] body{padding-bottom:var(--dl-tk)}
+:root[data-grid="on"] .hint{bottom:calc(var(--dl-tk) + 22px)}
+/* services is an inverted paper band: flip the layer's ink with it, like the nav does */
+.on-sv:not([data-theme="light"]) #dl{--ground:#F3F1EC;--text:#0B0B0E;--muted:#3E414C;--line:rgba(0,0,0,.18)}
+.on-sv[data-theme="light"] #dl{--ground:#0B0B0E;--text:#F1F0EC;--muted:#A3A6B2;--line:rgba(255,255,255,.18)}
+.ch-sv .dl-tag{color:var(--sv-mu);border-color:var(--sv-ln)}.ch-sv .dl-tag b{color:var(--sv-fg)}.ch-sv .dl-tag b.n{color:var(--thread)}
+/* sub-pages already have a back link up there; the HUD carries the index instead */
+.route-about .dl-tag,.route-work .dl-tag,.route-project .dl-tag,.route-contact .dl-tag{display:none!important}
+/* nav switch */
+.dlt{display:inline-flex;align-items:center;gap:7px}
+.dlt i{width:9px;height:9px;border:1px solid currentColor;position:relative}
+.dlt[aria-pressed="true"] i{background:var(--thread);border-color:var(--thread)}
+@media (max-width:760px){
+  .dl-cols{grid-template-columns:repeat(4,1fr)}.dl-cols i:nth-child(n+5){display:none}
+  .dl-rl,.dl-rb,.dl-side,.dl-hr{display:none}.dl-tick-lab{min-width:0}
+  .dl-tag>span:last-child{display:none}
+  .nav .dlt{min-width:44px;min-height:44px;padding:0;justify-content:center}.dlt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (prefers-reduced-motion:reduce){.dl-run,.dl-tick-lab i{animation:none}}
 </style>
 <script>try{var _t=localStorage.getItem('jojo-theme');if(_t==='light'||_t==='dark')document.documentElement.dataset.theme=_t}catch(e){}</script>
 
@@ -732,6 +797,13 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
 <div class="ab-tex" aria-hidden="true"></div>
 <canvas id="stage" aria-hidden="true"></canvas>
 <nav class="nav"><a class="nav-home" href="#home" aria-label="Jojo, home"><b>Jojo</b></a><span><a class="nl" href="#work">Work</a> <a class="nl" href="#about">About</a> <a class="nl" href="#contact">Contact</a> <button type="button" class="ink" id="inkToggle" aria-pressed="true" hidden>Dust <i></i></button><span class="trail hm-look" role="group" aria-label="Background"><button type="button" data-hbg="float">Cosmic</button><button type="button" data-hbg="dust">Dust</button></span><label class="upl" for="photo">Try another photo</label><input type="file" id="photo" accept="image/*" hidden><button type="button" class="mode" id="mode" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/></svg><span>Light</span></button><button type="button" id="replay">Replay load-in</button></span></nav>
+<div id="dl" aria-hidden="true">
+  <div class="dl-cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="dl-rl"><span class="dl-mk"></span></div>
+  <div class="dl-rb"><span class="dl-mk"></span></div>
+  <div class="dl-side">LAGOS, NG · 06.5244° N · 03.3792° E · <b>JJ/PD-26</b></div>
+  <div class="dl-tick"><span class="dl-tick-lab"><i></i>SEC <span id="dlIdx">01</span>/<span id="dlTot">06</span> <span id="dlName">INTRO</span></span><div class="dl-run" id="dlRun"></div><span class="dl-hr"><span>X <b id="dlX">0000</b></span><span>Y <b id="dlY">0000</b></span><span class="dl-bar"></span><span class="dl-pg"></span><b id="dlP">000%</b></span></div>
+</div>
 
 <main>
   <section class="ch ch1" data-s="0" aria-label="Intro">
@@ -1443,7 +1515,7 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   function ensure(){if(ready)return ready;ready=api().then(YT=>new Promise(res=>{player=new YT.Player(host,{width:320,height:200,playerVars:Object.assign({listType:'playlist',list:listId,playsinline:1,rel:0,modestbranding:1},/^https?:/.test(location.origin)?{origin:location.origin}:{}),
     events:{onReady:e=>res(e.target),onStateChange:e=>{playing=e.data===1;play.innerHTML=playing?EQ:PLAY;play.setAttribute('aria-label',playing?'Pause music':'Play music');const d=e.target.getVideoData&&e.target.getVideoData();if(d&&d.title)T.textContent=d.title},
       onError:()=>{T.textContent=/^https?:/.test(location.origin)?'Playlist can’t play. Is it Public?':'Music plays on the live site'}}})}));return ready}
-  function setOpen(v){open=v;mp.classList.toggle('open',v);if(v){mp.classList.remove('dot');mp.style.bottom='16px'}else dodge()}
+  function setOpen(v){open=v;mp.classList.toggle('open',v);if(v){mp.classList.remove('dot');mp.style.bottom=(document.documentElement.dataset.grid==='on'?40:16)+'px'}else dodge()}
   play.addEventListener('click',async()=>{setOpen(true);T.textContent=T.textContent.startsWith('Play Jojo')?'Loading…':T.textContent;const p=await ensure();playing?p.pauseVideo():p.playVideo()});
   document.getElementById('mpNext').addEventListener('click',async()=>(await ensure()).nextVideo());
   document.getElementById('mpPrev').addEventListener('click',async()=>(await ensure()).previousVideo());
@@ -1451,15 +1523,15 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
   // dodge: never sit on top of text, links, media or cards
   const CONTENT=new Set(['A','BUTTON','IMG','VIDEO','INPUT','TEXTAREA','SELECT','LABEL','svg','SVG','PICTURE','IFRAME','H1','H2','H3','P','LI']);
   const own=el=>{for(const n of el.childNodes)if(n.nodeType===3&&n.textContent.trim())return true;return false};
-  const IGNORE='#mp,.pt-pick,#curCv,#star,.ptx';
+  const IGNORE='#mp,.pt-pick,#curCv,#star,.ptx,#dl';
   function busy(l,t,w,h){for(let i=0;i<=4;i++)for(let j=0;j<=2;j++){const x=l+4+(w-8)*i/4,y=t+4+(h-8)*j/2;
     for(const el of document.elementsFromPoint(x,y)){if(el===document.body||el===document.documentElement||el.closest(IGNORE))continue;
       const cs=getComputedStyle(el);if(cs.visibility==='hidden'||+cs.opacity===0)continue;
       const r=el.getBoundingClientRect();if(el.tagName==='CANVAS'){if(r.width<innerWidth*.98)return true;continue}if(CONTENT.has(el.tagName)||own(el))return true;
       if((cs.backgroundImage!=='none'||!/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)||parseFloat(cs.borderTopWidth)>0)&&r.width<innerWidth*.97&&r.height<innerHeight*.95)return true}}return false}
-  function dodge(){if(open)return;const w=Math.min(240,mp.querySelector('.mp-bar').offsetWidth||200),h=44;
-    for(const up of [0,64,128,192]){if(!busy(16,innerHeight-16-h-up,w,h)){mp.classList.remove('dot');mp.style.bottom=(16+up)+'px';return}}
-    mp.style.bottom='16px';mp.classList.add('dot')}
+  function dodge(){if(open)return;const w=Math.min(240,mp.querySelector('.mp-bar').offsetWidth||200),h=44,B=16+(document.documentElement.dataset.grid==='on'?24:0);/* B: sit above the data-layer ticker */
+    for(const up of [0,64,128,192]){if(!busy(16,innerHeight-B-h-up,w,h)){mp.classList.remove('dot');mp.style.bottom=(B+up)+'px';return}}
+    mp.style.bottom=B+'px';mp.classList.add('dot')}
   let raf=0;const q=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(dodge)};
   addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('routechange',()=>setTimeout(q,60));setInterval(q,1200);
   mp.addEventListener('pointerenter',()=>{if(mp.classList.contains('dot'))mp.classList.remove('dot')});
@@ -2111,6 +2183,42 @@ const set=v=>{if(v==='before')r.dataset.type='before';else delete r.dataset.type
 w.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.v)});
 addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))set(r.dataset.type==='before'?'after':'before')});
 document.body.appendChild(w);set('after')})();
+</script>
+<script>
+/* Data layer: section tags, HUD readouts, rulers, ticker. Toggle: nav "Data" switch or G. Remembered in localStorage. */
+(()=>{const r=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,$=id=>document.getElementById(id);
+const pad=(n,l)=>String(Math.max(0,Math.round(n))).padStart(l,'0');
+/* sections: [selector, name, index] — home chapters are numbered, routed pages get a letter */
+const SEC=[['.ch1','Intro','01'],['.ch2','Statement','02'],['.ch-soul','Interlude','03'],['.ch3','Selected work','04'],['.ch-sv','Services','05'],['.ch-foot','Contact / end','06'],
+  ['.ch-about','About','A1'],['.ch-workpage','Work index','W1'],['.ch-project','Case study','P1'],['.ch-contactpage','Voice note','C1']];
+const list=[];SEC.forEach(([s,n,i])=>{const el=document.querySelector('main>'+s);if(!el)return;list.push({el,n,i});
+  if(s==='.ch1')return;const t=document.createElement('div');t.className='dl-tag';t.setAttribute('aria-hidden','true');
+  t.innerHTML='<span><b class="n">['+i+']</b><b>'+n+'</b></span><span><span>JJ/PD-26·'+(i.match(/\d+/)||['0'])[0].padStart(3,'0')+'</span><span>STATUS: <b>LIVE</b></span></span>';el.appendChild(t)});
+/* scramble text in, a cyber-type touch */
+const GL='▚▞▟#/\\<>_01';function scr(el,txt){if(el.textContent===txt)return;if(reduce){el.textContent=txt;return}let f=0;clearInterval(el._s);
+  el._s=setInterval(()=>{f++;el.textContent=[...txt].map((c,k)=>k<f*txt.length/9||c===' '?c:GL[Math.random()*GL.length|0]).join('');if(f>=9){clearInterval(el._s);el.textContent=txt}},32)}
+/* ticker */
+const tz=()=>{try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){return'--:--'}};
+function tick(){const it=['JOJO / <em>PRODUCT DESIGN</em>','STATUS <em>●</em> OPEN TO WORK','BOOKING Q1’27','LOC LAGOS, NIGERIA','LAT 06.5244 N · LON 03.3792 E','NG TIME '+tz()+' WAT','EXP 11 YRS','RELEASES 40+','FIELDS FINTECH / HEALTH / TEAM TOOLS','THEME '+(r.dataset.theme==='light'?'LIGHT':'DARK'),'BUILD 2026.12','MANIFEST JJ/PD-26'];
+  const h=it.map(s=>'<span>'+s+'</span>').join('');$('dlRun').innerHTML=h+h}
+/* readouts */
+let mx=0,my=0,raf=0;function paint(){raf=0;const W=innerWidth,H=innerHeight;r.style.setProperty('--mx',(mx-10)+'px');r.style.setProperty('--my',my+'px');
+  $('dlX').textContent=pad(mx,4);$('dlY').textContent=pad(my+scrollY,4);const max=document.documentElement.scrollHeight-H,p=max>0?scrollY/max:0;
+  r.style.setProperty('--sp',p.toFixed(3));$('dlP').textContent=pad(p*100,3)+'%';
+  const vis=list.filter(s=>s.el.offsetParent!==null||getComputedStyle(s.el).display!=='none');let cur=vis[0];
+  for(const s of vis){const b=s.el.getBoundingClientRect();if(b.top<=H*.5&&b.bottom>H*.5){cur=s;break}}
+  if(cur){scr($('dlIdx'),cur.i);scr($('dlName'),cur.n.toUpperCase());$('dlTot').textContent=/\d/.test(cur.i[0])?'06':'—'}}
+const q=()=>{if(!raf&&r.dataset.grid==='on')raf=requestAnimationFrame(paint)};
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;q()},{passive:true});addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('routechange',()=>setTimeout(q,60));
+new MutationObserver(tick).observe(r,{attributes:true,attributeFilter:['data-theme']});setInterval(tick,30000);
+/* switch */
+const nav=document.querySelector('.nav>span'),b=document.createElement('button');b.type='button';b.className='dlt';b.id='dlToggle';b.title='Data layer (G)';b.innerHTML='<i></i><span>Data</span>';
+nav.insertBefore(b,$('mode'));
+function set(on){r.dataset.grid=on?'on':'off';b.setAttribute('aria-pressed',on);try{localStorage.setItem('jojo-data',on?'on':'off')}catch(e){}if(on){tick();q()}dispatchEvent(new Event('scroll'))}
+b.addEventListener('click',()=>set(r.dataset.grid!=='on'));
+addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))set(r.dataset.grid!=='on')});
+let saved=null;try{saved=localStorage.getItem('jojo-data')}catch(e){}
+const qs=new URLSearchParams(location.search).get('data');set(qs?qs!=='off':saved!=='off')})();
 </script>
 </body>
 </html>
