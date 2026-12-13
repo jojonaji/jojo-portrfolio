@@ -10,7 +10,7 @@
 </head>
 <body>
 <!-- Galactic reveal pre-intro (own build, after the idea of galacticreveal.framer.website): light beams race to the horizon, then the page bursts open through a spring iris into the hello hero.
-     Flags: ?gr=0 off, ?gr=1 play on every load. Default: once per browser session. Bottom-left pill: Intro on/off + Replay. -->
+     Plays on every load (locked by Jojo 2026-12-13). ?grt=<s> freezes the timeline for review. -->
 <style>
 #gr{position:fixed;inset:0;z-index:2147483000;background:#04050A;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #gr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -18,25 +18,12 @@
 #gr .gr-hud b{color:#fff;font-weight:600}
 #gr.gr-out .gr-hud{opacity:0}
 html.gr-lock,html.gr-lock body{overflow:hidden!important}
-.gr-pill{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:60;display:flex;gap:4px;padding:4px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:999px;background:color-mix(in srgb,var(--surface,#0b0c10) 86%,transparent);backdrop-filter:blur(10px);font:600 12px/1 var(--f-display,system-ui);letter-spacing:.04em}
-:root[data-grid="on"] .gr-pill{bottom:calc(var(--dl-tk,28px) + 16px)}
-.gr-pill small{align-self:center;padding:0 8px 0 10px;color:var(--muted,#999);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em}
-.gr-pill button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;color:var(--muted,#999);transition:background-color .25s,color .25s}
-.gr-pill button[aria-pressed="true"]{background:var(--thread,#E3361F);color:#fff}
-.gr-pill button:focus-visible{outline:2px solid var(--thread,#E3361F);outline-offset:2px}
-@media (max-width:640px){.gr-pill small{display:none}#gr .gr-hud span:nth-child(2){display:none}}
-</style>
+:root[data-grid="on"] @media (max-width:640px){</style>
 <div id="gr" role="img" aria-label="Intro animation. Click or press any key to skip."><canvas></canvas><div class="gr-hud"><span>Jojo · <b>Product Designer</b></span><span>Click to skip</span><span>Orbit <b id="grPct">000</b>%</span></div></div>
 <script>
-(()=>{const el=document.getElementById('gr'),root=document.documentElement,qs=new URLSearchParams(location.search).get('gr');
-let pref='on';try{pref=localStorage.getItem('jojo-gr')||'on'}catch(e){}
-let seen=false;try{seen=sessionStorage.getItem('jojo-gr-seen')==='1'}catch(e){}
-const scrub=new URLSearchParams(location.search).has('grt');
-const enabled=qs==='0'?false:qs==='1'||scrub?true:pref!=='off';
-const play=scrub||enabled&&(qs==='1'||!seen)&&!location.hash;
-window.__gr={enabled,play};
-if(!play){el.remove();return}
-root.classList.add('gr-lock');try{history.scrollRestoration='manual';scrollTo(0,0)}catch(e){}try{sessionStorage.setItem('jojo-gr-seen','1')}catch(e){}
+(()=>{const root=document.documentElement;
+// locked on (Jojo, 2026-12-13): plays on every load and reload, no toggle
+root.classList.add('gr-lock');if(!location.hash){try{history.scrollRestoration='manual';scrollTo(0,0)}catch(e){}}
 })();
 </script>
 <script>
@@ -52,7 +39,7 @@ const spring=rt=>{let x=0,v=2.2;const h=1/240;for(let q=0;q<rt/h;q++){v+=(-70*(x
 let el,cv,ctx,pct,w=0,h=0,dpr=1,vx=0,vy=0,lanes=[],beams=[],stars=[],t0=0,last=0,T=T_REVEAL,revealed=false,rt=0,x=0,v=0,raf=0,done=false;
 const pick=()=>PAL[Math.random()<.4?(Math.random()<.5?0:1):(2+Math.random()*4|0)];
 function size(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr|0;cv.height=h*dpr|0;vx=w/2;vy=h*(w<760?.44:.46)}
-function seedLanes(){const nb=w<760?110:220,nt=w<760?50:110;lanes=[];beams=[];
+function seedLanes(){const nb=w<760?160:340,nt=w<760?70:170;lanes=[];beams=[];
   // floor lines: their feet spread far past both screen edges so the fan fills the bottom; ceiling lines are fewer and fainter
   for(let i=0;i<nb;i++){const u=(i+Math.random()*.7)/nb,x0=vx+(u-.5)*w*4.2;lanes.push({x0,y0:h*1.08,top:false,wd:.7+Math.random()*2.6})}
   for(let i=0;i<nt;i++){const u=(i+Math.random()*.7)/nt,x0=vx+(u-.5)*w*4.2;lanes.push({x0,y0:-h*.08,top:true,wd:.5+Math.random()*1.6})}
@@ -116,16 +103,6 @@ function frame(now){raf=requestAnimationFrame(frame);now/=1000;const t=isFinite(
 }
 if(!start())return;
 })();
-</script>
-<script>
-/* Compare pill: Intro on/off for this browser, and Replay (reloads with ?gr=1). */
-addEventListener('DOMContentLoaded',()=>{const st=window.__gr||{enabled:true},w=document.createElement('div');w.className='gr-pill';w.setAttribute('role','group');w.setAttribute('aria-label','Galactic intro');
-  w.innerHTML='<small>Intro</small><button type="button" data-v="on">Galactic</button><button type="button" data-v="off">Off</button><button type="button" data-r="1">Replay ↻</button>';document.body.appendChild(w);
-  const bs=[...w.querySelectorAll('[data-v]')],sync=on=>bs.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='on')===on));sync(st.enabled);
-  const replay=()=>{try{localStorage.setItem('jojo-gr','on');sessionStorage.removeItem('jojo-gr-seen')}catch(e){}scrollTo(0,0);if(location.hash)history.replaceState(null,'',location.pathname+location.search);location.reload()};
-  bs.forEach(b=>b.addEventListener('click',()=>{const on=b.dataset.v==='on';if(on)return replay();try{localStorage.setItem('jojo-gr','off')}catch(e){}sync(false)}));
-  w.querySelector('[data-r]').addEventListener('click',replay);
-});
 </script>
 
 <script>document.documentElement.lang='en'</script>
@@ -2523,14 +2500,8 @@ let mx=0,my=0,raf=0;function paint(){raf=0;const W=innerWidth,H=innerHeight;r.st
 const q=()=>{if(!raf&&r.dataset.grid==='on')raf=requestAnimationFrame(paint)};
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;q()},{passive:true});addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('routechange',()=>setTimeout(q,60));
 new MutationObserver(tick).observe(r,{attributes:true,attributeFilter:['data-theme']});setInterval(tick,30000);
-/* switch */
-const nav=document.querySelector('.nav>span'),b=document.createElement('button');b.type='button';b.className='dlt';b.id='dlToggle';b.title='Data layer (G)';b.innerHTML='<i></i><span>Data</span>';
-nav.insertBefore(b,$('mode'));
-function set(on){r.dataset.grid=on?'on':'off';b.setAttribute('aria-pressed',on);try{localStorage.setItem('jojo-data',on?'on':'off')}catch(e){}if(on){tick();q()}dispatchEvent(new Event('scroll'))}
-b.addEventListener('click',()=>set(r.dataset.grid!=='on'));
-addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))set(r.dataset.grid!=='on')});
-let saved=null;try{saved=localStorage.getItem('jojo-data')}catch(e){}
-const qs=new URLSearchParams(location.search).get('data');set(qs?qs!=='off':saved!=='off')})();
+/* locked on (Jojo, 2026-12-13): no Data switch or G key, the data layer always shows */
+r.dataset.grid='on';tick();q();dispatchEvent(new Event('scroll'))})();
 </script>
 <div class="lf-dock" id="lfDock" role="region" aria-label="Get in touch"><span>Speak to me<small>Email or book a call</small></span><a href="mailto:onaji3@gmail.com" aria-label="Email Jojo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="#contact" aria-label="Book a call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a></div>
 <script>
