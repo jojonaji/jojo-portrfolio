@@ -9,6 +9,115 @@
 <style>/* live site: hide edit-only controls */#replay,.nav .upl,#photo,.note{display:none!important}</style>
 </head>
 <body>
+<!-- Galactic reveal pre-intro (own build, after the idea of galacticreveal.framer.website): light beams race to the horizon, then the page bursts open through a spring iris into the hello hero.
+     Flags: ?gr=0 off, ?gr=1 play on every load. Default: once per browser session. Bottom-left pill: Intro on/off + Replay. -->
+<style>
+#gr{position:fixed;inset:0;z-index:2147483000;background:#04050A;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gr .gr-hud{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);display:flex;justify-content:space-between;padding:0 max(24px,4vw);font:500 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,236,255,.55);pointer-events:none;transition:opacity .3s}
+#gr .gr-hud b{color:#fff;font-weight:600}
+#gr.gr-out .gr-hud{opacity:0}
+html.gr-lock,html.gr-lock body{overflow:hidden!important}
+.gr-pill{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:60;display:flex;gap:4px;padding:4px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:999px;background:color-mix(in srgb,var(--surface,#0b0c10) 86%,transparent);backdrop-filter:blur(10px);font:600 12px/1 var(--f-display,system-ui);letter-spacing:.04em}
+:root[data-grid="on"] .gr-pill{bottom:calc(var(--dl-tk,28px) + 16px)}
+.gr-pill small{align-self:center;padding:0 8px 0 10px;color:var(--muted,#999);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em}
+.gr-pill button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;color:var(--muted,#999);transition:background-color .25s,color .25s}
+.gr-pill button[aria-pressed="true"]{background:var(--thread,#E3361F);color:#fff}
+.gr-pill button:focus-visible{outline:2px solid var(--thread,#E3361F);outline-offset:2px}
+@media (max-width:640px){.gr-pill small{display:none}#gr .gr-hud span:nth-child(2){display:none}}
+</style>
+<div id="gr" role="img" aria-label="Intro animation. Click or press any key to skip."><canvas></canvas><div class="gr-hud"><span>Jojo · <b>Product Designer</b></span><span>Click to skip</span><span>Orbit <b id="grPct">000</b>%</span></div></div>
+<script>
+(()=>{const el=document.getElementById('gr'),root=document.documentElement,qs=new URLSearchParams(location.search).get('gr');
+let pref='on';try{pref=localStorage.getItem('jojo-gr')||'on'}catch(e){}
+let seen=false;try{seen=sessionStorage.getItem('jojo-gr-seen')==='1'}catch(e){}
+const scrub=new URLSearchParams(location.search).has('grt');
+const enabled=qs==='0'?false:qs==='1'||scrub?true:pref!=='off';
+const play=scrub||enabled&&(qs==='1'||!seen)&&!location.hash;
+window.__gr={enabled,play};
+if(!play){el.remove();return}
+root.classList.add('gr-lock');try{history.scrollRestoration='manual';scrollTo(0,0)}catch(e){}try{sessionStorage.setItem('jojo-gr-seen','1')}catch(e){}
+})();
+</script>
+<script>
+/* The beam field: perspective lanes from below the screen to a vanishing point on the horizon. A lead beam reaches the vanishing point when the timer ends;
+   the iris opens there with a spring, a glowing rim rides its edge, and the scene flies forward through the opening. */
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL=[[227,54,31],[31,91,255],[69,227,255],[180,76,255],[245,199,107],[255,120,90]];
+const T_REVEAL=reduce?0.6:2.9;               // seconds before the burst
+const SCRUB=parseFloat(new URLSearchParams(location.search).get('grt')); // ?grt=3.2 freezes the timeline at 3.2s (review/screenshots)
+const spring=rt=>{let x=0,v=2.2;const h=1/240;for(let q=0;q<rt/h;q++){v+=(-70*(x-1)-10*v)*h;x+=v*h}return x};
+let el,cv,ctx,pct,w=0,h=0,dpr=1,vx=0,vy=0,lanes=[],beams=[],stars=[],t0=0,last=0,T=T_REVEAL,revealed=false,rt=0,x=0,v=0,raf=0,done=false;
+function size(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr|0;cv.height=h*dpr|0;vx=w/2;vy=h*(w<760?.44:.46)}
+function seedLanes(){const n=w<760?42:84;lanes=[];beams=[];
+  for(let i=0;i<n;i++){const u=(i+Math.random()*.8)/n,bx=-w*.9+u*w*2.8,c=PAL[Math.random()<.42?(Math.random()<.5?0:1):(2+Math.random()*4|0)];lanes.push({bx,c,wd:.8+Math.random()*2.4})}
+  for(let i=0;i<n*3;i++)beams.push(newBeam(Math.exp(Math.random()*3.3)-1));
+  stars=[];for(let i=0;i<(w<760?160:320);i++)stars.push({a:Math.random()*6.283,r:Math.random(),s:.3+Math.random()*1.1,ph:Math.random()*6.28})}
+function newBeam(D){return{l:Math.random()*lanes.length|0,D:D??0,len:.3+Math.random()*1.1,sp:.6+Math.random()*1.3}}
+const P=(lane,f)=>[lane.bx+(vx-lane.bx)*f,h*1.12+(vy-h*1.12)*f];
+const F=D=>D/(D+1);
+function start(){
+  el=document.getElementById('gr');if(!el)return false;cv=el.querySelector('canvas');ctx=cv.getContext('2d');pct=document.getElementById('grPct');size();seedLanes();
+  addEventListener('resize',()=>{if(done)return;size();seedLanes()});
+  const skip=()=>{if(!revealed){const now=performance.now()/1000-t0;T=Math.min(T,now+.25)}};
+  el.addEventListener('click',skip);addEventListener('keydown',skip,{once:true});
+  t0=performance.now()/1000;raf=requestAnimationFrame(frame);return true}
+function burst(){revealed=true;el.classList.add('gr-out');el.style.background='transparent';document.dispatchEvent(new CustomEvent('gr:reveal',{detail:{x:vx,y:vy}}))}
+function finish(){if(done)return;done=true;cancelAnimationFrame(raf);document.documentElement.classList.remove('gr-lock');el.remove();document.dispatchEvent(new CustomEvent('gr:done'))}
+function frame(now){raf=requestAnimationFrame(frame);now/=1000;const t=isFinite(SCRUB)?SCRUB:now-t0,dt=Math.max(0,Math.min(.05,now-(last||now)))||.016;last=now;
+  if(!revealed&&t>=T)burst();
+  const warp=revealed?2.4+rt*6:.35+Math.pow(Math.min(1,t/T),2.2)*1.9;   // speed builds while waiting
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';ctx.fillStyle='#04050A';ctx.fillRect(0,0,w,h);
+  const fade=Math.min(1,t/.45);
+  // fly forward through the opening: zoom the scene about the vanishing point
+  let zoom=1;if(revealed){rt=Math.max(0,t-T);x=spring(rt);zoom=1+rt*rt*2.6}
+  ctx.translate(vx,vy);ctx.scale(zoom,zoom);ctx.translate(-vx,-vy);ctx.globalCompositeOperation='lighter';
+  // horizon glow
+  const hg=.25+.75*Math.min(1,t/T);
+  let g=ctx.createRadialGradient(vx,vy,0,vx,vy,Math.max(w,h)*.55);g.addColorStop(0,`rgba(120,150,255,${.22*hg*fade})`);g.addColorStop(.35,`rgba(227,54,31,${.07*hg*fade})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  g=ctx.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,`rgba(220,230,255,${.55*hg*fade})`);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,vy-.5,w,1);
+  // star dust drifting out of the vanishing point
+  const R=Math.hypot(w,h)*.6;
+  for(const s of stars){if(!reduce)s.r+=dt*(.015+s.r*.12)*warp;if(s.r>1){s.r=.02;s.a=Math.random()*6.283}
+    const rr=s.r*s.r*R,px=vx+Math.cos(s.a)*rr*1.3,py=vy+Math.sin(s.a)*rr*.75,tw=.5+.5*Math.sin(t*3+s.ph),z=s.s*(.4+s.r*1.6);
+    ctx.fillStyle=`rgba(225,232,255,${(.25+.6*tw)*Math.min(1,s.r*6)*fade})`;ctx.fillRect(px-z/2,py-z/2,z,z)}
+  // beams racing to the horizon
+  ctx.lineCap='round';
+  for(const b of beams){if(!reduce)b.D+=dt*b.sp*warp*(1+b.D)*.55;if(F(b.D)>.965){Object.assign(b,newBeam(0))}
+    if(!(b.D>=0))b.D=0;const L=lanes[b.l];if(!L)continue;const fh=F(b.D),ft=F(Math.max(0,b.D-b.len));const[x1,y1]=P(L,ft),[x2,y2]=P(L,fh),wd=L.wd*Math.pow(1-ft,1.4)*2.2+.3,al=Math.min(1,(1-fh)*3)*fade;
+    if(al<.02)continue;const lg=ctx.createLinearGradient(x1,y1,x2,y2),c=L.c.join(',');lg.addColorStop(0,`rgba(${c},0)`);lg.addColorStop(.8,`rgba(${c},${.55*al})`);lg.addColorStop(1,`rgba(255,245,235,${.95*al})`);
+    ctx.strokeStyle=lg;ctx.lineWidth=wd;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+  // lead beam: leaves the bottom-centre and touches the vanishing point exactly as the timer ends
+  if(!revealed){const lead=Math.max(0,1-(T-t)/1.15);if(lead>0){const L={bx:vx},f=1-Math.pow(1-lead,2.1),ft=Math.max(0,f-.3*(1-f)-.04),[x1,y1]=P(L,ft),[x2,y2]=P(L,f);
+    const lg=ctx.createLinearGradient(x1,y1,x2,y2);lg.addColorStop(0,'rgba(227,54,31,0)');lg.addColorStop(.6,'rgba(227,54,31,.8)');lg.addColorStop(1,'rgba(255,255,255,1)');ctx.strokeStyle=lg;ctx.lineWidth=6*(1-f)+1.5;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    const hr=10+18*f;g=ctx.createRadialGradient(x2,y2,0,x2,y2,hr);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.4,'rgba(130,170,255,.45)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x2-hr,y2-hr,hr*2,hr*2)}}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  // the iris: cut a hole to the page and ride a glowing rim on its edge
+  if(revealed){const maxR=Math.hypot(Math.max(vx,w-vx),Math.max(vy,h-vy))*1.1,r=Math.max(0,x)*maxR;
+    ctx.globalCompositeOperation='source-over';
+    if(rt<.14){const fl=1-rt/.14;g=ctx.createRadialGradient(vx,vy,0,vx,vy,Math.max(w,h)*.35);g.addColorStop(0,`rgba(255,255,255,${.6*fl})`);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}
+    ctx.globalCompositeOperation='destination-out';const soft=Math.min(40,r*.18);g=ctx.createRadialGradient(vx,vy,Math.max(0,r-soft),vx,vy,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(vx,vy,r,0,6.2832);ctx.fill();
+    ctx.globalCompositeOperation='lighter';const rim=Math.max(0,1-rt/1.1);
+    ctx.lineWidth=18;ctx.strokeStyle=`rgba(227,54,31,${.35*rim})`;ctx.beginPath();ctx.arc(vx,vy,r,0,6.2832);ctx.stroke();
+    ctx.lineWidth=6;ctx.strokeStyle=`rgba(80,130,255,${.5*rim})`;ctx.beginPath();ctx.arc(vx,vy,r+4,0,6.2832);ctx.stroke();
+    ctx.lineWidth=1.5;ctx.strokeStyle=`rgba(255,240,230,${.95*rim})`;ctx.beginPath();ctx.arc(vx,vy,r-2,0,6.2832);ctx.stroke();
+    if(rt>1.3&&!isFinite(SCRUB))finish()}
+  if(pct)pct.textContent=String(Math.min(100,Math.round((revealed?1:t/T)*100))).padStart(3,'0');
+}
+if(!start())return;
+})();
+</script>
+<script>
+/* Compare pill: Intro on/off for this browser, and Replay (reloads with ?gr=1). */
+addEventListener('DOMContentLoaded',()=>{const st=window.__gr||{enabled:true},w=document.createElement('div');w.className='gr-pill';w.setAttribute('role','group');w.setAttribute('aria-label','Galactic intro');
+  w.innerHTML='<small>Intro</small><button type="button" data-v="on">Galactic</button><button type="button" data-v="off">Off</button><button type="button" data-r="1">Replay ↻</button>';document.body.appendChild(w);
+  const bs=[...w.querySelectorAll('[data-v]')],sync=on=>bs.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='on')===on));sync(st.enabled);
+  const replay=()=>{try{localStorage.setItem('jojo-gr','on');sessionStorage.removeItem('jojo-gr-seen')}catch(e){}scrollTo(0,0);if(location.hash)history.replaceState(null,'',location.pathname+location.search);location.reload()};
+  bs.forEach(b=>b.addEventListener('click',()=>{const on=b.dataset.v==='on';if(on)return replay();try{localStorage.setItem('jojo-gr','off')}catch(e){}sync(false)}));
+  w.querySelector('[data-r]').addEventListener('click',replay);
+});
+</script>
 
 <script>document.documentElement.lang='en'</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2108,6 +2217,8 @@ const MUSIC_PLAYLIST='https://music.youtube.com/playlist?list=PLa8JieGCorSQ';
     if(!sprites.length)sprite();target(WORDS[wi][0]);return true}
   function show(i){wi=i;lang.classList.add('swap');setTimeout(()=>{lang.textContent=WORDS[wi][1];lang.classList.remove('swap')},300);sr.textContent=WORDS[wi][0];target(WORDS[wi][0])}
   function scatter(){for(const p of P){const a=Math.random()*6.283,f=80+Math.random()*220;p.vx+=Math.cos(a)*f;p.vy+=Math.sin(a)*f*.6}}
+  // galactic intro: as the iris opens, the hello word bursts outward from the centre and re-forms (keeps the existing hello loop)
+  document.addEventListener('gr:reveal',()=>{if(reduce)return;if(wi!==0)show(0);phase='hold';pt=-.4;for(const p of P){const dx=p.x-w/2,dy=p.y-h/2,d=Math.hypot(dx,dy)||1,f=260+Math.random()*420;p.vx+=dx/d*f;p.vy+=dy/d*f*.7}});
   addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
   function frame(now){raf=0;if(!vis)return;if(!w&&!build()){raf=requestAnimationFrame(frame);return}const dt=Math.min(.033,(now-(last||now))/1000)||.016;last=now;const t=now/1000;
     // timeline: hold the word, burst apart, then pull into the next word
