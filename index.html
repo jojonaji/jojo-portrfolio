@@ -414,16 +414,17 @@ main>.ch.ch-contactpage{display:none}
 /* Footer options rebuilt from Jojo's Framer picks (v35). Halftone: a dotted JOJO wordmark across the bottom that springs away from the cursor, warms to red, and ripples on click. Glow: thousands of glowing particles form a shape behind LET'S CONNECT, repel from the cursor and morph on click */
 .ft-cv{position:absolute;pointer-events:none;display:none}
 #fdCv{inset:0;width:100%;height:100%;z-index:1}:root:not([data-foot]) #fdCv,:root[data-foot="spot"] #fdCv{display:block}
-#htCv{left:0;right:0;bottom:0;width:100%;height:46%;z-index:2}#glCv{inset:0;width:100%;height:100%;z-index:1}
+#htCv{inset:0;width:100%;height:100%;z-index:2}#glCv{inset:0;width:100%;height:100%;z-index:1}
 :root[data-foot="halftone"] #htCv,:root[data-foot="glow"] #glCv{display:block}
 :root[data-foot="halftone"] .ft-card{background:#050505}:root[data-foot="halftone"] .ft-spot{opacity:0}
-:root[data-foot="halftone"] .ft-tk{display:flex;bottom:46%}:root[data-foot="halftone"] .tk-mq{display:none}:root[data-foot="halftone"] .ft-center,:root[data-foot="halftone"] .ft-avail{display:none}
+:root[data-foot="halftone"] .ft-tk{display:flex;bottom:auto}:root[data-foot="halftone"] .tk-mq{display:none}:root[data-foot="halftone"] .ft-center,:root[data-foot="halftone"] .ft-avail{display:none}
 :root[data-foot="halftone"] .ft-look{bottom:auto;top:62px;left:24px}
+:root[data-foot="halftone"] .ch-foot{min-height:0}:root[data-foot="halftone"] .ft-card{flex:none;min-height:var(--ht-h,min(60vh,600px))}
 :root[data-foot="glow"] .ft-card{background:radial-gradient(70% 60% at 50% 50%,#0c0f22 0%,#05060f 70%)}:root[data-foot="glow"] .ft-spot{opacity:0}
 :root[data-foot="glow"] .ft-center{z-index:2;text-shadow:0 0 30px rgba(5,6,15,.7)}
 .gl-hint{display:none;position:absolute;right:24px;bottom:20px;z-index:3;border:1px solid rgba(255,255,255,.16);background:rgba(10,12,28,.6);color:#d9dcf5;border-radius:99px;padding:8px 14px;font:500 11px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .gl-hint b{font-weight:500;color:#9fe9ff}:root[data-foot="glow"] .gl-hint{display:block}
-@media (max-width:760px){#htCv{height:34%}:root[data-foot="halftone"] .ft-tk{bottom:34%}.gl-hint{right:10px;bottom:56px}}
+@media (max-width:760px){.gl-hint{right:10px;bottom:56px}}
 /* v43 Services (rebuilt after Jojo's Framer "Services Component"): giant tight titles; on hover a thumbnail springs in from the left, the title slides right and an index + tags appear.
    Inverted ground: off-white in dark mode, near-black in light mode */
 .ch-sv{--sv-bg:#F3F1EC;--sv-fg:#0E0E12;--sv-mu:#6B6D75;--sv-ln:rgba(14,14,18,.14);background:var(--sv-bg);color:var(--sv-fg);position:relative;z-index:3;pointer-events:auto;padding-block:14vh 12vh;min-height:auto}
@@ -2046,12 +2047,17 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
   const INK=[241,240,236],WARM=[227,54,31];let w=0,h=0,dpr=1,dots=new Float32Array(0),n=0,mx=-1e5,my=-1e5,ring={x:0,y:0,t:-1},raf=0,vis=false,awake=true,built=false;
   const on=()=>root.dataset.foot==='halftone';
   function layout(){const r=cv.getBoundingClientRect();w=Math.max(1,Math.round(r.width));h=Math.max(1,Math.round(r.height));if(w<2||h<2)return;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;
-    const m=document.createElement('canvas');m.width=w;m.height=h;const c=m.getContext('2d',{willReadFrequently:true});const word='JOJO';c.font='700 100px "Space Grotesk",system-ui,sans-serif';const fit=Math.min(100*(w*.9)/c.measureText(word).width,h*.8/.72);c.font=`700 ${fit}px "Space Grotesk",system-ui,sans-serif`;const b=c.measureText(word),asc=b.actualBoundingBoxAscent||fit*.72;
-    c.fillStyle='#000';c.fillText(word,(w-b.width)/2,(h+asc)/2);const img=c.getImageData(0,0,w,h).data,gap=w<760?5:7,cols=Math.ceil(w/gap),rows=Math.ceil(h/gap),t=[];
+    // v-big (Jojo, Dec 21): heavy Gabarito 900, one line, proportional (no stretch), spanning the frame width below the contact row; the frame's height shrinks to hug the word (--ht-h)
+    const m=document.createElement('canvas');m.width=w;m.height=h;const c=m.getContext('2d',{willReadFrequently:true});const F='"Gabarito","Space Grotesk",system-ui,sans-serif';
+    const tk=card.querySelector('.tk-top'),tr=tk&&tk.offsetParent?tk.getBoundingClientRect():null,top=tr?Math.max(0,tr.bottom-r.top)+(w<760?28:40):h*.12,padX=w<760?14:Math.max(22,w*.022),padB=w<760?22:Math.max(26,w*.022);
+    c.font=`900 100px ${F}`;const q=c.measureText('JOJO'),L=q.actualBoundingBoxLeft||0,Rt=q.actualBoundingBoxRight||q.width,capA=q.actualBoundingBoxAscent||72,cap=capA+(q.actualBoundingBoxDescent||0),sc=(w-padX*2)/(L+Rt);
+    const need=Math.ceil(top+cap*sc+padB);if(Math.abs(need-h)>2){card.style.setProperty('--ht-h',need+'px');requestAnimationFrame(()=>{built=false;wake()});return}
+    c.font=`900 ${100*sc}px ${F}`;c.fillStyle='#000';c.textBaseline='alphabetic';c.fillText('JOJO',padX+L*sc,top+capA*sc);
+    const img=c.getImageData(0,0,w,h).data,gap=w<760?5:7,cols=Math.ceil(w/gap),rows=Math.ceil(h/gap),t=[];
     for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){let sum=0;for(let sy=0;sy<3;sy++)for(let sx=0;sx<3;sx++){const x=Math.min(w-1,(gx*gap+(sx+.5)*gap/3)|0),y=Math.min(h-1,(gy*gap+(sy+.5)*gap/3)|0);sum+=img[(y*w+x)*4+3]}
-      const cov=sum/2295;if(cov<.06)continue;const hx=gx*gap+gap/2,hy=gy*gap+gap/2;t.push(hx,hy,0,0,hx,hy,Math.sqrt(cov)*gap*.56)}
+      const cov=sum/2295;if(cov<.06)continue;const hx=gx*gap+gap/2,hy=gy*gap+gap/2;t.push(hx,hy,0,0,hx,hy,Math.sqrt(cov)*gap*.6)}
     dots=new Float32Array(t);n=t.length/7;built=true;awake=true}
-  function draw(now){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const R=reduce?0:(w<760?60:95),age=ring.t<0?1e9:now-ring.t,rr=age*.9;let moving=false;
+  function draw(now){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const R=reduce?0:(w<760?70:120),age=ring.t<0?1e9:now-ring.t,rr=age*.9;let moving=false;
     for(let i=0;i<n;i++){const j=i*7;let x=dots[j],y=dots[j+1],vx=dots[j+2],vy=dots[j+3];const hx=dots[j+4],hy=dots[j+5];
       if(!reduce){if(age<900){const dx=hx-ring.x,dy=hy-ring.y,d=Math.hypot(dx,dy)+.001,band=1-Math.min(1,Math.abs(d-rr)/26);if(band>0){const f=band*3.2*(1-age/900);vx+=dx/d*f;vy+=dy/d*f}}
         const dx=x-mx,dy=y-my,d2=dx*dx+dy*dy;if(d2<R*R){const d=Math.sqrt(d2)+.001,f=(1-d/R)*2.6;vx+=dx/d*f;vy+=dy/d*f}
