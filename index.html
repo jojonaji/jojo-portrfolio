@@ -419,6 +419,7 @@ main>.ch.ch-contactpage{display:none}
 :root[data-foot="halftone"] .ft-card{background:#050505}:root[data-foot="halftone"] .ft-spot{opacity:0}
 :root[data-foot="halftone"] .ft-tk{display:flex;bottom:auto}:root[data-foot="halftone"] .tk-mq{display:none}:root[data-foot="halftone"] .ft-center,:root[data-foot="halftone"] .ft-avail{display:none}
 :root[data-foot="halftone"] .ft-look{bottom:auto;top:62px;left:24px}
+:root[data-foot="halftone"] .ch-foot{min-height:0}:root[data-foot="halftone"] .ft-card{flex:none;min-height:var(--ht-h,min(60vh,600px))}
 :root[data-foot="glow"] .ft-card{background:radial-gradient(70% 60% at 50% 50%,#0c0f22 0%,#05060f 70%)}:root[data-foot="glow"] .ft-spot{opacity:0}
 :root[data-foot="glow"] .ft-center{z-index:2;text-shadow:0 0 30px rgba(5,6,15,.7)}
 .gl-hint{display:none;position:absolute;right:24px;bottom:20px;z-index:3;border:1px solid rgba(255,255,255,.16);background:rgba(10,12,28,.6);color:#d9dcf5;border-radius:99px;padding:8px 14px;font:500 11px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
@@ -2046,13 +2047,12 @@ button.chip{border:0;font:inherit;cursor:pointer;transition:transform .2s,backgr
   const INK=[241,240,236],WARM=[227,54,31];let w=0,h=0,dpr=1,dots=new Float32Array(0),n=0,mx=-1e5,my=-1e5,ring={x:0,y:0,t:-1},raf=0,vis=false,awake=true,built=false;
   const on=()=>root.dataset.foot==='halftone';
   function layout(){const r=cv.getBoundingClientRect();w=Math.max(1,Math.round(r.width));h=Math.max(1,Math.round(r.height));if(w<2||h<2)return;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;
-    // v-big (Jojo, Dec 21): the word is heavy Gabarito 900 and fills the frame below the contact row. One line (JOJO) or two (JO / JO, tall phone frames), whichever is bigger; then a gentle vertical stretch (max 1.4x) to use the remaining height
+    // v-big (Jojo, Dec 21): heavy Gabarito 900, one line, proportional (no stretch), spanning the frame width below the contact row; the frame's height shrinks to hug the word (--ht-h)
     const m=document.createElement('canvas');m.width=w;m.height=h;const c=m.getContext('2d',{willReadFrequently:true});const F='"Gabarito","Space Grotesk",system-ui,sans-serif';
-    const tk=card.querySelector('.tk-top'),cr=r,tr=tk&&tk.offsetParent?tk.getBoundingClientRect():null,top=tr?Math.max(0,tr.bottom-cr.top)+(w<760?14:22):h*.12,padX=w<760?14:Math.max(22,w*.022),padB=w<760?16:Math.max(22,h*.035),aw=w-padX*2,ah=Math.max(40,h-top-padB);
-    c.font=`900 100px ${F}`;const mb=c.measureText('JOJO'),capA=mb.actualBoundingBoxAscent||72,capD=mb.actualBoundingBoxDescent||0,cap=capA+capD,lead=cap*.1;
-    let best=null;for(const lines of [['JOJO'],['JO','JO']]){const lw=Math.max(...lines.map(t=>{const q=c.measureText(t);return (q.actualBoundingBoxLeft||0)+(q.actualBoundingBoxRight||q.width)})),th=cap*lines.length+lead*(lines.length-1),sc=Math.min(aw/lw,ah/th);if(!best||sc>best.sc)best={lines,sc,th}}
-    const sc=best.sc,sy=Math.min(1.4,ah/(best.th*sc)),fs=100*sc;c.font=`900 ${fs}px ${F}`;c.fillStyle='#000';c.textAlign='center';c.textBaseline='alphabetic';
-    const blockH=best.th*sc*sy,y0=top+(ah-blockH)/2;c.setTransform(1,0,0,sy,0,y0);best.lines.forEach((t,k)=>{const q=c.measureText(t),off=((q.actualBoundingBoxRight||q.width/2)-(q.actualBoundingBoxLeft||q.width/2))/2;c.fillText(t,w/2-off,(capA+k*(cap+lead))*sc)});c.setTransform(1,0,0,1,0,0);
+    const tk=card.querySelector('.tk-top'),tr=tk&&tk.offsetParent?tk.getBoundingClientRect():null,top=tr?Math.max(0,tr.bottom-r.top)+(w<760?28:40):h*.12,padX=w<760?14:Math.max(22,w*.022),padB=w<760?22:Math.max(26,w*.022);
+    c.font=`900 100px ${F}`;const q=c.measureText('JOJO'),L=q.actualBoundingBoxLeft||0,Rt=q.actualBoundingBoxRight||q.width,capA=q.actualBoundingBoxAscent||72,cap=capA+(q.actualBoundingBoxDescent||0),sc=(w-padX*2)/(L+Rt);
+    const need=Math.ceil(top+cap*sc+padB);if(Math.abs(need-h)>2){card.style.setProperty('--ht-h',need+'px');requestAnimationFrame(()=>{built=false;wake()});return}
+    c.font=`900 ${100*sc}px ${F}`;c.fillStyle='#000';c.textBaseline='alphabetic';c.fillText('JOJO',padX+L*sc,top+capA*sc);
     const img=c.getImageData(0,0,w,h).data,gap=w<760?5:7,cols=Math.ceil(w/gap),rows=Math.ceil(h/gap),t=[];
     for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){let sum=0;for(let sy=0;sy<3;sy++)for(let sx=0;sx<3;sx++){const x=Math.min(w-1,(gx*gap+(sx+.5)*gap/3)|0),y=Math.min(h-1,(gy*gap+(sy+.5)*gap/3)|0);sum+=img[(y*w+x)*4+3]}
       const cov=sum/2295;if(cov<.06)continue;const hx=gx*gap+gap/2,hy=gy*gap+gap/2;t.push(hx,hy,0,0,hx,hy,Math.sqrt(cov)*gap*.6)}
